@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { applicationsApi } from '../../api'
 import type { Application } from '../../types'
+import { useLocale } from '../../contexts/LocaleContext'
 import { Card } from '../../components/ui/Card'
 import { Badge } from '../../components/ui/Badge'
 import { PageLoading } from '../../components/ui/Loading'
@@ -17,6 +18,7 @@ const statusVariant: Record<string, 'default' | 'success' | 'warning' | 'danger'
 export function StudentApplications() {
   const [list, setList] = useState<Application[]>([])
   const [loading, setLoading] = useState(true)
+  const { t } = useLocale()
 
   useEffect(() => {
     let cancelled = false
@@ -31,17 +33,29 @@ export function StudentApplications() {
   if (loading) return <PageLoading />
 
   return (
-    <div>
-      <h1 className="text-2xl font-bold text-slate-800">Мои заявки</h1>
-      <div className="mt-6 space-y-4">
+    <div className="space-y-4 sm:space-y-6">
+      <h1 className="text-xl font-bold text-slate-800 sm:text-2xl">{t('applications.myApplications')}</h1>
+      <div className="space-y-4">
         {list.length === 0 ? (
-          <EmptyState title="Заявок пока нет" description="Откликайтесь на вакансии в разделе «Вакансии» или «Рекомендации»" />
+          <EmptyState
+            title={t('applications.noApplications')}
+            description={t('dashboard.myApplicationsDesc')}
+          />
         ) : (
           list.map(app => (
             <Card key={app.id}>
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <p className="text-sm text-slate-500">Рекрутер ID: {app.recruiter_id}</p>
+                  {app.vacancy_title && (
+                    <p className="text-sm font-medium text-slate-700">
+                      {t('applications.vacancy')}: {app.vacancy_title}
+                    </p>
+                  )}
+                  {app.recruiter_company_name && (
+                    <p className="mt-1 text-sm text-slate-500">
+                      {t('applications.company')}: {app.recruiter_company_name}
+                    </p>
+                  )}
                   {app.cover_letter && (
                     <p className="mt-2 line-clamp-2 text-sm text-slate-600">{app.cover_letter}</p>
                   )}

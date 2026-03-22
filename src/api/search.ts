@@ -32,4 +32,9 @@ export const searchApi = {
     if (params.education) q.set('education', params.education)
     return api.get<SearchStudentResult[]>(`/api/search/students?${q.toString()}`)
   },
+
+  /** Полный профиль студента по ID (для страницы кандидата из заявок). Бэкенд: GET /api/students/:id */
+  getStudentById(id: string) {
+    return api.get<SearchStudentResult>(`/api/students/${encodeURIComponent(id)}`)
+  },
 }
