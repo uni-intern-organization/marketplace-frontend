@@ -1,4 +1,5 @@
 import type { ButtonHTMLAttributes } from 'react'
+import { useLocale } from '../../contexts/LocaleContext'
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger'
@@ -29,6 +30,7 @@ export function Button({
   children,
   ...props
 }: ButtonProps) {
+  const { t } = useLocale()
   return (
     <button
       type="button"
@@ -39,7 +41,7 @@ export function Button({
       {loading ? (
         <span className="inline-flex items-center gap-2">
           <span className="size-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
-          Загрузка...
+          {t('common.loading')}
         </span>
       ) : (
         children

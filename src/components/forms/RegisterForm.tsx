@@ -1,31 +1,53 @@
+import { useMemo } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
+import { useLocale } from '../../contexts/LocaleContext'
+import { NETWORK_ERROR_CODE } from '../../api/client'
 import { Button } from '../ui/Button'
 import { Input } from '../ui/Input'
 import { Select } from '../ui/Select'
 import type { Role } from '../../types'
 import { ROLES } from '../../utils/constants'
 
-const schema = z.object({
-  email: z.string().min(1, 'Введите email').email('Некорректный email'),
-  password: z.string().min(6, 'Пароль не менее 6 символов'),
-  role: z.enum(['student', 'recruiter', 'admin']),
-})
-
-type FormData = z.infer<typeof schema>
+type FormData = { email: string; password: string; role: string }
 
 interface RegisterFormProps {
   onSubmit: (email: string, password: string, role: Role) => Promise<void>
   loading?: boolean
 }
 
-const roleOptions = ROLES.map(r => ({
-  value: r,
-  label: r === 'student' ? 'Студент' : r === 'recruiter' ? 'Рекрутер' : 'Администратор',
-}))
+// Map backend error messages to translation keys
+const errorMessageMap: Record<string, string> = {
+  'user already registered': 'auth.userAlreadyRegistered',
+  'email and password required': 'auth.emailPasswordRequired',
+  'invalid body': 'auth.invalidBody',
+  'method not allowed': 'auth.methodNotAllowed',
+  'internal error': 'auth.internalError',
+  'failed to create user': 'auth.failedToCreateUser',
+  'role must be student, recruiter or admin': 'auth.invalidRole',
+  'invalid credentials': 'auth.invalidCredentials',
+}
 
 export function RegisterForm({ onSubmit, loading }: RegisterFormProps) {
+  const { t } = useLocale()
+  const schema = useMemo(
+    () =>
+      z.object({
+        email: z.string().min(1, t('auth.enterEmail')).email(t('auth.invalidEmail')),
+        password: z.string().min(6, t('auth.passwordMinLength')),
+        role: z.enum(['student', 'recruiter', 'admin']),
+      }),
+    [t]
+  )
+  const roleOptions = useMemo(
+    () =>
+      ROLES.map(r => ({
+        value: r,
+        label: t(`auth.role${r === 'student' ? 'Student' : r === 'recruiter' ? 'Recruiter' : 'Admin'}`),
+      })),
+    [t]
+  )
   const {
     register,
     handleSubmit,
@@ -40,28 +62,43 @@ export function RegisterForm({ onSubmit, loading }: RegisterFormProps) {
     try {
       await onSubmit(data.email, data.password, data.role as Role)
     } catch (e) {
-      setError('root', { message: e instanceof Error ? e.message : 'Ошибка регистрации' })
+      const msg = e instanceof Error ? e.message : t('auth.registerError')
+      
+      // Check if it's a network error
+      if (msg === NETWORK_ERROR_CODE) {
+        setError('root', { message: t('common.networkError') })
+        return
+      }
+      
+      // Check if message matches a known error message
+      const translationKey = errorMessageMap[msg.toLowerCase()]
+      if (translationKey) {
+        setError('root', { message: t(translationKey) })
+      } else {
+        // Fallback to the original message or default error
+        setError('root', { message: msg || t('auth.registerError') })
+      }
     }
   }
 
   return (
     <form onSubmit={handleSubmit(onFormSubmit)} className="space-y-4">
       <Input
-        label="Email"
+        label={t('auth.email')}
         type="email"
         autoComplete="email"
         error={errors.email?.message}
         {...register('email')}
       />
       <Input
-        label="Пароль"
+        label={t('auth.password')}
         type="password"
         autoComplete="new-password"
         error={errors.password?.message}
         {...register('password')}
       />
       <Select
-        label="Роль"
+        label={t('auth.role')}
         options={roleOptions}
         error={errors.role?.message}
         {...register('role')}
@@ -70,7 +107,7 @@ export function RegisterForm({ onSubmit, loading }: RegisterFormProps) {
         <p className="text-sm text-red-600">{errors.root.message}</p>
       )}
       <Button type="submit" className="w-full" loading={loading}>
-        Зарегистрироваться
+        {t('auth.register')}
       </Button>
     </form>
   )
