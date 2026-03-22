@@ -16,6 +16,7 @@ export interface VacancyWithScore extends Vacancy {
 
 export interface CreateVacancyRequest {
   title: string
+  company_name?: string
   description?: string
   required_skills?: string
   location?: string
@@ -24,6 +25,7 @@ export interface CreateVacancyRequest {
 }
 
 export interface VacancyFilters {
+  q?: string
   skills?: string
   location?: string
   employment_type?: string
