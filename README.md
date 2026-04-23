@@ -1,6 +1,6 @@
 # Платформа стажировок — Frontend
 
-React + TypeScript + Vite + Tailwind CSS. Работает с бэкендом на `http://localhost:8081`.
+React + TypeScript + Vite + Tailwind CSS. Базовый URL API по умолчанию: `http://localhost:8080` (Docker с бэкенд-репозитория).
 
 ## Запуск
 
@@ -13,7 +13,13 @@ npm run dev
 
 ## Переменные окружения
 
-- `VITE_API_URL` — базовый URL API (по умолчанию `http://localhost:8081`). Можно оставить пустым, если в `vite.config.ts` настроен proxy на бэкенд.
+Скопируйте `.env.example` в `.env` и при необходимости поправьте порт.
+
+- `VITE_API_URL` — базовый URL API (в коде по умолчанию `http://localhost:8080`). Логин: `POST {VITE_API_URL}/api/auth/login` с телом `{"email","password"}` и `Content-Type: application/json`. После правки `.env` перезапустите `npm run dev`.
+
+Проверка бэкенда: откройте в браузере `http://localhost:8080/health` (или ваш хост/порт). Если не открывается — API не запущен или другой порт.
+
+Прокси в `vite.config.ts` (`/api`, `/health` → `localhost:8080`) используется только если запросы идут на тот же origin, что и dev-сервер; при полном URL в `VITE_API_URL` запросы идут напрямую (нужен CORS на бэкенде).
 
 ## Сборка
 

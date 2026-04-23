@@ -21,9 +21,12 @@ export const publicApi = axios.create({
 })
 
 api.interceptors.request.use((config: InternalAxiosRequestConfig) => {
-  const token = localStorage.getItem(STORAGE_TOKEN_KEY)
+  const raw = localStorage.getItem(STORAGE_TOKEN_KEY)
+  const token = typeof raw === 'string' ? raw.trim() : ''
   if (token) {
     config.headers.Authorization = `Bearer ${token}`
+  } else {
+    delete (config.headers as { Authorization?: string }).Authorization
   }
   return config
 })
@@ -71,6 +74,7 @@ publicApi.interceptors.response.use(
 )
 
 export function getAuthHeader(): Record<string, string> {
-  const token = localStorage.getItem(STORAGE_TOKEN_KEY)
+  const raw = localStorage.getItem(STORAGE_TOKEN_KEY)
+  const token = typeof raw === 'string' ? raw.trim() : ''
   return token ? { Authorization: `Bearer ${token}` } : {}
 }

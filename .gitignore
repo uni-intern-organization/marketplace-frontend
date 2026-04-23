@@ -22,3 +22,20 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# AI Editor (Cursor)
+.cursor/
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# Images/Assets (если это временные файлы для тестов)
+public/image.png
+
+# Environment
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
