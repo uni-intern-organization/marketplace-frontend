@@ -1,4 +1,7 @@
-export const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8080'
+/** В dev пустая строка = тот же origin (Vite), запросы к `/api` идут через proxy в vite.config — меньше проблем с CORS. */
+export const API_BASE_URL =
+  (import.meta.env.VITE_API_URL as string | undefined)?.trim() ||
+  (import.meta.env.DEV ? '' : 'http://localhost:8080')
 
 export const ROLES = ['student', 'recruiter', 'admin'] as const
 export type Role = (typeof ROLES)[number]

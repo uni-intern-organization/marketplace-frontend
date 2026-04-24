@@ -1,8 +1,15 @@
 import { api, publicApi } from './client'
 import type { Vacancy, VacancyWithScore, CreateVacancyRequest, VacancyFilters } from '../types'
+import { STORAGE_TOKEN_KEY } from '../utils/constants'
+
+/** Бэкенд часто требует JWT на GET /api/vacancies; гостям — без токена (publicApi). */
+function catalogClient() {
+  if (typeof localStorage === 'undefined') return publicApi
+  const token = localStorage.getItem(STORAGE_TOKEN_KEY)
+  return typeof token === 'string' && token.trim() ? api : publicApi
+}
 
 export const vacanciesApi = {
-  /** Публичный каталог (гости): без Bearer, см. publicApi в client.ts */
   list(filters?: VacancyFilters) {
     const params = new URLSearchParams()
     if (filters?.q?.trim()) params.set('q', filters.q.trim())
@@ -12,11 +19,11 @@ export const vacanciesApi = {
     if (filters?.min_experience_years != null) params.set('min_experience_years', String(filters.min_experience_years))
     if (filters?.limit) params.set('limit', String(filters.limit))
     const query = params.toString()
-    return publicApi.get<Vacancy[]>(`/api/vacancies${query ? `?${query}` : ''}`)
+    return catalogClient().get<Vacancy[]>(`/api/vacancies${query ? `?${query}` : ''}`)
   },
 
   getById(id: string) {
-    return publicApi.get<Vacancy>(`/api/vacancies?id=${encodeURIComponent(id)}`)
+    return catalogClient().get<Vacancy>(`/api/vacancies?id=${encodeURIComponent(id)}`)
   },
 
   getMine() {

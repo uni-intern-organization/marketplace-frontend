@@ -56,6 +56,7 @@ type TranslationDict = {
     skillsPlaceholder: string
     menu: string
     close: string
+    popupBlocked: string
   }
   home: {
     findInternship: string
@@ -435,6 +436,7 @@ const ru: TranslationDict = {
     skillsPlaceholder: 'Перечислите через запятую',
     menu: 'Меню',
     close: 'Закрыть',
+    popupBlocked: 'Браузер заблокировал новое окно. Разрешите всплывающие окна для этого сайта.',
   },
   home: {
     findInternship: 'Найти стажировку',
@@ -823,6 +825,7 @@ const en: TranslationDict = {
     skillsPlaceholder: 'Skills (comma-separated)',
     menu: 'Menu',
     close: 'Close',
+    popupBlocked: 'Your browser blocked the new tab. Allow pop-ups for this site.',
   },
   home: {
     findInternship: 'Find an internship',
@@ -1211,6 +1214,7 @@ const kk: TranslationDict = {
     skillsPlaceholder: 'Дағдылар (үтірмен)',
     menu: 'Мәзір',
     close: 'Жабу',
+    popupBlocked: 'Браузер жаңа терезені бұғаттады. Осы сайт үшін қалқымалы терезелерге рұқсат беріңіз.',
   },
   home: {
     findInternship: 'Стажировка табыңыз',

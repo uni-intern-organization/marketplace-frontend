@@ -10,6 +10,7 @@ import { Input } from '../../components/ui/Input'
 import { Select } from '../../components/ui/Select'
 import { CITIES_KZ } from '../../utils/constants'
 import { formatPhoneDisplay, formatPhoneInput, getPhoneForApi } from '../../utils/helpers'
+import { openInNewTabAfter, PopupBlockedError } from '../../utils/openInNewTabAfter'
 
 const REQUIRED_FIELDS_COUNT = 7
 
@@ -132,10 +133,13 @@ export function StudentProfile() {
   const handleDownloadResume = async () => {
     if (!resumeUrl) return
     try {
-      const blobUrl = await filesApi.getResumeUrl(resumeUrl)
-      window.open(blobUrl, '_blank')
+      await openInNewTabAfter(() => filesApi.getResumeUrl(resumeUrl))
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : 'Ошибка при открытии резюме')
+      if (err instanceof PopupBlockedError) {
+        toast.error(t('common.popupBlocked'))
+      } else {
+        toast.error(err instanceof Error ? err.message : 'Ошибка при открытии резюме')
+      }
     }
   }
 

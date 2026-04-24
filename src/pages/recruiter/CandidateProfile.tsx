@@ -8,6 +8,7 @@ import { Card } from '../../components/ui/Card'
 import { Badge } from '../../components/ui/Badge'
 import { Button } from '../../components/ui/Button'
 import { parseSkills, getAvailabilityLabel } from '../../utils/helpers'
+import { openInNewTabAfter, PopupBlockedError } from '../../utils/openInNewTabAfter'
 
 /** Минимальные данные кандидата при переходе из заявок (без полного профиля). */
 type MinimalCandidate = { id: string; email: string; skills?: string; education?: string; experience_years?: number; location?: string; availability?: string }
@@ -69,10 +70,13 @@ export function CandidateProfile() {
     if (!studentId) return
     setLoadingResume(true)
     try {
-      const blobUrl = await filesApi.getStudentResumeUrl(studentId)
-      window.open(blobUrl, '_blank')
+      await openInNewTabAfter(() => filesApi.getStudentResumeUrl(studentId))
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : 'Ошибка при открытии резюме')
+      if (err instanceof PopupBlockedError) {
+        toast.error(t('common.popupBlocked'))
+      } else {
+        toast.error(err instanceof Error ? err.message : 'Ошибка при открытии резюме')
+      }
     } finally {
       setLoadingResume(false)
     }
