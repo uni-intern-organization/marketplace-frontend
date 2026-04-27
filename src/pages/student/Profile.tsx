@@ -1,0 +1,275 @@
+import { useState, useEffect, useRef } from 'react'
+import toast from 'react-hot-toast'
+import { useAuth } from '../../contexts/AuthContext'
+import { useLocale } from '../../contexts/LocaleContext'
+import { profileApi, filesApi } from '../../api'
+import type { StudentProfileResponse } from '../../types'
+import { Card, CardHeader, CardTitle } from '../../components/ui/Card'
+import { Button } from '../../components/ui/Button'
+import { Input } from '../../components/ui/Input'
+import { Select } from '../../components/ui/Select'
+import { CITIES_KZ } from '../../utils/constants'
+import { formatPhoneDisplay, formatPhoneInput, getPhoneForApi } from '../../utils/helpers'
+
+const REQUIRED_FIELDS_COUNT = 7
+
+const cityOptions = [
+  { value: '', label: 'Не указан' },
+  ...CITIES_KZ.map(c => ({ value: c, label: c })),
+]
+
+type ProfileErrors = Partial<Record<'fullName' | 'phone' | 'bio' | 'skills' | 'education' | 'location' | 'availability', string>>
+
+export function StudentProfile() {
+  const { profile, refreshMe, userId } = useAuth()
+  const { t } = useLocale()
+  const [saving, setSaving] = useState(false)
+  const [errors, setErrors] = useState<ProfileErrors>({})
+  const [fullName, setFullName] = useState('')
+  const [phone, setPhone] = useState('')
+  const [bio, setBio] = useState('')
+  const [skills, setSkills] = useState('')
+  const [education, setEducation] = useState('')
+  const [experienceYears, setExperienceYears] = useState(0)
+  const [location, setLocation] = useState('')
+  const [availability, setAvailability] = useState('')
+  const [resumeUrl, setResumeUrl] = useState<string | null>(null)
+  const fileInputRef = useRef<HTMLInputElement>(null)
+  /** Не перезатирать форму при каждом refreshMe (например после загрузки резюме) */
+  const formHydratedForUserId = useRef<string | null>(null)
+
+  const p = profile as StudentProfileResponse | undefined
+
+  useEffect(() => {
+    if (!userId) {
+      formHydratedForUserId.current = null
+      return
+    }
+    if (!p) return
+    if (formHydratedForUserId.current === userId) return
+    formHydratedForUserId.current = userId
+    setFullName(p.full_name ?? '')
+    setPhone(formatPhoneDisplay(p.phone ?? ''))
+    setBio(p.bio ?? '')
+    setSkills(p.skills ?? '')
+    setEducation(p.education ?? '')
+    setExperienceYears(p.experience_years ?? 0)
+    setLocation(p.location ?? '')
+    setAvailability(p.availability ?? '')
+    setResumeUrl(p.resume_url ?? null)
+  }, [userId, p])
+
+  const validate = (): ProfileErrors => {
+    const next: ProfileErrors = {}
+    if (!fullName.trim()) next.fullName = t('profile.requiredFullName')
+    const phoneApi = getPhoneForApi(phone)
+    if (!phoneApi || phoneApi.length < 12) next.phone = t('profile.requiredPhone')
+    if (!bio.trim()) next.bio = t('profile.requiredAbout')
+    if (!skills.trim()) next.skills = t('profile.requiredSkills')
+    if (!education.trim()) next.education = t('profile.requiredEducation')
+    if (!location.trim()) next.location = t('profile.requiredCity')
+    if (!availability.trim()) next.availability = t('profile.requiredFormat')
+    return next
+  }
+
+  const filledCount =
+    (fullName.trim() ? 1 : 0) +
+    (getPhoneForApi(phone).length >= 12 ? 1 : 0) +
+    (bio.trim() ? 1 : 0) +
+    (skills.trim() ? 1 : 0) +
+    (education.trim() ? 1 : 0) +
+    (location ? 1 : 0) +
+    (availability.trim() ? 1 : 0)
+  const completePercent = Math.round((filledCount / REQUIRED_FIELDS_COUNT) * 100)
+
+  const handleSave = async () => {
+    const nextErrors = validate()
+    if (Object.keys(nextErrors).length > 0) {
+      setErrors(nextErrors)
+      toast.error(t('profile.saveError'))
+      return
+    }
+    setErrors({})
+    setSaving(true)
+    try {
+      await profileApi.updateStudent({
+        full_name: fullName.trim(),
+        phone: getPhoneForApi(phone) || undefined,
+        bio: bio.trim(),
+        skills: skills.trim(),
+        education: education.trim(),
+        experience_years: experienceYears,
+        location: location || undefined,
+        availability: availability.trim(),
+      })
+      await refreshMe()
+      toast.success(t('profile.saved'))
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : t('profile.saveError'))
+    } finally {
+      setSaving(false)
+    }
+  }
+
+  const handleResumeUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0]
+    if (!file) return
+    if (file.type !== 'application/pdf') {
+      toast.error('Только PDF')
+      return
+    }
+    try {
+      const { data } = await filesApi.uploadResume(file)
+      setResumeUrl(data.object_key)
+      /* refreshMe() сбрасывал бы форму: useEffect синхронизировал бы поля только с сервера */
+      toast.success('Резюме загружено')
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : 'Ошибка загрузки')
+    }
+    e.target.value = ''
+  }
+
+  const handleDownloadResume = async () => {
+    if (!resumeUrl) return
+    try {
+      const blobUrl = await filesApi.getResumeUrl(resumeUrl)
+      window.open(blobUrl, '_blank')
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : 'Ошибка при открытии резюме')
+    }
+  }
+
+  return (
+    <div>
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <h1 className="text-2xl font-bold text-slate-800">{t('profile.title')}</h1>
+        <span className="text-sm font-medium text-slate-600">
+          {t('profile.completeLabel')} {completePercent}%
+        </span>
+      </div>
+      <Card className="mt-6 max-w-2xl">
+        <CardHeader>
+          <CardTitle>{t('profile.mainData')}</CardTitle>
+        </CardHeader>
+        <div className="space-y-4">
+          <Input
+            label={t('profile.fullName')}
+            value={fullName}
+            onChange={e => {
+              setFullName(e.target.value)
+              if (errors.fullName) setErrors(prev => ({ ...prev, fullName: undefined }))
+            }}
+            error={errors.fullName}
+          />
+          <Input
+            label={t('profile.phone')}
+            type="tel"
+            autoComplete="tel"
+            placeholder="+7 747 456 45 14"
+            value={phone}
+            onChange={e => {
+              setPhone(formatPhoneInput(e.target.value))
+              if (errors.phone) setErrors(prev => ({ ...prev, phone: undefined }))
+            }}
+            maxLength={18}
+            error={errors.phone}
+          />
+          <div>
+            <label className="mb-1 block text-sm font-medium text-slate-700">{t('profile.about')}</label>
+            <textarea
+              value={bio}
+              onChange={e => {
+                setBio(e.target.value)
+                if (errors.bio) setErrors(prev => ({ ...prev, bio: undefined }))
+              }}
+              rows={3}
+              className={`w-full rounded-lg border px-3 py-2 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 ${
+                errors.bio ? 'border-red-500 bg-red-50/30' : 'border-slate-300'
+              }`}
+            />
+            {errors.bio && <p className="mt-1 text-sm text-red-600">{errors.bio}</p>}
+          </div>
+          <Input
+            label={t('common.skills')}
+            value={skills}
+            onChange={e => {
+              setSkills(e.target.value)
+              if (errors.skills) setErrors(prev => ({ ...prev, skills: undefined }))
+            }}
+            error={errors.skills}
+          />
+          <Input
+            label={t('profile.education')}
+            value={education}
+            onChange={e => {
+              setEducation(e.target.value)
+              if (errors.education) setErrors(prev => ({ ...prev, education: undefined }))
+            }}
+            error={errors.education}
+          />
+          <Select
+            label={t('profile.experience')}
+            options={[
+              { value: '0', label: t('common.noExperienceRequired') },
+              ...Array.from({ length: 11 }, (_, i) => i + 1).map((n) => ({
+                value: String(n),
+                label: `${n} ${t('candidates.years')}`,
+              })),
+            ]}
+            value={String(experienceYears)}
+            onChange={(e) => setExperienceYears(parseInt(e.target.value, 10) || 0)}
+          />
+          <Select
+            label={t('common.city')}
+            options={cityOptions}
+            value={location}
+            onChange={e => {
+              setLocation(e.target.value)
+              if (errors.location) setErrors(prev => ({ ...prev, location: undefined }))
+            }}
+            error={errors.location}
+          />
+          <Input
+            label={t('profile.availability')}
+            value={availability}
+            onChange={e => {
+              setAvailability(e.target.value)
+              if (errors.availability) setErrors(prev => ({ ...prev, availability: undefined }))
+            }}
+            error={errors.availability}
+          />
+        </div>
+        <div className="mt-6">
+          <label className="block text-sm font-medium text-slate-700">
+            {t('profile.resume')} <span className="font-normal text-slate-500">— {t('profile.resumeOptional')}</span>
+          </label>
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept=".pdf"
+            className="mt-1 hidden"
+            onChange={handleResumeUpload}
+          />
+          <Button variant="outline" size="sm" onClick={() => fileInputRef.current?.click()} className="mt-1">
+            {resumeUrl ? t('profile.replaceResume') : t('profile.uploadResume')}
+          </Button>
+          {resumeUrl && (
+            <Button
+              variant="ghost"
+              size="sm"
+              className="ml-2"
+              onClick={handleDownloadResume}
+            >
+              {t('profile.download')}
+            </Button>
+          )}
+        </div>
+        <div className="mt-6">
+          <Button onClick={handleSave} loading={saving}>
+            {t('common.save')}
+          </Button>
+        </div>
+      </Card>
+    </div>
+  )
+}

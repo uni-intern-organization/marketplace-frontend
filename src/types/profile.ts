@@ -1,0 +1,42 @@
+export interface StudentProfileResponse {
+  full_name?: string
+  phone?: string
+  bio?: string
+  resume_url?: string | null
+  skills?: string
+  education?: string
+  experience_years?: number
+  location?: string
+  availability?: string
+}
+
+export interface RecruiterProfileResponse {
+  company_name?: string
+  full_name?: string
+  phone?: string
+  logo_url?: string | null
+}
+
+export interface MeResponse {
+  user_id: string
+  email: string
+  role: string
+  profile?: StudentProfileResponse | RecruiterProfileResponse | Record<string, string>
+}
+
+export interface UpdateStudentProfileRequest {
+  full_name?: string
+  phone?: string
+  bio?: string
+  skills?: string
+  education?: string
+  experience_years?: number
+  location?: string
+  availability?: string
+}
+
+export interface UpdateRecruiterProfileRequest {
+  company_name?: string
+  full_name?: string
+  phone?: string
+}
