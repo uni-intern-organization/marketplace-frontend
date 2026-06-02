@@ -7,8 +7,22 @@ export { invitationsApi } from './invitations'
 export { filesApi } from './files'
 export { searchApi } from './search'
 export type { SearchUserResult, SearchStudentResult } from './search'
+export { billingApi } from './billing'
+export { freelanceApi } from './freelance'
+export type { FreelanceProposal, FreelanceDispute } from './freelance'
+export { hackathonsApi } from './hackathons'
+export type { HackathonAnnouncement, TeamJoinRequest } from './hackathons'
+export { portfolioApi } from './portfolio'
 export {
   vacancyReviewsApi,
   INTERNSHIP_REVIEW_NOT_VERIFIED_CODE,
   isInternshipNotVerifiedMessage,
 } from './vacancyReviews'
+export { notificationsApi } from './notifications'
+export { messagingApi } from './messaging'
+export type { SendMessageRequest } from './messaging'
+export { walletApi } from './wallet'
+export { moderationApi } from './moderation'
+export type { ModerationAction, ReviewRequest } from './moderation'
+export { adminApi } from './admin'
+export { aiApi } from './ai'

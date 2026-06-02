@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import toast from 'react-hot-toast'
-import { vacanciesApi } from '../../api'
+import { vacanciesApi, matchingApi } from '../../api'
+import type { UnifiedRecommendations } from '../../api/vacancies'
 import { useAuth } from '../../contexts/AuthContext'
 import { useLocale } from '../../contexts/LocaleContext'
 import type { StudentProfileResponse } from '../../types/profile'
@@ -17,6 +18,10 @@ type VacancyResultState =
   | { status: 'idle' }
   | { status: 'done'; fetchError: boolean; totalFromApi: number; matches: VacancyResumeMatch[] }
 
+type UnifiedState =
+  | { status: 'idle' }
+  | { status: 'done'; data: UnifiedRecommendations | null; fetchError: boolean }
+
 export function ResumeCareerAiPage() {
   const { t } = useLocale()
   const { profile, role, isAuthenticated } = useAuth()
@@ -25,6 +30,7 @@ export function ResumeCareerAiPage() {
   const [parsingPdf, setParsingPdf] = useState(false)
   const [loading, setLoading] = useState(false)
   const [vacancyResult, setVacancyResult] = useState<VacancyResultState>({ status: 'idle' })
+  const [unifiedResult, setUnifiedResult] = useState<UnifiedState>({ status: 'idle' })
   const [fileInputKey, setFileInputKey] = useState(0)
   const prefillDone = useRef(false)
   const fileInputRef = useRef<HTMLInputElement>(null)
@@ -41,7 +47,10 @@ export function ResumeCareerAiPage() {
     prefillDone.current = true
   }, [isAuthenticated, role, profile])
 
-  const resetResults = () => setVacancyResult({ status: 'idle' })
+  const resetResults = () => {
+    setVacancyResult({ status: 'idle' })
+    setUnifiedResult({ status: 'idle' })
+  }
 
   const fillFromProfile = () => {
     if (!isAuthenticated || role !== 'student' || !profile || !('skills' in profile)) {
@@ -106,7 +115,12 @@ export function ResumeCareerAiPage() {
     }
     setLoading(true)
     setVacancyResult({ status: 'idle' })
+    setUnifiedResult({ status: 'idle' })
     try {
+      if (isAuthenticated && role === 'student') {
+        const { data } = await matchingApi.getRecommendations()
+        setUnifiedResult({ status: 'done', data, fetchError: false })
+      }
       const { data } = await vacanciesApi.list({ limit: 100 })
       const matches = rankVacanciesByResume(resumeText.trim(), data)
       setVacancyResult({
@@ -122,6 +136,7 @@ export function ResumeCareerAiPage() {
         totalFromApi: 0,
         matches: [],
       })
+      setUnifiedResult({ status: 'done', data: null, fetchError: true })
       toast.error(t('careerAi.vacanciesFetchError'))
     } finally {
       setLoading(false)
@@ -218,6 +233,39 @@ export function ResumeCareerAiPage() {
             </Link>
           </Card>
         )}
+
+      {unifiedResult.status === 'done' && unifiedResult.data && (
+        <section className="space-y-6">
+          {unifiedResult.data.freelance_tasks?.length > 0 && (
+            <div>
+              <h2 className="text-lg font-semibold">{t('nav.freelance')}</h2>
+              <ul className="mt-2 space-y-2">
+                {unifiedResult.data.freelance_tasks.slice(0, 5).map((task) => (
+                  <li key={task.id}>
+                    <Link to={`/freelance/${task.id}`} className="text-indigo-600 hover:underline">
+                      {task.title} ({task.match_score})
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {unifiedResult.data.hackathons?.length > 0 && (
+            <div>
+              <h2 className="text-lg font-semibold">{t('nav.hackathons')}</h2>
+              <ul className="mt-2 space-y-2">
+                {unifiedResult.data.hackathons.slice(0, 5).map((h) => (
+                  <li key={h.id}>
+                    <Link to={`/hackathons/${h.id}`} className="text-violet-600 hover:underline">
+                      {h.title} ({h.match_score})
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </section>
+      )}
 
       {vacancyResult.status === 'done' && vacancyResult.matches.length > 0 && (
         <section>

@@ -1,20 +1,34 @@
 import type { HTMLAttributes } from 'react'
+import { Card as AntCard, Typography } from 'antd'
 
 interface CardProps extends HTMLAttributes<HTMLDivElement> {
   padding?: 'none' | 'sm' | 'md' | 'lg'
 }
 
 const paddingMap = {
-  none: '',
-  sm: 'p-4',
-  md: 'p-6',
-  lg: 'p-8',
+  none: 0,
+  sm: 16,
+  md: 24,
+  lg: 32,
 }
 
 export function Card({ padding = 'md', className = '', children, ...props }: CardProps) {
   return (
+    <AntCard
+      className={className}
+      styles={{ body: { padding: paddingMap[padding] } }}
+      {...props}
+    >
+      {children}
+    </AntCard>
+  )
+}
+
+export function CardHeader({ className = '', children, ...props }: HTMLAttributes<HTMLDivElement>) {
+  return (
     <div
-      className={`rounded-xl border border-slate-200 bg-white shadow-sm ${paddingMap[padding]} ${className}`}
+      className={className}
+      style={{ marginBottom: 16, paddingBottom: 12, borderBottom: '1px solid #f0f0f0' }}
       {...props}
     >
       {children}
@@ -22,14 +36,10 @@ export function Card({ padding = 'md', className = '', children, ...props }: Car
   )
 }
 
-export function CardHeader({ className = '', children, ...props }: HTMLAttributes<HTMLDivElement>) {
+export function CardTitle({ className = '', children, ...props }: HTMLAttributes<HTMLHeadingElement>) {
   return (
-    <div className={`mb-4 border-b border-slate-100 pb-3 ${className}`} {...props}>
+    <Typography.Title level={4} className={`!mb-0 ${className}`} {...props}>
       {children}
-    </div>
+    </Typography.Title>
   )
-}
-
-export function CardTitle({ className = '', ...props }: HTMLAttributes<HTMLHeadingElement>) {
-  return <h3 className={`text-lg font-semibold text-slate-800 ${className}`} {...props} />
 }

@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import toast from 'react-hot-toast'
-import { vacanciesApi } from '../../api'
+import { vacanciesApi, billingApi } from '../../api'
+import { ApiError } from '../../api/client'
+import { showBillingUpsellToast } from '../../utils/billingToast'
 import type { Vacancy } from '../../types'
 import { Card } from '../../components/ui/Card'
 import { Button } from '../../components/ui/Button'
@@ -13,8 +15,10 @@ import { formatDate, parseSkills } from '../../utils/helpers'
 
 export function MyJobs() {
   const { t } = useLocale()
+  const navigate = useNavigate()
   const [jobs, setJobs] = useState<Vacancy[]>([])
   const [loading, setLoading] = useState(true)
+  const [promotingId, setPromotingId] = useState<string | null>(null)
 
   const load = () => {
     vacanciesApi.getMine().then(({ data }) => setJobs(data)).catch(() => setJobs([])).finally(() => setLoading(false))
@@ -32,6 +36,23 @@ export function MyJobs() {
       load()
     } catch (e) {
       toast.error(e instanceof Error ? e.message : t('common.noResults'))
+    }
+  }
+
+  const handlePromote = async (id: string) => {
+    setPromotingId(id)
+    try {
+      await billingApi.promoteVacancy(id)
+      toast.success(t('billing.promoted'))
+      load()
+    } catch (e) {
+      if (e instanceof ApiError && e.code) {
+        showBillingUpsellToast(t, navigate, e)
+      } else {
+        toast.error(e instanceof Error ? e.message : t('common.noResults'))
+      }
+    } finally {
+      setPromotingId(null)
     }
   }
 
@@ -61,7 +82,10 @@ export function MyJobs() {
             <Card key={job.id}>
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div className="min-w-0 flex-1">
-                  <h3 className="font-semibold text-slate-800">{job.title || t('common.noResults')}</h3>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h3 className="font-semibold text-slate-800">{job.title || t('common.noResults')}</h3>
+                    {job.is_featured && <Badge variant="warning">{t('billing.hotBadge')}</Badge>}
+                  </div>
                   <p className="mt-1 line-clamp-2 text-sm text-slate-600">{job.description || '—'}</p>
                   <div className="mt-2 flex flex-wrap gap-1">
                     {parseSkills(job.required_skills).slice(0, 3).map(s => (
@@ -72,7 +96,15 @@ export function MyJobs() {
                   </div>
                   <p className="mt-2 text-xs text-slate-400">{formatDate(job.created_at)}</p>
                 </div>
-                <div className="flex gap-2">
+                <div className="flex flex-wrap gap-2">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    disabled={promotingId === job.id || !!job.is_featured}
+                    onClick={() => handlePromote(job.id)}
+                  >
+                    {job.is_featured ? t('billing.featuredActive') : t('billing.promoteDemo')}
+                  </Button>
                   <Link to={`/recruiter/jobs/${job.id}/candidates`}>
                     <Button variant="outline" size="sm">{t('recruiter.candidates')}</Button>
                   </Link>

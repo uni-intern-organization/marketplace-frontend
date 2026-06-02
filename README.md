@@ -1,6 +1,6 @@
 # Платформа стажировок — Frontend
 
-React + TypeScript + Vite + Tailwind CSS. Базовый URL API по умолчанию: `http://localhost:8080` (Docker с бэкенд-репозитория).
+React + TypeScript + Vite + Tailwind CSS. В dev запросы к `/api` проксируются на `http://localhost:8080` (см. `vite.config.ts`).
 
 ## Запуск
 
@@ -15,7 +15,7 @@ npm run dev
 
 Скопируйте `.env.example` в `.env` и при необходимости поправьте порт.
 
-- `VITE_API_URL` — базовый URL API (в коде по умолчанию `http://localhost:8080`). Логин: `POST {VITE_API_URL}/api/auth/login` с телом `{"email","password"}` и `Content-Type: application/json`. После правки `.env` перезапустите `npm run dev`.
+- `VITE_API_URL` — необязательно. **Не задавайте** в локальной разработке (или оставьте пустым) — тогда работает Vite-proxy на `:8080`. Если указать `https://marketplace-backend-pien.onrender.com`, новые разделы (фриланс, хакатоны) **не заработают** — на Render старая сборка. После правки `.env` перезапустите `npm run dev`.
 
 Проверка бэкенда: откройте в браузере `http://localhost:8080/health` (или ваш хост/порт). Если не открывается — API не запущен или другой порт.
 

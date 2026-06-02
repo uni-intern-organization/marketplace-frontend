@@ -1,4 +1,4 @@
-export type Role = 'student' | 'recruiter' | 'admin'
+export type Role = 'student' | 'recruiter' | 'moderator' | 'admin'
 
 export interface User {
   id: string
@@ -8,7 +8,14 @@ export interface User {
 
 export interface AuthResponse {
   token: string
-  user: User
+  refresh_token?: string
+  user?: User
+  requires_2fa?: boolean
+}
+
+export interface TwoFASetupResponse {
+  secret: string
+  otpauth_url: string
 }
 
 export interface LoginCredentials {

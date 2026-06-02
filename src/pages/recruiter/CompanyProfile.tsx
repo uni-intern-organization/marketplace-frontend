@@ -3,6 +3,8 @@ import toast from 'react-hot-toast'
 import { useAuth } from '../../contexts/AuthContext'
 import { profileApi, filesApi } from '../../api'
 import type { RecruiterProfileResponse } from '../../types'
+import type { RecruiterVerification } from '../../api/profile'
+import { RoleLayout } from '../../components/layout/RoleLayout'
 import { Card, CardHeader, CardTitle } from '../../components/ui/Card'
 import { Button } from '../../components/ui/Button'
 import { Input } from '../../components/ui/Input'
@@ -14,6 +16,9 @@ export function CompanyProfile() {
   const [companyName, setCompanyName] = useState('')
   const [fullName, setFullName] = useState('')
   const [phone, setPhone] = useState('')
+  const [bin, setBin] = useState('')
+  const [verification, setVerification] = useState<RecruiterVerification | null>(null)
+  const [verifyLoading, setVerifyLoading] = useState(false)
   /** Blob URL для превью (только через getLogoImageUrl) */
   const [logoDisplayUrl, setLogoDisplayUrl] = useState<string | null>(null)
   const [logoLoading, setLogoLoading] = useState(false)
@@ -29,6 +34,12 @@ export function CompanyProfile() {
       setPhone((prev) => (prev === '' ? formatPhoneDisplay(p.phone ?? '') : prev))
     }
   }, [p])
+
+  useEffect(() => {
+    profileApi.getVerification().then(({ data }) => {
+      if ('bin' in data) setVerification(data as RecruiterVerification)
+    }).catch(() => {})
+  }, [])
 
   /** Автоматически подгружаем логотип из профиля (ключ в S3 / прокси API). */
   useEffect(() => {
@@ -125,9 +136,30 @@ export function CompanyProfile() {
     e.target.value = ''
   }
 
+  const handleVerificationUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0]
+    if (!file || !bin.trim()) {
+      toast.error('Укажите BIN')
+      return
+    }
+    setVerifyLoading(true)
+    try {
+      const { data: upload } = await filesApi.uploadLogo(file)
+      const { data } = await profileApi.submitVerification(bin.trim(), upload.object_key)
+      setVerification(data)
+      toast.success('Заявка на верификацию отправлена')
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : 'Ошибка')
+    } finally {
+      setVerifyLoading(false)
+      e.target.value = ''
+    }
+  }
+
   const hasLogoInProfile = Boolean(p?.logo_url?.trim())
 
   return (
+    <RoleLayout role="recruiter">
     <div>
       <h1 className="text-2xl font-bold text-slate-800">Профиль компании</h1>
       <Card className="mt-6 max-w-2xl">
@@ -215,6 +247,18 @@ export function CompanyProfile() {
           </Button>
         </div>
       </Card>
+      <Card className="mt-6 max-w-2xl">
+        <CardHeader><CardTitle>Верификация компании</CardTitle></CardHeader>
+        <div className="space-y-4">
+          <Input label="BIN" value={bin} onChange={(e) => setBin(e.target.value)} />
+          {verification && (
+            <p className="text-sm text-slate-600">Статус: <strong>{verification.status}</strong></p>
+          )}
+          <input type="file" accept=".pdf,.png,.jpg" className="text-sm" onChange={handleVerificationUpload} disabled={verifyLoading} />
+          <p className="text-xs text-slate-500">Загрузите документ регистрации (PDF или изображение)</p>
+        </div>
+      </Card>
     </div>
+    </RoleLayout>
   )
 }

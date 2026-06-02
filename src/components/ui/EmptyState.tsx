@@ -1,3 +1,5 @@
+import { Empty } from 'antd'
+
 interface EmptyStateProps {
   title: string
   description?: string
@@ -6,10 +8,17 @@ interface EmptyStateProps {
 
 export function EmptyState({ title, description, action }: EmptyStateProps) {
   return (
-    <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-slate-300 bg-slate-50 py-12 text-center">
-      <p className="text-lg font-medium text-slate-700">{title}</p>
-      {description && <p className="mt-1 text-sm text-slate-500">{description}</p>}
-      {action && <div className="mt-4">{action}</div>}
+    <div className="rounded-lg border border-dashed border-gray-200 bg-gray-50/50 py-8">
+      <Empty
+        description={
+          <div>
+            <p className="text-base font-medium text-gray-700">{title}</p>
+            {description && <p className="mt-1 text-sm text-gray-500">{description}</p>}
+          </div>
+        }
+      >
+        {action}
+      </Empty>
     </div>
   )
 }

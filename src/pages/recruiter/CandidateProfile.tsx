@@ -2,6 +2,8 @@ import { useEffect, useState, useRef } from 'react'
 import { useParams, useNavigate, useLocation } from 'react-router-dom'
 import toast from 'react-hot-toast'
 import { invitationsApi, profileApi, searchApi, filesApi } from '../../api'
+import { ApiError } from '../../api/client'
+import { showBillingUpsellToast } from '../../utils/billingToast'
 import type { SearchStudentResult } from '../../api/search'
 import { useLocale } from '../../contexts/LocaleContext'
 import { Card } from '../../components/ui/Card'
@@ -9,6 +11,7 @@ import { Badge } from '../../components/ui/Badge'
 import { Button } from '../../components/ui/Button'
 import { parseSkills, getAvailabilityLabel } from '../../utils/helpers'
 import { openInNewTabAfter, PopupBlockedError } from '../../utils/openInNewTabAfter'
+import { PortfolioSection } from '../../components/PortfolioSection'
 
 /** Минимальные данные кандидата при переходе из заявок (без полного профиля). */
 type MinimalCandidate = { id: string; email: string; skills?: string; education?: string; experience_years?: number; location?: string; availability?: string }
@@ -44,7 +47,12 @@ export function CandidateProfile() {
         setIsPartialProfile(false)
         done()
       })
-      .catch(() => {
+      .catch((err) => {
+        if (err instanceof ApiError && err.code === 'subscription_required') {
+          showBillingUpsellToast(t, navigate, err)
+          done()
+          return
+        }
         profileApi
           .getUser(studentId)
           .then(({ data }) => {
@@ -93,6 +101,10 @@ export function CandidateProfile() {
         toast.success(t('candidates.invitationSent'))
       })
       .catch((err: unknown) => {
+        if (err instanceof ApiError && err.code === 'subscription_required') {
+          showBillingUpsellToast(t, navigate, err)
+          return
+        }
         const message = err instanceof Error ? err.message : String(err)
         if (message.includes('invitation already sent') || message.includes('already sent')) {
           setInvitationSent(true)
@@ -100,7 +112,7 @@ export function CandidateProfile() {
         }
         toast.error(t('candidates.invitationError'))
       })
-  }, [studentId, t, skipInvitation])
+  }, [studentId, t, skipInvitation, navigate])
 
   if (!studentId) {
     return (
@@ -206,6 +218,7 @@ export function CandidateProfile() {
           )}
         </div>
       </Card>
+      {studentId && <PortfolioSection studentId={studentId} />}
     </div>
   )
 }

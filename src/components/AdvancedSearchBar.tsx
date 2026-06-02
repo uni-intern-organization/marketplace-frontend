@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import toast from 'react-hot-toast';
+import toast from '../utils/toast';
 import { vacanciesApi } from '../api';
 import { JobCard } from './cards/JobCard';
 import type { Vacancy } from '../types';

@@ -1,16 +1,13 @@
+import { Flex, Spin } from 'antd'
+
 export function LoadingSpinner({ className = '' }: { className?: string }) {
-  return (
-    <div
-      className={`inline-block size-8 animate-spin rounded-full border-2 border-slate-300 border-t-indigo-600 ${className}`}
-      aria-hidden
-    />
-  )
+  return <Spin className={className} />
 }
 
 export function PageLoading() {
   return (
-    <div className="flex min-h-[40vh] items-center justify-center">
-      <LoadingSpinner className="size-10" />
-    </div>
+    <Flex align="center" justify="center" style={{ minHeight: '40vh' }}>
+      <Spin size="large" />
+    </Flex>
   )
 }

@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { useForm } from 'react-hook-form'
+import { useForm, Controller } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { useLocale } from '../../contexts/LocaleContext'
@@ -17,7 +17,6 @@ interface RegisterFormProps {
   loading?: boolean
 }
 
-// Map backend error messages to translation keys
 const errorMessageMap: Record<string, string> = {
   'user already registered': 'auth.userAlreadyRegistered',
   'email and password required': 'auth.emailPasswordRequired',
@@ -49,33 +48,30 @@ export function RegisterForm({ onSubmit, loading }: RegisterFormProps) {
     [t]
   )
   const {
-    register,
+    control,
     handleSubmit,
     setError,
     formState: { errors },
   } = useForm<FormData>({
     resolver: zodResolver(schema),
-    defaultValues: { role: 'student' },
+    defaultValues: { email: '', password: '', role: 'student' },
   })
 
   const onFormSubmit = async (data: FormData) => {
     try {
-      await onSubmit(data.email, data.password, data.role as Role)
+      await onSubmit(data.email.trim(), data.password, data.role as Role)
     } catch (e) {
       const msg = e instanceof Error ? e.message : t('auth.registerError')
-      
-      // Check if it's a network error
+
       if (msg === NETWORK_ERROR_CODE) {
         setError('root', { message: t('common.networkError') })
         return
       }
-      
-      // Check if message matches a known error message
+
       const translationKey = errorMessageMap[msg.toLowerCase()]
       if (translationKey) {
         setError('root', { message: t(translationKey) })
       } else {
-        // Fallback to the original message or default error
         setError('root', { message: msg || t('auth.registerError') })
       }
     }
@@ -83,25 +79,52 @@ export function RegisterForm({ onSubmit, loading }: RegisterFormProps) {
 
   return (
     <form onSubmit={handleSubmit(onFormSubmit)} className="space-y-4">
-      <Input
-        label={t('auth.email')}
-        type="email"
-        autoComplete="email"
-        error={errors.email?.message}
-        {...register('email')}
+      <Controller
+        name="email"
+        control={control}
+        render={({ field }) => (
+          <Input
+            label={t('auth.email')}
+            type="email"
+            autoComplete="email"
+            error={errors.email?.message}
+            value={field.value}
+            onChange={field.onChange}
+            onBlur={field.onBlur}
+            name={field.name}
+          />
+        )}
       />
-      <Input
-        label={t('auth.password')}
-        type="password"
-        autoComplete="new-password"
-        error={errors.password?.message}
-        {...register('password')}
+      <Controller
+        name="password"
+        control={control}
+        render={({ field }) => (
+          <Input
+            label={t('auth.password')}
+            type="password"
+            autoComplete="new-password"
+            error={errors.password?.message}
+            value={field.value}
+            onChange={field.onChange}
+            onBlur={field.onBlur}
+            name={field.name}
+          />
+        )}
       />
-      <Select
-        label={t('auth.role')}
-        options={roleOptions}
-        error={errors.role?.message}
-        {...register('role')}
+      <Controller
+        name="role"
+        control={control}
+        render={({ field }) => (
+          <Select
+            label={t('auth.role')}
+            options={roleOptions}
+            error={errors.role?.message}
+            value={field.value}
+            onChange={field.onChange}
+            onBlur={field.onBlur}
+            name={field.name}
+          />
+        )}
       />
       {errors.root && (
         <p className="text-sm text-red-600">{errors.root.message}</p>

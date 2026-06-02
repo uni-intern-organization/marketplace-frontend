@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import { matchingApi, vacanciesApi } from '../../api'
+import { ApiError } from '../../api/client'
+import { showBillingUpsellToast } from '../../utils/billingToast'
 import type { Vacancy } from '../../types'
 import type { CandidateResponse } from '../../types/matching'
 import type { SearchStudentResult } from '../../api/search'
@@ -46,7 +48,15 @@ export function FindCandidates() {
           setCandidates(candRes.data)
         }
       })
-      .catch(() => { if (!cancelled) setVacancy(null); setCandidates([]) })
+      .catch((err) => {
+        if (!cancelled) {
+          setVacancy(null)
+          setCandidates([])
+        }
+        if (err instanceof ApiError && err.code === 'subscription_required') {
+          showBillingUpsellToast(t, navigate, err)
+        }
+      })
       .finally(() => { if (!cancelled) setLoading(false) })
     return () => { cancelled = true }
   }, [id])

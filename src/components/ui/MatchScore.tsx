@@ -1,3 +1,5 @@
+import { Progress, Space, Typography } from 'antd'
+
 interface MatchScoreProps {
   score: number
   max?: number
@@ -6,13 +8,22 @@ interface MatchScoreProps {
 
 export function MatchScore({ score, max = 40, showLabel = true }: MatchScoreProps) {
   const percent = Math.min(100, Math.round((score / max) * 100))
-  const variant =
-    percent >= 80 ? 'text-emerald-600' : percent >= 50 ? 'text-amber-600' : 'text-slate-500'
+  const strokeColor = percent >= 80 ? '#52c41a' : percent >= 50 ? '#faad14' : '#8c8c8c'
 
   return (
-    <div className="inline-flex items-center gap-2">
-      <span className={`text-lg font-bold ${variant}`}>{percent}%</span>
-      {showLabel && <span className="text-sm text-slate-500">совпадение</span>}
-    </div>
+    <Space align="center" size="small">
+      <Progress
+        type="circle"
+        percent={percent}
+        size={48}
+        strokeColor={strokeColor}
+        format={(p) => <Typography.Text strong style={{ fontSize: 12 }}>{p}%</Typography.Text>}
+      />
+      {showLabel && (
+        <Typography.Text type="secondary" style={{ fontSize: 12 }}>
+          совпадение
+        </Typography.Text>
+      )}
+    </Space>
   )
 }

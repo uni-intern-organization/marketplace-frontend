@@ -60,6 +60,16 @@ export function JobCard({ job, detailHref, showMatch, highlightText, matchedFiel
 
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0 flex-1">
+              {(job.listing_tier === 'premium' || job.is_featured) && (
+                <Badge variant="warning" className="mb-2">
+                  {t('billing.hotBadge')}
+                </Badge>
+              )}
+              {job.listing_tier === 'standard' && (
+                <Badge variant="info" className="mb-2 ml-1">
+                  {t('billing.standardBadge')}
+                </Badge>
+              )}
               <h3 className="truncate text-lg font-bold text-slate-900">
                 <HighlightedText text={job.title || t('common.noResults')} highlight={jobHighlightText} />
               </h3>

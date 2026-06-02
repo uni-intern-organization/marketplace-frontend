@@ -1,15 +1,18 @@
 import { Outlet } from 'react-router-dom'
+import { Layout as AntLayout } from 'antd'
 import { Navbar } from './Navbar'
 import { Footer } from './Footer'
 
+const { Content } = AntLayout
+
 export function Layout() {
   return (
-    <div className="flex min-h-screen flex-col bg-slate-50">
+    <AntLayout style={{ minHeight: '100vh' }}>
       <Navbar />
-      <main className="mx-auto min-w-0 w-full max-w-7xl flex-1 px-4 py-4 sm:px-6 sm:py-6 lg:px-8">
+      <Content style={{ maxWidth: 1280, width: '100%', margin: '0 auto', padding: '16px 24px', flex: 1 }}>
         <Outlet />
-      </main>
+      </Content>
       <Footer />
-    </div>
+    </AntLayout>
   )
 }

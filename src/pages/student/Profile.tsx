@@ -11,6 +11,10 @@ import { Select } from '../../components/ui/Select'
 import { CITIES_KZ } from '../../utils/constants'
 import { formatPhoneDisplay, formatPhoneInput, getPhoneForApi } from '../../utils/helpers'
 import { openInNewTabAfter, PopupBlockedError } from '../../utils/openInNewTabAfter'
+import { PortfolioSection } from '../../components/PortfolioSection'
+import { RoleLayout } from '../../components/layout/RoleLayout'
+import { VISIBILITY_OPTIONS } from '../../utils/constants'
+import type { ProfileVisibilitySettings } from '../../types/profile'
 
 const REQUIRED_FIELDS_COUNT = 7
 
@@ -34,6 +38,17 @@ export function StudentProfile() {
   const [experienceYears, setExperienceYears] = useState(0)
   const [location, setLocation] = useState('')
   const [availability, setAvailability] = useState('')
+  const [githubUrl, setGithubUrl] = useState('')
+  const [linkedinUrl, setLinkedinUrl] = useState('')
+  const [telegramUrl, setTelegramUrl] = useState('')
+  const [visibility, setVisibility] = useState<ProfileVisibilitySettings>({
+    skills_visibility: 'public',
+    education_visibility: 'public',
+    experience_visibility: 'public',
+    portfolio_visibility: 'public',
+    hackathons_visibility: 'public',
+    reviews_visibility: 'public',
+  })
   const [resumeUrl, setResumeUrl] = useState<string | null>(null)
   const fileInputRef = useRef<HTMLInputElement>(null)
   /** Не перезатирать форму при каждом refreshMe (например после загрузки резюме) */
@@ -57,8 +72,15 @@ export function StudentProfile() {
     setExperienceYears(p.experience_years ?? 0)
     setLocation(p.location ?? '')
     setAvailability(p.availability ?? '')
+    setGithubUrl(p.github_url ?? '')
+    setLinkedinUrl(p.linkedin_url ?? '')
+    setTelegramUrl(p.telegram_url ?? '')
     setResumeUrl(p.resume_url ?? null)
   }, [userId, p])
+
+  useEffect(() => {
+    profileApi.getVisibility().then(({ data }) => setVisibility(data)).catch(() => {})
+  }, [userId])
 
   const validate = (): ProfileErrors => {
     const next: ProfileErrors = {}
@@ -102,7 +124,11 @@ export function StudentProfile() {
         experience_years: experienceYears,
         location: location || undefined,
         availability: availability.trim(),
+        github_url: githubUrl.trim() || undefined,
+        linkedin_url: linkedinUrl.trim() || undefined,
+        telegram_url: telegramUrl.trim() || undefined,
       })
+      await profileApi.updateVisibility(visibility)
       await refreshMe()
       toast.success(t('profile.saved'))
     } catch (e) {
@@ -144,6 +170,7 @@ export function StudentProfile() {
   }
 
   return (
+    <RoleLayout role="student">
     <div>
       <div className="flex flex-wrap items-center justify-between gap-4">
         <h1 className="text-2xl font-bold text-slate-800">{t('profile.title')}</h1>
@@ -242,6 +269,9 @@ export function StudentProfile() {
             }}
             error={errors.availability}
           />
+          <Input label={t('profile.github')} value={githubUrl} onChange={(e) => setGithubUrl(e.target.value)} />
+          <Input label={t('profile.linkedin')} value={linkedinUrl} onChange={(e) => setLinkedinUrl(e.target.value)} />
+          <Input label={t('profile.telegram')} value={telegramUrl} onChange={(e) => setTelegramUrl(e.target.value)} />
         </div>
         <div className="mt-6">
           <label className="block text-sm font-medium text-slate-700">
@@ -274,6 +304,27 @@ export function StudentProfile() {
           </Button>
         </div>
       </Card>
+      <Card className="mt-6 max-w-2xl">
+        <CardHeader><CardTitle>{t('profile.visibilityTitle')}</CardTitle></CardHeader>
+        <div className="space-y-3 text-sm">
+          {(Object.keys(visibility) as (keyof ProfileVisibilitySettings)[]).map((key) => (
+            <div key={key} className="flex items-center justify-between gap-4">
+              <span>{t(`profile.visibility.${key.replace('_visibility', '')}`)}</span>
+              <select
+                className="rounded border px-2 py-1"
+                value={visibility[key]}
+                onChange={(e) => setVisibility((v) => ({ ...v, [key]: e.target.value }))}
+              >
+                {VISIBILITY_OPTIONS.map((opt) => (
+                  <option key={opt} value={opt}>{t(`profile.visibilityOption.${opt}`)}</option>
+                ))}
+              </select>
+            </div>
+          ))}
+        </div>
+      </Card>
+      {userId && <PortfolioSection studentId={userId} />}
     </div>
+    </RoleLayout>
   )
 }

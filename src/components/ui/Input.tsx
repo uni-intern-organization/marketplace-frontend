@@ -1,28 +1,57 @@
 import type { InputHTMLAttributes, ForwardedRef } from 'react'
 import { forwardRef } from 'react'
+import { Input as AntInput, Form } from 'antd'
+import type { InputRef } from 'antd/es/input'
 
-interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
+interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'size'> {
   label?: string
   error?: string
 }
 
 export const Input = forwardRef(function Input(
-  { label, error, className = '', ...props }: InputProps,
-  ref: ForwardedRef<HTMLInputElement>
+  { label, error, className = '', id, ...props }: InputProps,
+  ref: ForwardedRef<InputRef>
 ) {
+  const inputId = id ?? (label ? label.replace(/\s+/g, '-').toLowerCase() : undefined)
+
   return (
-    <div className="w-full">
-      {label && (
-        <label className="mb-1 block text-sm font-medium text-slate-700">
-          {label}
-        </label>
-      )}
-      <input
-        ref={ref}
-        className={`w-full rounded-lg border border-slate-300 px-3 py-2 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500 disabled:bg-slate-100 ${error ? 'border-red-500 bg-red-50/30 animate-shake' : ''} ${className}`}
+    <Form.Item
+      label={label}
+      validateStatus={error ? 'error' : undefined}
+      help={error}
+      className={`mb-0 w-full ${className}`}
+      htmlFor={inputId}
+    >
+      <AntInput ref={ref} id={inputId} status={error ? 'error' : undefined} {...props} />
+    </Form.Item>
+  )
+})
+
+interface TextAreaProps extends React.TextareaHTMLAttributes<HTMLTextAreaElement> {
+  label?: string
+  error?: string
+}
+
+export const TextArea = forwardRef(function TextArea(
+  { label, error, className = '', id, ...props }: TextAreaProps,
+  ref: ForwardedRef<HTMLTextAreaElement>
+) {
+  const inputId = id ?? (label ? label.replace(/\s+/g, '-').toLowerCase() : undefined)
+
+  return (
+    <Form.Item
+      label={label}
+      validateStatus={error ? 'error' : undefined}
+      help={error}
+      className={`mb-0 w-full ${className}`}
+      htmlFor={inputId}
+    >
+      <AntInput.TextArea
+        id={inputId}
+        status={error ? 'error' : undefined}
         {...props}
+        ref={ref as never}
       />
-      {error && <p className="mt-1 text-sm text-red-600">{error}</p>}
-    </div>
+    </Form.Item>
   )
 })

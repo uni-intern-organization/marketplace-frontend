@@ -3,10 +3,16 @@ export interface Vacancy {
   recruiter_id: string
   title: string
   description: string
+  company_name?: string
   required_skills: string
   location: string
   employment_type: string
   min_experience_years: number
+  listing_tier?: 'basic' | 'standard' | 'premium'
+  status?: string
+  expires_at?: string | null
+  is_featured?: boolean
+  featured_until?: string | null
   created_at: string
 }
 
@@ -22,6 +28,7 @@ export interface CreateVacancyRequest {
   location?: string
   employment_type?: string
   min_experience_years?: number
+  listing_tier?: 'basic' | 'standard' | 'premium'
 }
 
 export interface VacancyFilters {
@@ -30,5 +37,11 @@ export interface VacancyFilters {
   location?: string
   employment_type?: string
   min_experience_years?: number
+  salary_min?: number
+  salary_max?: number
+  created_after?: string
   limit?: number
+  offset?: number
+  tier?: string
+  premium?: boolean
 }

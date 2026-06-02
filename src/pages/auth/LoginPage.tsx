@@ -1,29 +1,58 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
-import { useAuth } from '../../contexts/AuthContext'
+import { useAuth, roleHome } from '../../contexts/AuthContext'
 import { useLocale } from '../../contexts/LocaleContext'
 import { LoginForm } from '../../components/forms/LoginForm'
+import { Input } from '../../components/ui/Input'
+import { Button } from '../../components/ui/Button'
 
 export function LoginPage() {
   const { login, isAuthenticated, role } = useAuth()
   const navigate = useNavigate()
   const [loading, setLoading] = useState(false)
+  const [needs2FA, setNeeds2FA] = useState(false)
+  const [pendingEmail, setPendingEmail] = useState('')
+  const [pendingPassword, setPendingPassword] = useState('')
+  const [totpCode, setTotpCode] = useState('')
   const location = useLocation()
   const fromApply = (location.state as { from?: string } | null)?.from === 'apply'
   const [showHint, setShowHint] = useState(fromApply)
 
-  if (isAuthenticated) {
-    const to = role === 'student' ? '/student' : role === 'recruiter' ? '/recruiter' : '/'
-    navigate(to, { replace: true })
+  if (isAuthenticated && role) {
+    navigate(roleHome(role), { replace: true })
     return null
+  }
+
+  const finishLogin = (user: { role: import('../../types').Role }) => {
+    navigate(roleHome(user.role), { replace: true })
   }
 
   const handleLogin = async (email: string, password: string) => {
     setLoading(true)
     try {
       const user = await login(email, password)
-      const dest = user.role === 'student' ? '/student' : user.role === 'recruiter' ? '/recruiter' : '/'
-      navigate(dest, { replace: true })
+      finishLogin(user)
+    } catch (e) {
+      if (e instanceof Error && e.message === 'requires_2fa') {
+        setPendingEmail(email)
+        setPendingPassword(password)
+        setNeeds2FA(true)
+      } else {
+        throw e
+      }
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const handle2FA = async (e: React.FormEvent) => {
+    e.preventDefault()
+    setLoading(true)
+    try {
+      const user = await login(pendingEmail, pendingPassword, totpCode.trim())
+      finishLogin(user)
+    } catch (err) {
+      throw err
     } finally {
       setLoading(false)
     }
@@ -37,6 +66,7 @@ export function LoginPage() {
     const timer = setTimeout(() => setShowHint(false), 6000)
     return () => clearTimeout(timer)
   }, [fromApply])
+
   return (
     <div className="relative min-h-[80vh] overflow-hidden bg-slate-900">
       <img
@@ -53,8 +83,29 @@ export function LoginPage() {
             </div>
           )}
           <h1 className="mb-6 text-2xl font-bold text-slate-800">{t('auth.login')}</h1>
-          <LoginForm onSubmit={handleLogin} loading={loading} />
+          {needs2FA ? (
+            <form onSubmit={handle2FA} className="space-y-4">
+              <p className="text-sm text-slate-600">{t('auth.enterTotp')}</p>
+              <Input
+                label={t('auth.totpCode')}
+                value={totpCode}
+                onChange={(e) => setTotpCode(e.target.value)}
+                maxLength={6}
+              />
+              <Button type="submit" className="w-full" loading={loading}>{t('auth.verify2FA')}</Button>
+              <Button type="button" variant="ghost" className="w-full" onClick={() => setNeeds2FA(false)}>
+                {t('common.back')}
+              </Button>
+            </form>
+          ) : (
+            <LoginForm onSubmit={handleLogin} loading={loading} />
+          )}
           <p className="mt-4 text-center text-sm text-slate-600">
+            <Link to="/forgot-password" className="font-medium text-indigo-600 hover:text-indigo-500">
+              {t('auth.forgotLink')}
+            </Link>
+          </p>
+          <p className="mt-2 text-center text-sm text-slate-600">
             {t('auth.noAccount')}{' '}
             <Link to="/register" className="font-medium text-indigo-600 hover:text-indigo-500">
               {t('auth.registerPrompt')}

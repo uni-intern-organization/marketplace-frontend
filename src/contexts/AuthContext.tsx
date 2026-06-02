@@ -1,7 +1,8 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
 import { authApi } from '../api'
+import { clearAuthTokens, storeAuthTokens } from '../api/client'
 import type { MeResponse, Role, User } from '../types'
-import { STORAGE_TOKEN_KEY } from '../utils/constants'
+import { STORAGE_REFRESH_KEY, STORAGE_TOKEN_KEY } from '../utils/constants'
 
 interface AuthState {
   user: User | null
@@ -14,13 +15,23 @@ interface AuthState {
 }
 
 interface AuthContextValue extends AuthState {
-  login: (email: string, password: string) => Promise<User>
+  login: (email: string, password: string, totpCode?: string) => Promise<User>
   register: (email: string, password: string, role: Role) => Promise<User>
-  logout: () => void
+  logout: () => Promise<void>
   refreshMe: () => Promise<void>
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null)
+
+function roleHome(role: Role): string {
+  if (role === 'student') return '/student'
+  if (role === 'recruiter') return '/recruiter'
+  if (role === 'moderator') return '/moderator'
+  if (role === 'admin') return '/admin'
+  return '/'
+}
+
+export { roleHome }
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [state, setState] = useState<AuthState>({
@@ -51,7 +62,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         isAuthenticated: true,
       })
     } catch {
-      localStorage.removeItem(STORAGE_TOKEN_KEY)
+      clearAuthTokens()
       setState(s => ({ ...s, user: null, profile: null, userId: null, email: null, role: null, isLoading: false, isAuthenticated: false }))
     }
   }, [])
@@ -68,9 +79,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     return () => window.removeEventListener('auth:logout', onLogout)
   }, [])
 
-  const login = useCallback(async (email: string, password: string) => {
-    const { data } = await authApi.login({ email, password })
-    localStorage.setItem(STORAGE_TOKEN_KEY, data.token)
+  const applyAuthResponse = useCallback(async (data: import('../types').AuthResponse) => {
+    if (!data.token || !data.user) {
+      throw new Error('requires_2fa')
+    }
+    storeAuthTokens(data.token, data.refresh_token)
     setState({
       user: data.user,
       profile: null,
@@ -83,25 +96,28 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     await refreshMe()
     return data.user
   }, [refreshMe])
+
+  const login = useCallback(async (email: string, password: string, totpCode?: string) => {
+    const { data } = await authApi.login({ email, password, totp_code: totpCode })
+    if (data.requires_2fa && !data.token) {
+      throw new Error('requires_2fa')
+    }
+    return applyAuthResponse(data)
+  }, [applyAuthResponse])
 
   const register = useCallback(async (email: string, password: string, role: Role) => {
     const { data } = await authApi.register({ email, password, role })
-    localStorage.setItem(STORAGE_TOKEN_KEY, data.token)
-    setState({
-      user: data.user,
-      profile: null,
-      userId: data.user.id,
-      email: data.user.email,
-      role: data.user.role,
-      isLoading: false,
-      isAuthenticated: true,
-    })
-    await refreshMe()
-    return data.user
-  }, [refreshMe])
+    return applyAuthResponse(data)
+  }, [applyAuthResponse])
 
-  const logout = useCallback(() => {
-    localStorage.removeItem(STORAGE_TOKEN_KEY)
+  const logout = useCallback(async () => {
+    const refreshToken = localStorage.getItem(STORAGE_REFRESH_KEY) ?? undefined
+    try {
+      await authApi.logout(refreshToken)
+    } catch {
+      /* clear local session regardless */
+    }
+    clearAuthTokens()
     setState(s => ({ ...s, user: null, profile: null, userId: null, email: null, role: null, isAuthenticated: false }))
   }, [])
 

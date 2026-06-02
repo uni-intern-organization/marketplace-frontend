@@ -1,5 +1,15 @@
+import type { CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
+import { Layout, Row, Col, Typography, Space } from 'antd'
 import { useLocale } from '../../contexts/LocaleContext'
+
+const { Footer: AntFooter } = Layout
+const { Title, Text } = Typography
+
+const footerLinkStyle: CSSProperties = {
+  color: '#1677ff',
+  display: 'block',
+}
 
 export function Footer() {
   const { t } = useLocale()
@@ -31,43 +41,40 @@ export function Footer() {
   ]
 
   return (
-    <footer className="mt-auto border-t border-slate-200 bg-white">
-      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
-          <div>
-            <Link to="/" className="text-lg font-bold text-indigo-600">
-              jumpy
+    <AntFooter style={{ marginTop: 'auto', padding: '40px 24px 24px' }}>
+      <div style={{ maxWidth: 1280, margin: '0 auto' }}>
+        <Row gutter={[32, 32]}>
+          <Col xs={24} sm={12} lg={6}>
+            <Link to="/">
+              <Title level={4} style={{ margin: 0, color: '#1677ff' }}>
+                jumpy
+              </Title>
             </Link>
-            <p className="mt-2 text-sm text-slate-600">
+            <Text type="secondary" style={{ display: 'block', marginTop: 8 }}>
               {t('footer.description')}
-            </p>
-          </div>
-          {footerSections.map(section => (
-            <div key={section.title}>
-              <h3 className="text-sm font-semibold uppercase tracking-wider text-slate-500">
+            </Text>
+          </Col>
+          {footerSections.map((section) => (
+            <Col xs={24} sm={12} lg={6} key={section.title}>
+              <Text strong type="secondary" style={{ textTransform: 'uppercase', fontSize: 12 }}>
                 {section.title}
-              </h3>
-              <ul className="mt-3 space-y-2">
-                {section.links.map(link => (
-                  <li key={link.to}>
-                    <Link
-                      to={link.to}
-                      className="text-sm text-slate-600 transition hover:text-indigo-600"
-                    >
-                      {link.label}
-                    </Link>
-                  </li>
+              </Text>
+              <Space orientation="vertical" size={4} style={{ display: 'flex', marginTop: 12 }}>
+                {section.links.map((link) => (
+                  <Link key={link.to} to={link.to} style={footerLinkStyle}>
+                    {link.label}
+                  </Link>
                 ))}
-              </ul>
-            </div>
+              </Space>
+            </Col>
           ))}
-        </div>
-        <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-slate-200 pt-8 sm:flex-row">
-          <p className="text-sm text-slate-500">
+        </Row>
+        <div style={{ marginTop: 40, paddingTop: 24, borderTop: '1px solid #f0f0f0', textAlign: 'center' }}>
+          <Text type="secondary">
             © {new Date().getFullYear()} jumpy. {t('footer.copyright')}
-          </p>
+          </Text>
         </div>
       </div>
-    </footer>
+    </AntFooter>
   )
 }
