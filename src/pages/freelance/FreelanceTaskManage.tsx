@@ -1,10 +1,9 @@
 import { useEffect, useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import toast from 'react-hot-toast'
-import { freelanceApi, type FreelanceProposal } from '../../api'
+import { freelanceApi, type FreelanceProposal, type FreelanceSubmission } from '../../api'
 import type { FreelanceTask } from '../../types'
 import { useLocale } from '../../contexts/LocaleContext'
-import { RoleLayout } from '../../components/layout/RoleLayout'
 import { Card } from '../../components/ui/Card'
 import { Button } from '../../components/ui/Button'
 import { PageLoading } from '../../components/ui/Loading'
@@ -16,16 +15,20 @@ export function FreelanceTaskManage() {
   const [task, setTask] = useState<FreelanceTask | null>(null)
   const [proposals, setProposals] = useState<FreelanceProposal[]>([])
   const [loading, setLoading] = useState(true)
+  const [submission, setSubmission] = useState<FreelanceSubmission | null>(null)
+  const [revisionNote, setRevisionNote] = useState('')
 
   const load = () => {
     if (!id) return
     Promise.all([
       freelanceApi.get(id),
       freelanceApi.listProposals(id).catch(() => ({ data: { proposals: [] } })),
+      freelanceApi.getSubmission(id).catch(() => ({ data: { submission: null } })),
     ])
-      .then(([taskRes, propRes]) => {
+      .then(([taskRes, propRes, submissionRes]) => {
         setTask(taskRes.data)
         setProposals(propRes.data.proposals)
+        setSubmission(submissionRes.data.submission)
       })
       .catch(() => setTask(null))
       .finally(() => setLoading(false))
@@ -56,11 +59,22 @@ export function FreelanceTaskManage() {
     }
   }
 
+  const reviewSubmission = async (status: 'accepted' | 'revision_requested') => {
+    if (!submission) return
+    try {
+      await freelanceApi.reviewSubmission(submission.id, status, revisionNote.trim() || undefined)
+      toast.success(status === 'accepted' ? 'Результат принят' : 'Правки отправлены студенту')
+      setRevisionNote('')
+      load()
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : t('common.noResults'))
+    }
+  }
+
   if (loading) return <PageLoading />
   if (!task) return <p>{t('common.noResults')}</p>
 
   return (
-    <RoleLayout role="recruiter">
       <div className="space-y-6">
         <Link to="/recruiter/freelance" className="text-sm text-indigo-600 hover:underline">{t('common.back')}</Link>
         <h1 className="text-2xl font-bold">{task.title}</h1>
@@ -91,9 +105,17 @@ export function FreelanceTaskManage() {
           )}
         </Card>
         {task.status === 'submitted' && (
-          <Button onClick={complete}>{t('freelance.complete')}</Button>
+          <Card className="space-y-3">
+            <h2 className="font-semibold">Результат работы</h2>
+            <p className="text-sm text-slate-600">{submission?.student_note || 'Комментарий не указан'}</p>
+            <textarea value={revisionNote} onChange={(e) => setRevisionNote(e.target.value)} rows={3} placeholder="Что нужно исправить" className="w-full rounded border px-3 py-2 text-sm" />
+            <div className="flex gap-2">
+              <Button onClick={() => reviewSubmission('accepted')}>Принять результат</Button>
+              <Button variant="outline" disabled={!revisionNote.trim()} onClick={() => reviewSubmission('revision_requested')}>Запросить правки</Button>
+              <Button variant="outline" onClick={complete}>{t('freelance.complete')}</Button>
+            </div>
+          </Card>
         )}
       </div>
-    </RoleLayout>
   )
 }

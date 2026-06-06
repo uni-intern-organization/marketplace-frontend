@@ -11,6 +11,8 @@ import { GuestTeaser } from '../../components/GuestTeaser'
 import { Card } from '../../components/ui/Card'
 import { Input } from '../../components/ui/Input'
 import { Modal } from '../../components/ui/Modal'
+import type { FreelanceProposal } from '../../api/freelance'
+import { ApiError } from '../../api/client'
 
 export function FreelanceDetail() {
   const { id } = useParams<{ id: string }>()
@@ -22,6 +24,7 @@ export function FreelanceDetail() {
   const [message, setMessage] = useState('')
   const [bid, setBid] = useState('')
   const [submitting, setSubmitting] = useState(false)
+  const [existingProposal, setExistingProposal] = useState<FreelanceProposal | null>(null)
 
   useEffect(() => {
     if (!id) return
@@ -32,6 +35,13 @@ export function FreelanceDetail() {
       .finally(() => setLoading(false))
   }, [id])
 
+  useEffect(() => {
+    if (!id || role !== 'student') return
+    freelanceApi.listProposals(id)
+      .then(({ data }) => setExistingProposal(data.proposals?.[0] ?? null))
+      .catch(() => setExistingProposal(null))
+  }, [id, role])
+
   const handlePropose = async () => {
     if (!id) return
     setSubmitting(true)
@@ -39,9 +49,30 @@ export function FreelanceDetail() {
       const proposal = [message.trim(), bid.trim() ? `${t('freelance.bidAmount')}: ${bid} ₸` : ''].filter(Boolean).join('\n')
       await freelanceApi.propose(id, proposal || t('freelance.defaultProposal'))
       toast.success(t('freelance.proposalSent'))
+      setExistingProposal({
+        id: 'pending',
+        task_id: id,
+        student_id: '',
+        message: proposal,
+        status: 'pending',
+        created_at: new Date().toISOString(),
+      })
       setApplyOpen(false)
-    } catch {
-      toast.error(t('profile.saveError'))
+    } catch (error) {
+      if (error instanceof ApiError && error.code === 'proposal_exists') {
+        setExistingProposal({
+          id: 'existing',
+          task_id: id,
+          student_id: '',
+          message: '',
+          status: 'pending',
+          created_at: new Date().toISOString(),
+        })
+        setApplyOpen(false)
+        toast.error('Вы уже отправили предложение на эту задачу')
+      } else {
+        toast.error(error instanceof Error ? error.message : t('profile.saveError'))
+      }
     } finally {
       setSubmitting(false)
     }
@@ -51,7 +82,7 @@ export function FreelanceDetail() {
   if (!task) return <p>{t('common.noResults')}</p>
 
   return (
-    <Card>
+    <Card className="editorial-detail-card">
       <h1 className="text-2xl font-bold">{task.title}</h1>
       <GuestTeaser isGuest={!isAuthenticated} title={t('guest.needAuthTitle')}>
         <p className="mt-2 text-slate-600">{task.description}</p>
@@ -59,8 +90,8 @@ export function FreelanceDetail() {
         <p className="text-sm text-slate-500">{t('freelance.escrow')}: {task.escrow_status}</p>
       </GuestTeaser>
       {isAuthenticated && role === 'student' && task.status === 'open' && (
-        <Button className="mt-6" onClick={() => setApplyOpen(true)}>
-          {t('freelance.apply')}
+        <Button className="mt-6" disabled={Boolean(existingProposal)} onClick={() => setApplyOpen(true)}>
+          {existingProposal ? `Предложение отправлено · ${existingProposal.status}` : t('freelance.apply')}
         </Button>
       )}
       <Modal isOpen={applyOpen} onClose={() => setApplyOpen(false)} title={t('freelance.applyModalTitle')}>

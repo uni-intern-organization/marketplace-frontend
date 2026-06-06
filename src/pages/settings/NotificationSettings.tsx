@@ -6,6 +6,8 @@ import { useLocale } from '../../contexts/LocaleContext'
 import { Card, CardHeader, CardTitle } from '../../components/ui/Card'
 import { Button } from '../../components/ui/Button'
 import { PageLoading } from '../../components/ui/Loading'
+import { RoleLayout } from '../../components/layout/RoleLayout'
+import { useAuth } from '../../contexts/AuthContext'
 
 const NOTIFICATION_TYPES = [
   'application_status',
@@ -25,6 +27,7 @@ function urlBase64ToUint8Array(base64String: string) {
 
 export function NotificationSettings() {
   const { t } = useLocale()
+  const { role } = useAuth()
   const [loading, setLoading] = useState(true)
   const [prefs, setPrefs] = useState<NotificationPreference[]>([])
   const [pushStatus, setPushStatus] = useState<'default' | 'granted' | 'denied'>('default')
@@ -36,13 +39,13 @@ export function NotificationSettings() {
     }
     notificationsApi
       .getPreferences()
-      .then(({ data }) => setPrefs(data.preferences))
+      .then(({ data }) => setPrefs(Array.isArray(data.preferences) ? data.preferences : []))
       .catch(() => toast.error(t('common.noResults')))
       .finally(() => setLoading(false))
   }, [t])
 
   const getPref = (type: string): NotificationPreference => {
-    const existing = prefs.find((p) => p.notification_type === type)
+    const existing = Array.isArray(prefs) ? prefs.find((p) => p.notification_type === type) : undefined
     return existing ?? {
       notification_type: type,
       channel_in_app: true,
@@ -57,7 +60,7 @@ export function NotificationSettings() {
     try {
       await notificationsApi.updatePreference(next)
       setPrefs((prev) => {
-        const filtered = prev.filter((p) => p.notification_type !== type)
+        const filtered = (Array.isArray(prev) ? prev : []).filter((p) => p.notification_type !== type)
         return [...filtered, next]
       })
       toast.success(t('notifications.saved'))
@@ -101,9 +104,7 @@ export function NotificationSettings() {
     }
   }
 
-  if (loading) return <PageLoading />
-
-  return (
+  const content = (
     <div className="mx-auto max-w-2xl space-y-6">
       <h1 className="text-2xl font-bold text-slate-800">{t('notifications.settingsTitle')}</h1>
 
@@ -151,4 +152,10 @@ export function NotificationSettings() {
       </Card>
     </div>
   )
+
+  if (role === 'student' || role === 'recruiter') {
+    return <RoleLayout role={role}>{loading ? <PageLoading /> : content}</RoleLayout>
+  }
+
+  return loading ? <PageLoading /> : content
 }

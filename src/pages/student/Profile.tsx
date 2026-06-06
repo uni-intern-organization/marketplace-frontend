@@ -15,6 +15,7 @@ import { PortfolioSection } from '../../components/PortfolioSection'
 import { RoleLayout } from '../../components/layout/RoleLayout'
 import { VISIBILITY_OPTIONS } from '../../utils/constants'
 import type { ProfileVisibilitySettings } from '../../types/profile'
+import { Avatar } from '../../components/ui/Avatar'
 
 const REQUIRED_FIELDS_COUNT = 7
 
@@ -41,6 +42,13 @@ export function StudentProfile() {
   const [githubUrl, setGithubUrl] = useState('')
   const [linkedinUrl, setLinkedinUrl] = useState('')
   const [telegramUrl, setTelegramUrl] = useState('')
+  const [behanceUrl, setBehanceUrl] = useState('')
+  const [university, setUniversity] = useState('')
+  const [courseYear, setCourseYear] = useState(0)
+  const [specialty, setSpecialty] = useState('')
+  const [gpa, setGpa] = useState('')
+  const [avatarKey, setAvatarKey] = useState<string | null>(null)
+  const [avatarPreview, setAvatarPreview] = useState<string | null>(null)
   const [visibility, setVisibility] = useState<ProfileVisibilitySettings>({
     skills_visibility: 'public',
     education_visibility: 'public',
@@ -75,8 +83,19 @@ export function StudentProfile() {
     setGithubUrl(p.github_url ?? '')
     setLinkedinUrl(p.linkedin_url ?? '')
     setTelegramUrl(p.telegram_url ?? '')
+    setBehanceUrl(p.behance_url ?? '')
+    setUniversity(p.university ?? '')
+    setCourseYear(p.course_year ?? 0)
+    setSpecialty(p.specialty ?? '')
+    setGpa(p.gpa ? String(p.gpa) : '')
+    setAvatarKey(p.avatar_url ?? null)
     setResumeUrl(p.resume_url ?? null)
   }, [userId, p])
+
+  useEffect(() => {
+    if (!avatarKey) return
+    filesApi.getFileUrl(avatarKey).then(({ data }) => setAvatarPreview(data.url)).catch(() => {})
+  }, [avatarKey])
 
   useEffect(() => {
     profileApi.getVisibility().then(({ data }) => setVisibility(data)).catch(() => {})
@@ -127,6 +146,11 @@ export function StudentProfile() {
         github_url: githubUrl.trim() || undefined,
         linkedin_url: linkedinUrl.trim() || undefined,
         telegram_url: telegramUrl.trim() || undefined,
+        behance_url: behanceUrl.trim() || undefined,
+        university: university.trim() || undefined,
+        course_year: courseYear || undefined,
+        specialty: specialty.trim() || undefined,
+        gpa: gpa ? Number(gpa) : undefined,
       })
       await profileApi.updateVisibility(visibility)
       await refreshMe()
@@ -136,6 +160,20 @@ export function StudentProfile() {
     } finally {
       setSaving(false)
     }
+  }
+
+  const handleAvatarUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0]
+    if (!file) return
+    try {
+      const { data } = await filesApi.uploadAvatar(file)
+      setAvatarKey(data.object_key)
+      setAvatarPreview(URL.createObjectURL(file))
+      toast.success('Фото профиля загружено')
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : 'Ошибка загрузки')
+    }
+    e.target.value = ''
   }
 
   const handleResumeUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -183,6 +221,13 @@ export function StudentProfile() {
           <CardTitle>{t('profile.mainData')}</CardTitle>
         </CardHeader>
         <div className="space-y-4">
+          <div className="flex items-center gap-4">
+            <Avatar src={avatarPreview} name={fullName} size="lg" />
+            <label className="cursor-pointer text-sm font-medium text-[var(--color-primary)]">
+              Загрузить фото
+              <input type="file" accept=".png,.jpg,.jpeg,.webp" className="hidden" onChange={handleAvatarUpload} />
+            </label>
+          </div>
           <Input
             label={t('profile.fullName')}
             value={fullName}
@@ -238,6 +283,10 @@ export function StudentProfile() {
             }}
             error={errors.education}
           />
+          <Input label="Специальность" value={specialty} onChange={(e) => setSpecialty(e.target.value)} />
+          <Input label="Университет" value={university} onChange={(e) => setUniversity(e.target.value)} />
+          <Select label="Курс обучения" value={String(courseYear || '')} onChange={(e) => setCourseYear(Number(e.target.value))} options={[{ value: '', label: 'Не указан' }, ...[1, 2, 3, 4, 5, 6].map((value) => ({ value: String(value), label: `${value} курс` }))]} />
+          <Input label="Средняя оценка (GPA)" type="number" min="0" max="4" step="0.01" value={gpa} onChange={(e) => setGpa(e.target.value)} />
           <Select
             label={t('profile.experience')}
             options={[
@@ -272,6 +321,7 @@ export function StudentProfile() {
           <Input label={t('profile.github')} value={githubUrl} onChange={(e) => setGithubUrl(e.target.value)} />
           <Input label={t('profile.linkedin')} value={linkedinUrl} onChange={(e) => setLinkedinUrl(e.target.value)} />
           <Input label={t('profile.telegram')} value={telegramUrl} onChange={(e) => setTelegramUrl(e.target.value)} />
+          <Input label="Behance" value={behanceUrl} onChange={(e) => setBehanceUrl(e.target.value)} />
         </div>
         <div className="mt-6">
           <label className="block text-sm font-medium text-slate-700">

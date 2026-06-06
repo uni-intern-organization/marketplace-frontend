@@ -52,8 +52,9 @@ export function Button({
       size={sizeMap[size]}
       loading={loading}
       disabled={disabled}
-      className={className}
+      className={`editorial-button ${className}`}
       htmlType={type}
+      aria-busy={loading || undefined}
     >
       {children}
     </AntButton>

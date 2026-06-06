@@ -7,6 +7,7 @@ import { Card } from '../ui/Card'
 import { Badge } from '../ui/Badge'
 import { MatchScore } from '../ui/MatchScore'
 import { parseSkills } from '../../utils/helpers'
+import { BriefcaseBusiness, Clock3, Code2, MapPin } from 'lucide-react'
 
 interface JobCardProps {
   job: Vacancy | VacancyWithScore | (Vacancy & { matchedFields?: string[]; highlightText?: string })
@@ -46,7 +47,7 @@ export function JobCard({ job, detailHref, showMatch, highlightText, matchedFiel
   const href = detailHref ?? `/jobs/${job.id}`
 
   const cardInner = (
-    <Card className="h-full transition hover:shadow-lg hover:border-indigo-300 transform hover:scale-[1.02] duration-300 bg-gradient-to-br from-white to-slate-50 border-slate-200 hover:from-indigo-50">
+    <Card className="editorial-job-card h-full">
         <div className="flex h-full flex-col gap-4">
           {jobMatchedFields.length > 0 && (
             <div className="flex flex-wrap gap-1.5">
@@ -74,7 +75,7 @@ export function JobCard({ job, detailHref, showMatch, highlightText, matchedFiel
                 <HighlightedText text={job.title || t('common.noResults')} highlight={jobHighlightText} />
               </h3>
               <p className="mt-1 flex items-center gap-1 text-sm text-slate-500">
-                <span>📍</span>
+                <MapPin size={14} />
                 <HighlightedText text={job.location} highlight={jobHighlightText} />
               </p>
             </div>
@@ -93,7 +94,7 @@ export function JobCard({ job, detailHref, showMatch, highlightText, matchedFiel
 
           <div className="space-y-2">
             <div className="flex items-center gap-2 text-xs font-semibold text-slate-700">
-              <span>💻</span>
+              <Code2 size={14} />
               {t('jobs.requiredSkills')}
             </div>
             <div className="flex flex-wrap gap-1.5">
@@ -112,12 +113,12 @@ export function JobCard({ job, detailHref, showMatch, highlightText, matchedFiel
 
           <div className="flex flex-wrap gap-2 border-t border-slate-100 pt-2">
             <div className="flex items-center gap-1.5 text-xs text-slate-600">
-              <span className="text-blue-500">🕐</span>
+              <Clock3 size={14} />
               <span className="font-medium">{t(`employment.${job.employment_type}`)}</span>
             </div>
             {job.min_experience_years > 0 && (
               <div className="flex items-center gap-1.5 text-xs text-slate-600">
-                <span className="text-amber-500">💼</span>
+                <BriefcaseBusiness size={14} />
                 <span>
                   от {job.min_experience_years} {t('candidates.years')}
                 </span>

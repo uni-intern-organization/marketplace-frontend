@@ -18,7 +18,7 @@ export function VacancyCard({ job, variant = 'grid', showApply, onApply }: Vacan
 
   if (variant === 'list') {
     return (
-      <div className="group flex items-center gap-4 rounded-[var(--radius-md)] border border-[var(--color-border)] bg-white px-4 py-3 hover:shadow-sm">
+      <div className="editorial-list-card group flex items-center gap-4 rounded-[var(--radius-md)] border border-[var(--color-border)] bg-white px-4 py-3 hover:shadow-sm">
         <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[var(--color-primary-light)] text-sm font-bold text-[var(--color-primary)]">
           {job.company_name?.[0] ?? '?'}
         </div>
@@ -41,13 +41,16 @@ export function VacancyCard({ job, variant = 'grid', showApply, onApply }: Vacan
   return (
     <Link
       to={`/jobs/${job.id}`}
-      className={`flex h-[220px] flex-col rounded-[var(--radius-md)] border bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md ${isPremium ? 'border-[var(--color-accent)]' : 'border-[var(--color-border)]'}`}
+      className={`editorial-vacancy-card flex h-[220px] flex-col rounded-[var(--radius-md)] border bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md ${isPremium ? 'border-[var(--color-accent)]' : 'border-[var(--color-border)]'}`}
     >
       <div className="flex items-start justify-between">
         <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-[var(--color-primary-light)] font-bold text-[var(--color-primary)]">
           {job.company_name?.[0] ?? '?'}
         </div>
-        {isPremium && <Badge variant="warning">Premium</Badge>}
+        <div className="flex flex-col items-end gap-1">
+          {job.company_verified && <Badge variant="success">Верифицирован</Badge>}
+          {isPremium && <Badge variant="warning">Premium</Badge>}
+        </div>
       </div>
       <h3 className="mt-3 line-clamp-2 font-semibold text-[var(--color-heading)]">{job.title}</h3>
       <p className="text-sm text-[var(--color-text-muted)]">{job.company_name}</p>

@@ -3,7 +3,6 @@ import toast from 'react-hot-toast'
 import { billingApi } from '../../api'
 import { useAuth } from '../../contexts/AuthContext'
 import { useLocale } from '../../contexts/LocaleContext'
-import { RoleLayout } from '../../components/layout/RoleLayout'
 import { CheckoutModal } from '../../components/billing/CheckoutModal'
 import type { BillingMe, BillingPlan } from '../../types/billing'
 import { Card, CardHeader, CardTitle } from '../../components/ui/Card'
@@ -61,7 +60,6 @@ export function RecruiterBillingPage() {
   const activePlan = me?.plan ?? 'free'
 
   return (
-    <RoleLayout role="recruiter">
       <div className="mx-auto max-w-5xl space-y-6">
         <div>
           <h1 className="text-2xl font-bold text-slate-800">{t('billing.title')}</h1>
@@ -146,6 +144,5 @@ export function RecruiterBillingPage() {
           onConfirm={subscribe}
         />
       </div>
-    </RoleLayout>
   )
 }

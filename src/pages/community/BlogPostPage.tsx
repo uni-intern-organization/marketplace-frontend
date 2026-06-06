@@ -92,7 +92,7 @@ export function BlogPostPage() {
     post.authorRole === 'editorial' ? t('blog.editorial') : t(`roles.${post.authorRole}`)
 
   return (
-    <article className="mx-auto max-w-2xl">
+    <article className="editorial-article mx-auto max-w-3xl">
       <Link to="/blog" className="text-sm font-medium text-indigo-600 hover:underline">
         ← {t('blog.backToList')}
       </Link>

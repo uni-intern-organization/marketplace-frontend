@@ -68,7 +68,7 @@ export function LoginPage() {
   }, [fromApply])
 
   return (
-    <div className="relative min-h-[80vh] overflow-hidden bg-slate-900">
+    <div className="editorial-auth relative min-h-[80vh] overflow-hidden bg-slate-900">
       <img
         src="https://images.unsplash.com/photo-1542744173-05336fcc7ad4?w=1600&auto=format&fit=crop&q=80"
         alt=""
@@ -76,7 +76,7 @@ export function LoginPage() {
       />
       <div className="absolute inset-0 bg-gradient-to-br from-slate-900/90 via-slate-900/70 to-indigo-900/80" />
       <div className="relative mx-auto flex min-h-[80vh] max-w-md flex-col justify-center px-4">
-        <div className="rounded-xl border border-slate-200/80 bg-white/95 p-8 shadow-xl backdrop-blur-sm">
+        <div className="editorial-auth-card rounded-xl border border-slate-200/80 bg-white/95 p-8 shadow-xl backdrop-blur-sm">
           {showHint && (
             <div className="mb-4 transform rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-2 text-xs text-indigo-800 shadow-sm transition-all duration-300 ease-out sm:text-sm">
               {t('home.signInToApply')}

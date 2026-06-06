@@ -9,7 +9,7 @@ interface ModalProps {
 
 export function Modal({ isOpen, onClose, title, children }: ModalProps) {
   return (
-    <AntModal open={isOpen} onCancel={onClose} title={title} footer={null} destroyOnHidden>
+    <AntModal rootClassName="editorial-modal" centered open={isOpen} onCancel={onClose} title={title} footer={null} destroyOnHidden>
       {children}
     </AntModal>
   )

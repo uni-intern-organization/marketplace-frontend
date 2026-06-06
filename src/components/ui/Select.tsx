@@ -47,7 +47,7 @@ export const Select = forwardRef(function Select(
         onBlur={onBlur}
         disabled={disabled}
         allowClear={Boolean(placeholderOption)}
-        className="w-full"
+        className="editorial-select w-full"
       />
     </Form.Item>
   )

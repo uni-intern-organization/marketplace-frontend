@@ -13,7 +13,8 @@ export function Chip({ children, active, onClick, className = '' }: ChipProps) {
     <Tag
       type={onClick ? 'button' : undefined}
       onClick={onClick}
-      className={`inline-flex h-8 items-center rounded-full px-3 text-sm font-medium transition-colors ${
+      aria-pressed={onClick ? Boolean(active) : undefined}
+      className={`editorial-chip inline-flex h-8 items-center rounded-full px-3 text-sm font-medium transition-colors ${
         active
           ? 'bg-[var(--color-primary-light)] text-[var(--color-primary)]'
           : 'bg-[var(--color-bg-muted)] text-[var(--color-text)] hover:bg-[var(--color-border)]'

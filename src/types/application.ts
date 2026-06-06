@@ -12,6 +12,14 @@ export interface Application {
   student_full_name?: string
   cover_letter?: string
   status: string
+  interview_format?: 'online' | 'offline'
+  interview_message?: string
+  proposed_slots?: string[]
+  interview_scheduled_at?: string
+  decision_reason?: string
+  offer_start_date?: string
+  offer_terms?: string
+  offer_duration?: string
   created_at: string
 }
 
@@ -25,9 +33,26 @@ export interface CreateApplicationRequest {
 
 /** Статусы отклика; `Completed` — стажировка завершена (нужен для отзывов о стажировке). */
 export type ApplicationStatus =
-  | 'pending'
+  | 'new'
   | 'viewed'
-  | 'accepted'
+  | 'under_review'
+  | 'interview_invited'
+  | 'interview_scheduled'
+  | 'awaiting_decision'
+  | 'offer_sent'
+  | 'hired'
   | 'rejected'
-  | 'Completed'
+  | 'rejected_after_interview'
   | 'completed'
+
+export interface UpdateApplicationRequest {
+  status: ApplicationStatus
+  interview_format?: 'online' | 'offline'
+  interview_message?: string
+  proposed_slots?: string[]
+  interview_scheduled_at?: string
+  decision_reason?: string
+  offer_start_date?: string
+  offer_terms?: string
+  offer_duration?: string
+}

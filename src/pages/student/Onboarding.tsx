@@ -16,6 +16,7 @@ export function StudentOnboarding() {
   const navigate = useNavigate()
   const [step, setStep] = useState(1)
   const [specialty, setSpecialty] = useState('')
+  const [university, setUniversity] = useState('')
   const [skills, setSkills] = useState('')
   const [interests, setInterests] = useState<string[]>([])
   const [loading, setLoading] = useState(false)
@@ -29,6 +30,8 @@ export function StudentOnboarding() {
     try {
       await profileApi.updateStudent({
         education: specialty,
+        specialty,
+        university,
         skills,
         bio: interests.length ? `Интересы: ${interests.join(', ')}` : undefined,
       })
@@ -61,6 +64,7 @@ export function StudentOnboarding() {
             <>
               <h1 className="text-xl font-bold">{t('onboarding.step1') || 'Специальность'}</h1>
               <Input className="mt-4" value={specialty} onChange={(e) => setSpecialty(e.target.value)} placeholder="Информационные системы" />
+              <Input className="mt-3" value={university} onChange={(e) => setUniversity(e.target.value)} placeholder="Университет" />
             </>
           )}
           {step === 2 && (
@@ -72,7 +76,7 @@ export function StudentOnboarding() {
           {step === 3 && (
             <>
               <h1 className="text-xl font-bold">{t('onboarding.step3') || 'Фото профиля'}</h1>
-              <p className="mt-2 text-sm text-[var(--color-text-muted)]">{t('onboarding.photoHint') || 'Загрузите в разделе профиля позже'}</p>
+              <input type="file" accept=".png,.jpg,.jpeg,.webp" className="mt-4" onChange={(e) => e.target.files?.[0] && filesApi.uploadAvatar(e.target.files[0]).then(() => toast.success('Фото загружено')).catch(() => toast.error(t('common.noResults')))} />
             </>
           )}
           {step === 4 && (

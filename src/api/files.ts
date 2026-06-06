@@ -48,6 +48,14 @@ export const filesApi = {
     })
   },
 
+  uploadAvatar(file: File) {
+    const form = new FormData()
+    form.append('avatar', file)
+    return api.post<{ object_key: string }>('/api/files/avatar', form, {
+      headers: { 'Content-Type': 'multipart/form-data' },
+    })
+  },
+
   /**
    * Запрашивает свежий presigned URL по ключу объекта.
    * Если передан полный URL (например из профиля) — извлекает key и запрашивает новый URL,

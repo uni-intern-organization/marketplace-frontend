@@ -16,6 +16,7 @@ import {
   CreditCard,
   ChevronDown,
   ChevronRight,
+  Megaphone,
   Lock,
 } from 'lucide-react'
 import { useState, useEffect } from 'react'
@@ -126,6 +127,7 @@ export function Sidebar({ role, collapsed }: SidebarProps) {
       ],
     },
     { key: '/recruiter/analytics', label: t('billing.analyticsTitle'), icon: <BarChart3 className="h-5 w-5" /> },
+    { key: '/recruiter/promotion', label: t('sidebar.promotion'), icon: <Megaphone className="h-5 w-5" /> },
     { key: '/recruiter/billing', label: t('sidebar.billing'), icon: <CreditCard className="h-5 w-5" /> },
     { key: '/messages', label: t('sidebar.messages'), icon: <MessageSquare className="h-5 w-5" /> },
     { key: '/recruiter/profile', label: t('sidebar.companyProfile'), icon: <Users className="h-5 w-5" /> },
@@ -140,7 +142,7 @@ export function Sidebar({ role, collapsed }: SidebarProps) {
 
   return (
     <aside
-      className="hidden shrink-0 flex-col border-r border-[var(--color-border)] bg-white md:flex"
+      className="workspace-sidebar hidden shrink-0 flex-col border-r border-[var(--color-border)] bg-white md:flex"
       style={{ width: collapsed ? 'var(--sidebar-collapsed)' : 'var(--sidebar-width)' }}
     >
       <div className={`flex items-center gap-3 border-b border-[var(--color-border)] p-4 ${collapsed ? 'justify-center' : ''}`}>
@@ -161,6 +163,7 @@ export function Sidebar({ role, collapsed }: SidebarProps) {
                 <button
                   type="button"
                   onClick={() => toggleGroup(item.key)}
+                  title={collapsed ? item.label : undefined}
                   className={`flex w-full items-center gap-3 rounded-[var(--radius-sm)] px-3 py-2.5 text-sm font-medium text-[var(--color-text)] hover:bg-[var(--color-bg)] ${collapsed ? 'justify-center' : ''}`}
                 >
                   {item.icon}
@@ -206,6 +209,7 @@ export function Sidebar({ role, collapsed }: SidebarProps) {
             <Link
               key={item.key}
               to={item.key}
+              title={collapsed ? item.label : undefined}
               className={`mb-1 flex items-center gap-3 rounded-[var(--radius-sm)] px-3 py-2.5 text-sm font-medium transition-colors ${
                 isActive(item.key) ? 'bg-[var(--color-primary-light)] text-[var(--color-primary)]' : 'text-[var(--color-text)] hover:bg-[var(--color-bg)]'
               } ${collapsed ? 'justify-center' : ''}`}
@@ -256,7 +260,7 @@ export function MobileTabBar({ role }: { role: Role }) {
 
   return (
     <nav
-      className="fixed bottom-0 left-0 right-0 z-40 flex border-t border-[var(--color-border)] bg-white md:hidden"
+      className="workspace-mobile-nav fixed bottom-0 left-0 right-0 z-40 flex border-t border-[var(--color-border)] bg-white md:hidden"
       style={{ height: 'var(--tab-bar-height)' }}
       aria-label="Mobile navigation"
     >

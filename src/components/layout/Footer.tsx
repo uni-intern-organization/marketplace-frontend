@@ -1,80 +1,28 @@
-import type { CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
-import { Layout, Row, Col, Typography, Space } from 'antd'
-import { useLocale } from '../../contexts/LocaleContext'
+import { ArrowRight, Send } from 'lucide-react'
 
-const { Footer: AntFooter } = Layout
-const { Title, Text } = Typography
-
-const footerLinkStyle: CSSProperties = {
-  color: '#1677ff',
-  display: 'block',
-}
+const sections = [
+  { title: 'Возможности', links: [['Стажировки', '/jobs'], ['Фриланс', '/freelance'], ['Хакатоны', '/hackathons'], ['Career AI', '/career-ai']] },
+  { title: 'Компаниям', links: [['Найти кандидатов', '/recruiter'], ['Разместить вакансию', '/recruiter/jobs/new'], ['Организовать хакатон', '/recruiter/hackathons/new']] },
+  { title: 'Steppy', links: [['О платформе', '/'], ['Журнал', '/blog'], ['Отзывы', '/reviews'], ['Войти', '/login']] },
+]
 
 export function Footer() {
-  const { t } = useLocale()
-  const footerSections = [
-    {
-      title: t('footer.vacancies'),
-      links: [
-        { to: '/', label: t('footer.allVacancies') },
-        { to: '/jobs', label: t('footer.searchInternships') },
-      ],
-    },
-    {
-      title: t('footer.forRecruiters'),
-      links: [
-        { to: '/recruiter/jobs', label: t('footer.myVacancies') },
-        { to: '/recruiter/jobs/new', label: t('footer.postVacancy') },
-        { to: '/recruiter/applications', label: t('footer.applications') },
-      ],
-    },
-    {
-      title: t('footer.about'),
-      links: [
-        { to: '/', label: t('footer.main') },
-        { to: '/blog', label: t('footer.blog') },
-        { to: '/login', label: t('footer.login') },
-        { to: '/register', label: t('footer.register') },
-      ],
-    },
-  ]
-
   return (
-    <AntFooter style={{ marginTop: 'auto', padding: '40px 24px 24px' }}>
-      <div style={{ maxWidth: 1280, margin: '0 auto' }}>
-        <Row gutter={[32, 32]}>
-          <Col xs={24} sm={12} lg={6}>
-            <Link to="/">
-              <Title level={4} style={{ margin: 0, color: '#1677ff' }}>
-                jumpy
-              </Title>
-            </Link>
-            <Text type="secondary" style={{ display: 'block', marginTop: 8 }}>
-              {t('footer.description')}
-            </Text>
-          </Col>
-          {footerSections.map((section) => (
-            <Col xs={24} sm={12} lg={6} key={section.title}>
-              <Text strong type="secondary" style={{ textTransform: 'uppercase', fontSize: 12 }}>
-                {section.title}
-              </Text>
-              <Space orientation="vertical" size={4} style={{ display: 'flex', marginTop: 12 }}>
-                {section.links.map((link) => (
-                  <Link key={link.to} to={link.to} style={footerLinkStyle}>
-                    {link.label}
-                  </Link>
-                ))}
-              </Space>
-            </Col>
-          ))}
-        </Row>
-        <div style={{ marginTop: 40, paddingTop: 24, borderTop: '1px solid #f0f0f0', textAlign: 'center' }}>
-          <Text type="secondary">
-            © {new Date().getFullYear()} jumpy. {t('footer.copyright')}
-          </Text>
+    <footer className="site-footer">
+      <div className="footer-horizon"><div /><div /><div /></div>
+      <div className="footer-inner">
+        <div className="footer-brand">
+          <Link to="/" className="footer-logo"><span>S</span> Steppy</Link>
+          <p>Место, где амбиции встречаются с реальными возможностями.</p>
+          <div className="footer-social"><a href="#" aria-label="Instagram">IG</a><a href="#" aria-label="LinkedIn">IN</a><a href="#" aria-label="Telegram"><Send size={18} /></a></div>
         </div>
+        {sections.map((section) => (
+          <div className="footer-column" key={section.title}><h3>{section.title}</h3>{section.links.map(([label, to]) => <Link key={label} to={to}>{label}</Link>)}</div>
+        ))}
+        <div className="footer-newsletter"><h3>Редкие, но полезные письма</h3><p>Новые возможности и честные советы о карьере.</p><form onSubmit={(event) => event.preventDefault()}><input placeholder="Ваш email" type="email" /><button type="submit" aria-label="Подписаться"><ArrowRight size={18} /></button></form></div>
       </div>
-    </AntFooter>
+      <div className="footer-bottom"><span>© {new Date().getFullYear()} Steppy</span><span>Сделано для следующего поколения специалистов</span><span>Privacy · Terms</span></div>
+    </footer>
   )
 }

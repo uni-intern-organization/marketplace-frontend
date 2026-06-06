@@ -3,7 +3,7 @@ import { Button } from '../../components/ui/Button'
 
 export function Unauthorized() {
   return (
-    <div className="flex min-h-[50vh] flex-col items-center justify-center text-center">
+    <div className="editorial-empty-page flex min-h-[50vh] flex-col items-center justify-center text-center">
       <h1 className="text-2xl font-bold text-slate-800">Доступ запрещён</h1>
       <p className="mt-2 text-slate-600">Войдите или зарегистрируйтесь</p>
       <div className="mt-6 flex gap-4">

@@ -22,7 +22,7 @@ export const Input = forwardRef(function Input(
       className={`mb-0 w-full ${className}`}
       htmlFor={inputId}
     >
-      <AntInput ref={ref} id={inputId} status={error ? 'error' : undefined} {...props} />
+      <AntInput className="editorial-input" ref={ref} id={inputId} status={error ? 'error' : undefined} aria-invalid={Boolean(error)} {...props} />
     </Form.Item>
   )
 })
@@ -49,7 +49,9 @@ export const TextArea = forwardRef(function TextArea(
       <AntInput.TextArea
         id={inputId}
         status={error ? 'error' : undefined}
+        aria-invalid={Boolean(error)}
         {...props}
+        className="editorial-input"
         ref={ref as never}
       />
     </Form.Item>

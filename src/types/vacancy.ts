@@ -13,11 +13,15 @@ export interface Vacancy {
   expires_at?: string | null
   is_featured?: boolean
   featured_until?: string | null
+  company_verified?: boolean
   created_at: string
 }
 
 export interface VacancyWithScore extends Vacancy {
   match_score: number
+  matched_skills?: string[]
+  missing_skills?: string[]
+  match_explanation?: string
 }
 
 export interface CreateVacancyRequest {

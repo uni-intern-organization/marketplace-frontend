@@ -29,7 +29,10 @@ export function PortfolioSection({ studentId }: { studentId: string }) {
           {data.internships?.length ? (
             <ul className="mt-1 list-disc pl-5">
               {data.internships.map((i) => (
-                <li key={i.application_id}>{i.status}</li>
+                <li key={i.application_id}>
+                  {i.vacancy_title || 'Стажировка'}
+                  {i.company_name ? ` · ${i.company_name}` : ''} · {i.status}
+                </li>
               ))}
             </ul>
           ) : (
@@ -54,6 +57,21 @@ export function PortfolioSection({ studentId }: { studentId: string }) {
             <ul className="mt-1 list-disc pl-5">
               {data.achievements.map((a) => (
                 <li key={a.hackathon_id}>{a.theme} — {a.place} место</li>
+              ))}
+            </ul>
+          ) : (
+            <p className="text-slate-500">—</p>
+          )}
+        </div>
+        <div>
+          <h4 className="font-semibold">Отзывы компаний</h4>
+          {data.reviews?.length ? (
+            <ul className="mt-1 space-y-2">
+              {data.reviews.map((review) => (
+                <li key={review.id}>
+                  <strong>{review.company_name}</strong> · {review.rating}/5
+                  {review.comment ? <p className="text-slate-600">{review.comment}</p> : null}
+                </li>
               ))}
             </ul>
           ) : (

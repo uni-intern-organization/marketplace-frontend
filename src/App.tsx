@@ -50,6 +50,8 @@ import { AiAssistant } from './pages/student/AiAssistant'
 
 import { MyFreelance } from './pages/student/MyFreelance'
 
+import { RecruiterLayout } from './components/layout/RecruiterLayout'
+
 import { RecruiterDashboard } from './pages/recruiter/Dashboard'
 
 import { MyJobs } from './pages/recruiter/MyJobs'
@@ -70,6 +72,18 @@ import { CompanyProfile } from './pages/recruiter/CompanyProfile'
 
 import { RecruiterBillingPage } from './pages/recruiter/Billing'
 
+import { BillingConfirmPage } from './pages/recruiter/BillingConfirm'
+
+import { BillingPayPage } from './pages/recruiter/BillingPay'
+
+import { BillingSuccessPage } from './pages/recruiter/BillingSuccess'
+
+import { RecruiterBannersPage } from './pages/recruiter/Banners'
+
+import { BannerCreatePage } from './pages/recruiter/BannerCreate'
+
+import { BannerStatusPage } from './pages/recruiter/BannerStatus'
+
 import { RecruiterAnalyticsPage } from './pages/recruiter/Analytics'
 
 import { BlogListPage } from './pages/community/BlogListPage'
@@ -84,11 +98,19 @@ import { MessagesPage } from './pages/shared/MessagesPage'
 
 import { NotificationSettings } from './pages/settings/NotificationSettings'
 
+import { ModeratorLayout } from './components/layout/ModeratorLayout'
+
 import { ModeratorDashboard } from './pages/moderator/ModeratorDashboard'
 
 import { ModeratorQueue } from './pages/moderator/ModeratorQueue'
 
+import { ModeratorComplaints } from './pages/moderator/ModeratorComplaints'
+
 import { ModeratorDisputes } from './pages/moderator/ModeratorDisputes'
+
+import { ModeratorDisputeDetail } from './pages/moderator/ModeratorDisputeDetail'
+
+import { ModeratorVerifications } from './pages/moderator/ModeratorVerifications'
 
 import { AdminDashboard } from './pages/admin/AdminDashboard'
 
@@ -101,6 +123,14 @@ import { AdminAudit } from './pages/admin/AdminAudit'
 import { AdminTariffs } from './pages/admin/AdminTariffs'
 
 import { AdminVerifications } from './pages/admin/AdminVerifications'
+
+import { AdminBannersPage } from './pages/admin/AdminBanners'
+
+import { AdminStaffTasks } from './pages/admin/AdminStaffTasks'
+
+import { AdminSettings } from './pages/admin/AdminSettings'
+
+import { AdminAnalyticsPage } from './pages/admin/AdminAnalytics'
 
 import { ReviewsPage } from './pages/ReviewsPage'
 
@@ -281,39 +311,38 @@ export default function App() {
 
 
 
-            <Route path="recruiter" element={<ProtectedRoute allowedRoles={['recruiter']}><RecruiterDashboard /></ProtectedRoute>} />
-
-            <Route path="recruiter/jobs" element={<ProtectedRoute allowedRoles={['recruiter']}><MyJobs /></ProtectedRoute>} />
-
-            <Route path="recruiter/jobs/new" element={<ProtectedRoute allowedRoles={['recruiter']}><PostJobWizard /></ProtectedRoute>} />
-
-            <Route path="recruiter/jobs/:id/edit" element={<ProtectedRoute allowedRoles={['recruiter']}><EditJob /></ProtectedRoute>} />
-
-            <Route path="recruiter/jobs/:id/candidates" element={<ProtectedRoute allowedRoles={['recruiter']}><FindCandidates /></ProtectedRoute>} />
-
-            <Route path="recruiter/candidates/:studentId" element={<ProtectedRoute allowedRoles={['recruiter']}><CandidateProfile /></ProtectedRoute>} />
-
-            <Route path="recruiter/applications" element={<ProtectedRoute allowedRoles={['recruiter']}><RecruiterApplications /></ProtectedRoute>} />
-
-            <Route path="recruiter/invitations" element={<ProtectedRoute allowedRoles={['recruiter']}><RecruiterInvitations /></ProtectedRoute>} />
-
-            <Route path="recruiter/profile" element={<ProtectedRoute allowedRoles={['recruiter']}><CompanyProfile /></ProtectedRoute>} />
-
-            <Route path="recruiter/billing" element={<ProtectedRoute allowedRoles={['recruiter']}><RecruiterBillingPage /></ProtectedRoute>} />
-
-            <Route path="recruiter/analytics" element={<ProtectedRoute allowedRoles={['recruiter']}><RecruiterAnalyticsPage /></ProtectedRoute>} />
-
-            <Route path="recruiter/freelance" element={<ProtectedRoute allowedRoles={['recruiter']}><RecruiterFreelance /></ProtectedRoute>} />
-
-            <Route path="recruiter/freelance/new" element={<ProtectedRoute allowedRoles={['recruiter']}><PostFreelanceTask /></ProtectedRoute>} />
-
-            <Route path="recruiter/freelance/:id" element={<ProtectedRoute allowedRoles={['recruiter']}><FreelanceTaskManage /></ProtectedRoute>} />
-
-            <Route path="recruiter/hackathons" element={<ProtectedRoute allowedRoles={['recruiter']}><RecruiterHackathons /></ProtectedRoute>} />
-
-            <Route path="recruiter/hackathons/new" element={<ProtectedRoute allowedRoles={['recruiter']}><PostHackathon /></ProtectedRoute>} />
-
-            <Route path="recruiter/hackathons/:id/judging" element={<ProtectedRoute allowedRoles={['recruiter']}><HackathonJudging /></ProtectedRoute>} />
+            <Route
+              path="recruiter"
+              element={
+                <ProtectedRoute allowedRoles={['recruiter']}>
+                  <RecruiterLayout />
+                </ProtectedRoute>
+              }
+            >
+              <Route index element={<RecruiterDashboard />} />
+              <Route path="jobs" element={<MyJobs />} />
+              <Route path="jobs/new" element={<PostJobWizard />} />
+              <Route path="jobs/:id/edit" element={<EditJob />} />
+              <Route path="jobs/:id/candidates" element={<FindCandidates />} />
+              <Route path="candidates/:studentId" element={<CandidateProfile />} />
+              <Route path="applications" element={<RecruiterApplications />} />
+              <Route path="invitations" element={<RecruiterInvitations />} />
+              <Route path="profile" element={<CompanyProfile />} />
+              <Route path="billing" element={<RecruiterBillingPage />} />
+              <Route path="billing/confirm" element={<BillingConfirmPage />} />
+              <Route path="billing/pay" element={<BillingPayPage />} />
+              <Route path="billing/success" element={<BillingSuccessPage />} />
+              <Route path="analytics" element={<RecruiterAnalyticsPage />} />
+              <Route path="promotion" element={<RecruiterBannersPage />} />
+              <Route path="promotion/new" element={<BannerCreatePage />} />
+              <Route path="promotion/:id" element={<BannerStatusPage />} />
+              <Route path="freelance" element={<RecruiterFreelance />} />
+              <Route path="freelance/new" element={<PostFreelanceTask />} />
+              <Route path="freelance/:id" element={<FreelanceTaskManage />} />
+              <Route path="hackathons" element={<RecruiterHackathons />} />
+              <Route path="hackathons/new" element={<PostHackathon />} />
+              <Route path="hackathons/:id/judging" element={<HackathonJudging />} />
+            </Route>
 
 
 
@@ -339,11 +368,14 @@ export default function App() {
 
 
 
-            <Route path="moderator" element={<ProtectedRoute allowedRoles={['moderator', 'admin']}><ModeratorDashboard /></ProtectedRoute>} />
-
-            <Route path="moderator/queue" element={<ProtectedRoute allowedRoles={['moderator', 'admin']}><ModeratorQueue /></ProtectedRoute>} />
-
-            <Route path="moderator/disputes" element={<ProtectedRoute allowedRoles={['moderator', 'admin']}><ModeratorDisputes /></ProtectedRoute>} />
+            <Route path="moderator" element={<ProtectedRoute allowedRoles={['moderator', 'admin']}><ModeratorLayout /></ProtectedRoute>}>
+              <Route index element={<ModeratorDashboard />} />
+              <Route path="queue" element={<ModeratorQueue />} />
+              <Route path="complaints" element={<ModeratorComplaints />} />
+              <Route path="disputes" element={<ModeratorDisputes />} />
+              <Route path="disputes/:id" element={<ModeratorDisputeDetail />} />
+              <Route path="verifications" element={<ModeratorVerifications />} />
+            </Route>
 
 
 
@@ -359,7 +391,13 @@ export default function App() {
 
             <Route path="admin/verifications" element={<ProtectedRoute allowedRoles={['admin']}><AdminVerifications /></ProtectedRoute>} />
 
+            <Route path="admin/analytics" element={<ProtectedRoute allowedRoles={['admin']}><AdminAnalyticsPage /></ProtectedRoute>} />
 
+            <Route path="admin/banners" element={<ProtectedRoute allowedRoles={['admin']}><AdminBannersPage /></ProtectedRoute>} />
+
+            <Route path="admin/staff-tasks" element={<ProtectedRoute allowedRoles={['admin']}><AdminStaffTasks /></ProtectedRoute>} />
+
+            <Route path="admin/settings" element={<ProtectedRoute allowedRoles={['admin']}><AdminSettings /></ProtectedRoute>} />
 
             <Route path="404" element={<NotFound />} />
 

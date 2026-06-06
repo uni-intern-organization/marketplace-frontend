@@ -1,5 +1,5 @@
+import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { Button } from './Button'
-import { useLocale } from '../../contexts/LocaleContext'
 
 interface PaginationProps {
   page: number
@@ -9,32 +9,21 @@ interface PaginationProps {
 }
 
 export function Pagination({ page, total, pageSize, onChange }: PaginationProps) {
-  const { t } = useLocale()
   const totalPages = Math.max(1, Math.ceil(total / pageSize))
   if (totalPages <= 1) return null
+  const pages = Array.from({ length: totalPages }, (_, i) => i + 1).filter((item) => Math.abs(item - page) <= 2 || item === 1 || item === totalPages)
 
   return (
-    <div className="flex items-center justify-center gap-3 pt-4">
-      <Button
-        variant="outline"
-        size="sm"
-        disabled={page <= 1}
-        onClick={() => onChange(page - 1)}
-      >
-        {t('pagination.prev')}
-      </Button>
-      <span className="text-sm text-slate-600">
-        {t('pagination.page')} {page} / {totalPages}
-      </span>
-      <Button
-        variant="outline"
-        size="sm"
-        disabled={page >= totalPages}
-        onClick={() => onChange(page + 1)}
-      >
-        {t('pagination.next')}
-      </Button>
-    </div>
+    <nav className="editorial-pagination" aria-label="Пагинация">
+      <Button variant="outline" size="sm" disabled={page <= 1} onClick={() => onChange(page - 1)} aria-label="Предыдущая страница"><ArrowLeft size={15} /></Button>
+      {pages.map((item, index) => (
+        <span key={item} className="contents">
+          {index > 0 && pages[index - 1] !== item - 1 && <span className="editorial-pagination-gap">…</span>}
+          <button type="button" className={item === page ? 'active' : ''} aria-current={item === page ? 'page' : undefined} onClick={() => onChange(item)}>{item}</button>
+        </span>
+      ))}
+      <Button variant="outline" size="sm" disabled={page >= totalPages} onClick={() => onChange(page + 1)} aria-label="Следующая страница"><ArrowRight size={15} /></Button>
+    </nav>
   )
 }
 

@@ -8,6 +8,7 @@ import { Card } from '../../components/ui/Card'
 import { useLocale } from '../../contexts/LocaleContext'
 import { Pagination, paginateSlice } from '../../components/ui/Pagination'
 import { PAGE_SIZE } from '../../utils/constants'
+import { CatalogPageHeader } from '../../components/banners/CatalogPageHeader'
 
 export function BrowseHackathons() {
   const { t } = useLocale()
@@ -18,18 +19,42 @@ export function BrowseHackathons() {
   useEffect(() => {
     hackathonsApi
       .list()
-      .then(({ data }) => setList(data))
+      .then(({ data }) => setList(data ?? []))
       .finally(() => setLoading(false))
   }, [])
 
   const pageItems = useMemo(() => paginateSlice(list, page, PAGE_SIZE), [list, page])
 
-  if (loading) return <PageLoading />
-  if (!list.length) return <EmptyState title={t('hackathons.noEvents')} />
+  const header = (
+    <CatalogPageHeader placement="hackathons_top">
+      <div>
+        <p className="catalog-kicker">Команды · Идеи · Вызовы</p>
+        <h1>{t('hackathons.title')}</h1>
+      </div>
+    </CatalogPageHeader>
+  )
+
+  if (loading) {
+    return (
+      <div className="catalog-main space-y-6">
+        {header}
+        <PageLoading />
+      </div>
+    )
+  }
+
+  if (!list.length) {
+    return (
+      <div className="catalog-main space-y-6">
+        {header}
+        <EmptyState title={t('hackathons.noEvents')} />
+      </div>
+    )
+  }
 
   return (
-    <div className="space-y-6">
-      <h1 className="text-2xl font-bold">{t('hackathons.title')}</h1>
+    <div className="catalog-main space-y-6">
+      {header}
       <div className="grid gap-4 md:grid-cols-2">
         {pageItems.map((h) => (
           <Link key={h.id} to={`/hackathons/${h.id}`}>

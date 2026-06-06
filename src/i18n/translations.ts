@@ -61,12 +61,115 @@ type TranslationDict = {
     participants: string
     all: string
     my: string
+    format: string
+    formatTeam: string
+    formatSolo: string
+    rules: string
+    regOpens: string
+    regDeadline: string
+    starts: string
+    ends: string
+    resultsAt: string
+    teamMin: string
+    maxReg: string
+    regMode: string
+    regAuto: string
+    regManual: string
+    prizeType: string
+    prizeCash: string
+    prizeNonMonetary: string
+    prizeNone: string
+    taskReveal: string
+    taskAtStart: string
+    taskInDesc: string
+    taskBody: string
+    blindJudging: string
+    publish: string
+    jury: string
+    juryName: string
+    juryTitle: string
+    timeline: string
+    submissions: string
+    results: string
+    pending: string
+    submittedForModeration: string
+    visibleAfterModeration: string
+    statusDraft: string
+    statusPendingReview: string
+    statusRegistrationOpen: string
+    statusRejected: string
+  }
+  banners: {
+    promotionTitle: string
+    promotionSubtitle: string
+    createCampaign: string
+    placementsMap: string
+    priceWeek: string
+    priceMonth: string
+    slotFree: string
+    slotBusy: string
+    applySlot: string
+    historyTitle: string
+    historyEmpty: string
+    impressions: string
+    clicks: string
+    viewCampaign: string
+    placement: string
+    uploadImage: string
+    linkUrl: string
+    startsAt: string
+    endsAt: string
+    total: string
+    rulesTitle: string
+    payAndSubmit: string
+    submitted: string
+    fillAll: string
+    uploadError: string
+    requiredSize: string
+    campaignStatus: string
+    period: string
+    rejectReason: string
+    extendTitle: string
+    extend: string
+    extendCreated: string
+    adminTitle: string
+    adminSubtitle: string
+    adminCreate: string
+    adminCreateHint: string
+    adminCreated: string
+    livePreview: string
+    uploadDragHint: string
+    rejectModalTitle: string
+    imageRequirementsTitle: string
+    imageFormatsHint: string
+    imageToleranceHint: string
+    imageSizeInvalid: string
+    publishPlatform: string
+    queueEmpty: string
+    status: {
+      draft: string
+      pending_payment: string
+      pending_review: string
+      active: string
+      completed: string
+      rejected: string
+      cancelled: string
+    }
+    tab: {
+      map: string
+      queue: string
+      create: string
+      pricing: string
+    }
   }
   portfolio: {
     title: string
     internships: string
     freelance: string
     achievements: string
+    empty: string
+    none: string
+    place: string
   }
   roles: {
     student: string
@@ -79,6 +182,8 @@ type TranslationDict = {
     remote: string
     hybrid: string
     onsite: string
+    fullTime: string
+    partTime: string
   }
   common: {
     find: string
@@ -146,6 +251,9 @@ type TranslationDict = {
     or: string
     loginLink: string
     signInToApply: string
+    heroEyebrow: string
+    heroDiscover: string
+    heroSponsored: string
     blogSectionTitle: string
     blogSectionMore: string
     statVacancies: string
@@ -372,6 +480,8 @@ type TranslationDict = {
     coverLetterPlaceholder: string
     applicationSent: string
     applicationError: string
+    applyStudentOnly: string
+    applyWrongRoleHint: string
     applyGuestTitle: string
     applyGuestBody: string
     applyLoginCta: string
@@ -415,8 +525,19 @@ type TranslationDict = {
     profileTitle: string
     invitationSent: string
     invitationError: string
+    invitationAlready: string
     profileNotFound: string
     profilePartialOnly: string
+    studentProfileBtn: string
+    vacancyMatchSubtitle: string
+    matchLabel: string
+    foundPrefix: string
+    skillsMore: string
+    backToJobs: string
+    backToList: string
+    sendInvitation: string
+    profileDetails: string
+    skillsHint: string
   }
   applications: {
     title: string
@@ -511,6 +632,19 @@ type TranslationDict = {
     editVacancy: string
     vacancyCreated: string
     vacancyUpdated: string
+    vacancyPublished: string
+    companyNameRequired: string
+    draftSaved: string
+    draftHint: string
+    pendingReviewHint: string
+    submitForReview: string
+    myJobsHint: string
+    statusDraft: string
+    statusPendingReview: string
+    statusActive: string
+    statusRejected: string
+    statusNeedsRevision: string
+    statusArchived: string
     hiring: string
     tasks: string
     events: string
@@ -552,6 +686,8 @@ type TranslationDict = {
     publicationsUsage: string
     currentPlanActive: string
     subscriptionRequired: string
+    verificationRequired: string
+    planLimitReached: string
     tabCurrent: string
     tabHistory: string
     tabPaymentMethods: string
@@ -563,6 +699,37 @@ type TranslationDict = {
     checkoutDemo: string
     cardNumber: string
     checkoutPay: string
+    testModeBanner: string
+    confirmTitle: string
+    confirmSubtitle: string
+    confirmPeriod: string
+    confirmProceed: string
+    payTitle: string
+    payMethodKaspi: string
+    payMethodCard: string
+    payMethodStripe: string
+    payMethodKaspiHint: string
+    payProcessing: string
+    payDeclined: string
+    testCardHint: string
+    successTitle: string
+    successSubtitle: string
+    successGoDashboard: string
+    successGoBilling: string
+    subscribeButton: string
+    subscriptionStatusActive: string
+    subscriptionStatusExpiring: string
+    subscriptionStatusExpired: string
+    txDate: string
+    txPlan: string
+    txAmount: string
+    txMethod: string
+    txStatus: string
+    txStatusCompleted: string
+    txStatusPending: string
+    txStatusFailed: string
+    downloadReceipt: string
+    paymentMethodsHint: string
     planNames: {
       free: string
       starter: string
@@ -608,9 +775,14 @@ type TranslationDict = {
     notifications: string
     myFreelance: string
     billing: string
+    promotion: string
     companyProfile: string
     moderationQueue: string
     disputes: string
+    complaints: string
+    verifications: string
+    staffTasks: string
+    settings: string
     users: string
     finances: string
     audit: string
@@ -665,6 +837,13 @@ type TranslationDict = {
     inApp: string
     email: string
     push: string
+    settingsSubtitle: string
+    pushHint: string
+    pushEnable: string
+    pushEnabled: string
+    pushDenied: string
+    pushUnsupported: string
+    backToList: string
     types: {
       application_status: string
       new_message: string
@@ -695,6 +874,19 @@ type TranslationDict = {
     favorStudent: string
     submitResolution: string
     disputeResolved: string
+    pendingFreelance: string
+    openComplaints: string
+    freelanceQueue: string
+    complaintsTitle: string
+    noComplaints: string
+    complaintUpheld: string
+    complaintDismiss: string
+    complaintEscalate: string
+    verificationsTitle: string
+    escalateToAdmin: string
+    disputeEscalated: string
+    escalateDefault: string
+    noDisputes: string
   }
   admin: {
     title: string
@@ -710,18 +902,64 @@ type TranslationDict = {
     block: string
     unblock: string
     financesTitle: string
+    financesSubtitle: string
     escrowHeld: string
     pendingWithdrawals: string
     noWithdrawals: string
     approve: string
     reject: string
     withdrawalProcessed: string
+    tabPayments: string
+    tabWithdrawals: string
+    filterPending: string
+    filterAll: string
+    transactionsTitle: string
+    transactionsEmpty: string
+    revenueBreakdown: string
+    revenuePublications: string
+    revenueSubscriptions: string
+    revenueFreelance: string
+    revenueHackathons: string
+    statMonthlyRevenue: string
+    statPendingWithdrawals: string
+    statPendingPayments: string
+    statCompletedMonth: string
+    colDate: string
+    colRecruiter: string
+    colPurpose: string
+    colStatus: string
+    colAmount: string
+    colMethod: string
+    purposeSubscription: string
+    purposeOther: string
+    withdrawalStatusPending: string
+    withdrawalStatusCompleted: string
+    withdrawalStatusRejected: string
     auditTitle: string
     auditEmpty: string
     loadMore: string
     tariffsTitle: string
     tariffsHint: string
     verificationsTitle: string
+    verificationReviewed: string
+    noVerifications: string
+    recruiterId: string
+    revenueChart: string
+    settingsTitle: string
+    settingsPlatform: string
+    settingsName: string
+    settingsEmail: string
+    settingsCommission: string
+    settingsAutoPublish: string
+    settingsSaved: string
+    staffTasksTitle: string
+    staffTasksHint: string
+    noStaffTasks: string
+    taskResolution: string
+    taskResolved: string
+    resolveTask: string
+    resetPassword: string
+    grantSubscription: string
   }
   wizard: {
     postJob: string
@@ -854,15 +1092,121 @@ const ru: TranslationDict = {
     participants: 'участников',
     all: 'Все хакатоны',
     my: 'Мои участия',
+    format: 'Формат',
+    formatTeam: 'Командный',
+    formatSolo: 'Индивидуальный',
+    rules: 'Правила участия',
+    regOpens: 'Открытие регистрации',
+    regDeadline: 'Дедлайн регистрации',
+    starts: 'Старт хакатона',
+    ends: 'Дедлайн сдачи',
+    resultsAt: 'Объявление результатов',
+    teamMin: 'Мин. размер команды',
+    maxReg: 'Макс. участников',
+    regMode: 'Режим регистрации',
+    regAuto: 'Автоматически',
+    regManual: 'С подтверждением',
+    prizeType: 'Тип приза',
+    prizeCash: 'Денежный',
+    prizeNonMonetary: 'Нематериальный',
+    prizeNone: 'Без призов',
+    taskReveal: 'Публикация задания',
+    taskAtStart: 'В момент старта',
+    taskInDesc: 'В описании',
+    taskBody: 'Текст задания',
+    blindJudging: 'Слепая оценка',
+    publish: 'Опубликовать',
+    jury: 'Жюри',
+    juryName: 'Имя',
+    juryTitle: 'Должность',
+    timeline: 'Таймлайн',
+    submissions: 'Сдано работ',
+    results: 'Результаты',
+    pending: 'На рассмотрении',
+    submittedForModeration: 'Хакатон отправлен на модерацию. После одобления он появится в каталоге.',
+    visibleAfterModeration: 'Ожидает одобрения модератором — пока не виден студентам в /hackathons.',
+    statusDraft: 'Черновик',
+    statusPendingReview: 'На модерации',
+    statusRegistrationOpen: 'Регистрация открыта',
+    statusRejected: 'Отклонён',
+  },
+  banners: {
+    promotionTitle: 'Продвижение',
+    promotionSubtitle: 'Разместите баннер на видных местах платформы',
+    createCampaign: 'Создать кампанию',
+    placementsMap: 'Карта рекламных мест',
+    priceWeek: 'Неделя',
+    priceMonth: 'Месяц',
+    slotFree: 'Свободно',
+    slotBusy: 'Занято',
+    applySlot: 'Подать заявку',
+    historyTitle: 'История размещений',
+    historyEmpty: 'Нет кампаний',
+    impressions: 'Показы',
+    clicks: 'Клики',
+    viewCampaign: 'Подробнее',
+    placement: 'Место',
+    uploadImage: 'Изображение баннера',
+    linkUrl: 'Ссылка',
+    startsAt: 'Начало показа',
+    endsAt: 'Конец показа',
+    total: 'Итого',
+    rulesTitle: 'Правила размещения',
+    payAndSubmit: 'Оплатить и отправить на модерацию',
+    submitted: 'Заявка отправлена на проверку',
+    fillAll: 'Заполните все поля',
+    uploadError: 'Ошибка загрузки изображения',
+    requiredSize: 'Требуемый размер',
+    campaignStatus: 'Статус кампании',
+    period: 'Период',
+    rejectReason: 'Причина отклонения',
+    extendTitle: 'Продлить размещение',
+    extend: 'Продлить',
+    extendCreated: 'Создана заявка на продление',
+    adminTitle: 'Управление баннерами',
+    adminSubtitle: 'Слоты, модерация заявок компаний и размещение баннеров платформы',
+    adminCreate: 'Баннер платформы',
+    adminCreateHint: 'Размещение без оплаты — баннер сразу попадёт в очередь публикации после сохранения',
+    adminCreated: 'Баннер создан',
+    livePreview: 'Предпросмотр',
+    uploadDragHint: 'Перетащите PNG, JPG или WEBP сюда или нажмите для выбора',
+    rejectModalTitle: 'Причина отклонения',
+    imageRequirementsTitle: 'Требования к изображению',
+    imageFormatsHint: 'Форматы: PNG, JPG, JPEG, WEBP. Максимальный размер файла — 10 МБ.',
+    imageToleranceHint:
+      'Подойдёт точный размер (±5%) или изображение с тем же соотношением сторон при разрешении не ниже рекомендуемого — в т.ч. высокое (например 9465×1171 JPEG для слота 728×90).',
+    imageSizeInvalid: 'Размер {{actual}} не подходит. Допустимо: {{expected}}',
+    publishPlatform: 'Опубликовать',
+    queueEmpty: 'Нет заявок на проверке',
+    status: {
+      draft: 'Черновик',
+      pending_payment: 'Ожидает оплаты',
+      pending_review: 'На модерации',
+      active: 'Активен',
+      completed: 'Завершён',
+      rejected: 'Отклонён',
+      cancelled: 'Отменён',
+    },
+    tab: { map: 'Карта слотов', queue: 'Очередь', create: 'Создать', pricing: 'Цены' },
   },
   portfolio: {
     title: 'Портфолио',
     internships: 'Стажировки',
     freelance: 'Фриланс',
     achievements: 'Достижения',
+    empty: 'Пока нет записей в портфолио на платформе',
+    none: 'Нет записей',
+    place: 'место',
   },
   roles: { student: 'Студент', recruiter: 'Работодатель', moderator: 'Модератор', admin: 'Администратор' },
-  employment: { anyType: 'Любой формат', remote: 'Удалённо', hybrid: 'Гибрид', onsite: 'В офисе' },
+  employment: {
+    anyType: 'Любой формат',
+    remote: 'Удалённая работа',
+    hybrid: 'Гибридный формат',
+    onsite: 'В офисе',
+    fullTime: 'Полная занятость',
+    partTime: 'Частичная занятость',
+  },
   common: {
     find: 'Найти',
     save: 'Сохранить',
@@ -929,6 +1273,9 @@ const ru: TranslationDict = {
     or: ' или ',
     loginLink: 'войдите',
     signInToApply: 'Войдите и откликайтесь на вакансии.',
+    heroEyebrow: 'Steppy Marketplace',
+    heroDiscover: 'Смотреть вакансии',
+    heroSponsored: 'Подробнее',
     blogSectionTitle: 'Советы и статьи',
     blogSectionMore: 'Все материалы →',
     statVacancies: 'Вакансий в каталоге',
@@ -973,7 +1320,7 @@ const ru: TranslationDict = {
     methodNotAllowed: 'Операция не допустима',
     internalError: 'Внутренняя ошибка сервера',
     failedToCreateUser: 'Не удалось создать пользователя',
-    invalidRole: 'Роль должна быть student, recruiter или admin',
+    invalidRole: 'Роль должна быть student или recruiter',
     role: 'Кто вы?',
     roleStudent: 'Студент',
     roleRecruiter: 'Работодатель',
@@ -1160,6 +1507,8 @@ const ru: TranslationDict = {
     coverLetterPlaceholder: 'Расскажите о себе...',
     applicationSent: 'Отклик отправлен',
     applicationError: 'Ошибка отправки',
+    applyStudentOnly: 'Откликаться могут только студенты. Войдите под аккаунтом студента.',
+    applyWrongRoleHint: 'Вы вошли как работодатель или администратор. Для отклика нужен аккаунт студента.',
     applyGuestTitle: 'Отклик доступен после входа',
     applyGuestBody:
       'Чтобы отправить отклик, работодатель видел ваш профиль, а вы — статус заявки, войдите как студент или зарегистрируйтесь. Просмотр вакансии доступен всем.',
@@ -1197,18 +1546,29 @@ const ru: TranslationDict = {
     generateCoverLetter: 'Сгенерировать с AI',
   },
   candidates: {
-    title: 'Студенты',
+    title: 'Подбор кандидатов',
     noCandidates: 'Студенты не найдены',
-    changeRequirements: 'Попробуйте изменить критерии',
+    changeRequirements: 'Попробуйте изменить критерии вакансии или расширить требования',
     city: 'Город',
     experience: 'Опыт',
     years: 'лет',
     forVacancy: 'на эту вакансию',
     profileTitle: 'Профиль студента',
     invitationSent: 'Приглашение отправлено',
-    invitationError: 'Ошибка отправки',
+    invitationError: 'Не удалось отправить приглашение',
+    invitationAlready: 'Приглашение уже отправлено',
     profileNotFound: 'Студент не найден',
-    profilePartialOnly: 'Загружены только контакты. Полный профиль появится позже.',
+    profilePartialOnly: 'Загружены только контакты. Полный профиль появится после верификации.',
+    studentProfileBtn: 'Открыть профиль',
+    vacancyMatchSubtitle: 'Кандидаты ранжированы по совпадению с требованиями вакансии',
+    matchLabel: 'совпадение',
+    foundPrefix: 'Найдено:',
+    skillsMore: '+{n}',
+    backToJobs: 'К вакансиям',
+    backToList: 'К списку кандидатов',
+    sendInvitation: 'Отправить приглашение',
+    profileDetails: 'О кандидате',
+    skillsHint: 'Технологии и инструменты из профиля студента',
   },
   applications: {
     title: 'Отклики',
@@ -1303,6 +1663,19 @@ const ru: TranslationDict = {
     editVacancy: 'Редактирование',
     vacancyCreated: 'Вакансия создана',
     vacancyUpdated: 'Вакансия обновлена',
+    vacancyPublished: 'Вакансия опубликована и видна в каталоге',
+    companyNameRequired: 'Укажите название компании (шаг 1)',
+    draftSaved: 'Черновик сохранён. Нажмите «Отправить на модерацию» в списке вакансий.',
+    draftHint: 'Черновик — отправьте на модерацию, чтобы вакансия появилась в каталоге.',
+    pendingReviewHint: 'На модерации — после одобрения появится в каталоге для студентов.',
+    submitForReview: 'Отправить на модерацию',
+    myJobsHint: 'Все ваши вакансии, включая черновики и ожидающие проверки.',
+    statusDraft: 'Черновик',
+    statusPendingReview: 'На модерации',
+    statusActive: 'Активна',
+    statusRejected: 'Отклонена',
+    statusNeedsRevision: 'Доработка',
+    statusArchived: 'В архиве',
     hiring: 'Найм',
     tasks: 'Задачи',
     events: 'Мероприятия',
@@ -1313,7 +1686,8 @@ const ru: TranslationDict = {
     currentPlan: 'Текущий тариф',
     vacancyUsage: 'Вакансий: {count} из {max}',
     expires: 'Действует до',
-    demoNote: 'Демо-режим: оплата не списывается, подписка активируется сразу.',
+    demoNote: 'Тестовый режим: оплата симулируется, подписка активируется после подтверждения.',
+    historyEmpty: 'История платежей пуста.',
     freePrice: 'Бесплатно',
     perMonth: 'мес',
     perWeek: '7 дней',
@@ -1344,17 +1718,50 @@ const ru: TranslationDict = {
     publicationsUsage: 'Публикаций: {used} из {quota}',
     currentPlanActive: 'Текущий тариф',
     subscriptionRequired: 'Доступно в тарифе Business и выше',
+    verificationRequired:
+      'Для Standard и Premium нужна верификация компании. Загрузите документы в профиле и дождитесь одобрения администратором.',
+    planLimitReached: 'Достигнут лимит бесплатных вакансий. Выберите Basic с активным слотом или оформите подписку.',
     tabCurrent: 'Текущий тариф',
     tabHistory: 'История платежей',
     tabPaymentMethods: 'Способы оплаты',
     tabCompare: 'Сравнение тарифов',
-    historyEmpty: 'История платежей пуста (демо).',
     demoCard: 'демо-карта',
     addCard: 'Добавить карту',
     checkoutTitle: 'Оплата тарифа',
     checkoutDemo: 'Демо-режим: деньги не списываются, тариф активируется сразу.',
     cardNumber: 'Номер карты',
     checkoutPay: 'Оплатить',
+    testModeBanner: 'Тестовый режим оплаты — реальные деньги не списываются.',
+    confirmTitle: 'Подтверждение подписки',
+    confirmSubtitle: 'Проверьте тариф и сумму перед оплатой.',
+    confirmPeriod: 'Срок действия: 30 дней с момента оплаты.',
+    confirmProceed: 'Перейти к оплате',
+    payTitle: 'Оплата',
+    payMethodKaspi: 'Kaspi Pay',
+    payMethodCard: 'Банковская карта',
+    payMethodStripe: 'Stripe (тест)',
+    payMethodKaspiHint: 'Отсканируйте QR в приложении Kaspi (демо).',
+    payProcessing: 'Обработка платежа…',
+    payDeclined: 'Платёж отклонён. Попробуйте другую карту.',
+    testCardHint: '4242… — успех; 4000… — отклонение (тест).',
+    successTitle: 'Оплата прошла успешно',
+    successSubtitle: 'Подписка активирована. Все функции тарифа доступны.',
+    successGoDashboard: 'В личный кабинет',
+    successGoBilling: 'Биллинг',
+    subscribeButton: 'Подключить',
+    subscriptionStatusActive: 'Активна',
+    subscriptionStatusExpiring: 'Истекает через {days} дн.',
+    subscriptionStatusExpired: 'Просрочена',
+    txDate: 'Дата',
+    txPlan: 'Тариф',
+    txAmount: 'Сумма',
+    txMethod: 'Способ',
+    txStatus: 'Статус',
+    txStatusCompleted: 'Успешно',
+    txStatusPending: 'В обработке',
+    txStatusFailed: 'Отклонена',
+    downloadReceipt: 'Скачать чек',
+    paymentMethodsHint: 'Способ оплаты выбирается при оформлении подписки.',
     planNames: {
       free: 'Free',
       starter: 'Стартовая',
@@ -1400,9 +1807,14 @@ const ru: TranslationDict = {
     notifications: 'Уведомления',
     myFreelance: 'Мои задачи',
     billing: 'Тарифы',
+    promotion: 'Продвижение',
     companyProfile: 'О компании',
     moderationQueue: 'Очередь модерации',
     disputes: 'Споры',
+    complaints: 'Жалобы',
+    verifications: 'Верификация',
+    staffTasks: 'Задачи от модераторов',
+    settings: 'Настройки',
     users: 'Пользователи',
     finances: 'Финансы',
     audit: 'Аудит',
@@ -1457,6 +1869,13 @@ const ru: TranslationDict = {
     inApp: 'В приложении',
     email: 'Email',
     push: 'Push',
+    settingsSubtitle: 'Выберите, как получать уведомления по каждому типу событий.',
+    pushHint: 'Браузерные push-уведомления (демо: нужен VAPID и service worker).',
+    pushEnable: 'Включить push',
+    pushEnabled: 'Push включён',
+    pushDenied: 'Разрешение на уведомления отклонено',
+    pushUnsupported: 'Push не поддерживается в этом браузере',
+    backToList: 'К списку уведомлений',
     types: {
       application_status: 'Статус отклика',
       new_message: 'Новое сообщение',
@@ -1487,6 +1906,19 @@ const ru: TranslationDict = {
     favorStudent: 'В пользу студента',
     submitResolution: 'Сохранить решение',
     disputeResolved: 'Спор закрыт',
+    pendingFreelance: 'Фриланс на проверке',
+    openComplaints: 'Открытые жалобы',
+    freelanceQueue: 'Очередь фриланса',
+    complaintsTitle: 'Жалобы пользователей',
+    noComplaints: 'Нет открытых жалоб',
+    complaintUpheld: 'Нарушение подтверждено',
+    complaintDismiss: 'Отклонить жалобу',
+    complaintEscalate: 'Передать администратору',
+    verificationsTitle: 'Верификация компаний',
+    escalateToAdmin: 'Эскалация администратору',
+    disputeEscalated: 'Спор передан администратору',
+    escalateDefault: 'Требуется решение администратора',
+    noDisputes: 'Нет открытых споров',
   },
   admin: {
     title: 'Админ-панель',
@@ -1502,18 +1934,64 @@ const ru: TranslationDict = {
     block: 'Заблокировать',
     unblock: 'Разблокировать',
     financesTitle: 'Финансы',
+    financesSubtitle: 'Платежи рекрутеров, эскроу фриланса и заявки на вывод средств студентов.',
     escrowHeld: 'Эскроу (удержано)',
     pendingWithdrawals: 'Заявки на вывод',
-    noWithdrawals: 'Нет ожидающих заявок',
+    noWithdrawals: 'Нет заявок в этом фильтре',
     approve: 'Одобрить',
     reject: 'Отклонить',
     withdrawalProcessed: 'Заявка обработана',
+    tabPayments: 'Платежи',
+    tabWithdrawals: 'Выводы',
+    filterPending: 'Ожидают',
+    filterAll: 'Все',
+    transactionsTitle: 'Платёжные сессии',
+    transactionsEmpty: 'Платежей пока нет',
+    revenueBreakdown: 'Выручка за месяц по источникам',
+    revenuePublications: 'Публикации вакансий',
+    revenueSubscriptions: 'Подписки',
+    revenueFreelance: 'Комиссия фриланса',
+    revenueHackathons: 'Хакатоны',
+    statMonthlyRevenue: 'Выручка (платежи)',
+    statPendingWithdrawals: 'Выводы на рассмотрении',
+    statPendingPayments: 'Платежи в обработке',
+    statCompletedMonth: 'Успешных платежей за месяц',
+    colDate: 'Дата',
+    colRecruiter: 'Рекрутер',
+    colPurpose: 'Назначение',
+    colStatus: 'Статус',
+    colAmount: 'Сумма',
+    colMethod: 'Способ оплаты',
+    purposeSubscription: 'Подписка',
+    purposeOther: 'Прочее',
+    withdrawalStatusPending: 'Ожидает',
+    withdrawalStatusCompleted: 'Выполнен',
+    withdrawalStatusRejected: 'Отклонён',
     auditTitle: 'Журнал аудита',
     auditEmpty: 'Записей нет',
     loadMore: 'Ещё',
     tariffsTitle: 'Тарифы',
     tariffsHint: 'Справочник тарифных планов платформы.',
     verificationsTitle: 'Верификация компаний',
+    verificationReviewed: 'Решение сохранено',
+    noVerifications: 'Нет заявок на проверке',
+    recruiterId: 'ID работодателя',
+    revenueChart: 'Структура выручки',
+    settingsTitle: 'Системные настройки',
+    settingsPlatform: 'Параметры платформы',
+    settingsName: 'Название платформы',
+    settingsEmail: 'Email поддержки',
+    settingsCommission: 'Комиссия фриланса (%)',
+    settingsAutoPublish: 'Автопубликация вакансий без модерации',
+    settingsSaved: 'Настройки сохранены',
+    staffTasksTitle: 'Задачи от модераторов',
+    staffTasksHint: 'Эскалированные случаи, требующие решения администратора.',
+    noStaffTasks: 'Нет открытых задач',
+    taskResolution: 'Решение администратора',
+    taskResolved: 'Задача закрыта',
+    resolveTask: 'Принять решение',
+    resetPassword: 'Сбросить пароль',
+    grantSubscription: 'Выдать подписку',
   },
   wizard: {
     postJob: 'Публикация вакансии',
@@ -1646,15 +2124,121 @@ const en: TranslationDict = {
     participants: 'participants',
     all: 'All hackathons',
     my: 'My participations',
+    format: 'Format',
+    formatTeam: 'Team',
+    formatSolo: 'Solo',
+    rules: 'Participation rules',
+    regOpens: 'Registration opens',
+    regDeadline: 'Registration deadline',
+    starts: 'Hackathon start',
+    ends: 'Submission deadline',
+    resultsAt: 'Results announced',
+    teamMin: 'Min team size',
+    maxReg: 'Max participants',
+    regMode: 'Registration mode',
+    regAuto: 'Automatic',
+    regManual: 'Manual approval',
+    prizeType: 'Prize type',
+    prizeCash: 'Cash',
+    prizeNonMonetary: 'Non-monetary',
+    prizeNone: 'No prizes',
+    taskReveal: 'Task reveal',
+    taskAtStart: 'At start',
+    taskInDesc: 'In description',
+    taskBody: 'Task text',
+    blindJudging: 'Blind judging',
+    publish: 'Publish',
+    jury: 'Jury',
+    juryName: 'Name',
+    juryTitle: 'Title',
+    timeline: 'Timeline',
+    submissions: 'Submissions',
+    results: 'Results',
+    pending: 'Pending',
+    submittedForModeration: 'Hackathon submitted for moderation. It will appear in the catalog after approval.',
+    visibleAfterModeration: 'Awaiting moderator approval — not visible to students at /hackathons yet.',
+    statusDraft: 'Draft',
+    statusPendingReview: 'Pending moderation',
+    statusRegistrationOpen: 'Registration open',
+    statusRejected: 'Rejected',
+  },
+  banners: {
+    promotionTitle: 'Promotion',
+    promotionSubtitle: 'Place banners on high-traffic platform slots',
+    createCampaign: 'Create campaign',
+    placementsMap: 'Ad slot map',
+    priceWeek: 'Week',
+    priceMonth: 'Month',
+    slotFree: 'Available',
+    slotBusy: 'Occupied',
+    applySlot: 'Apply',
+    historyTitle: 'Campaign history',
+    historyEmpty: 'No campaigns yet',
+    impressions: 'Impressions',
+    clicks: 'Clicks',
+    viewCampaign: 'Details',
+    placement: 'Placement',
+    uploadImage: 'Banner image',
+    linkUrl: 'Link URL',
+    startsAt: 'Start date',
+    endsAt: 'End date',
+    total: 'Total',
+    rulesTitle: 'Placement rules',
+    payAndSubmit: 'Pay and submit for review',
+    submitted: 'Submitted for moderation',
+    fillAll: 'Fill all required fields',
+    uploadError: 'Image upload failed',
+    requiredSize: 'Required size',
+    campaignStatus: 'Campaign status',
+    period: 'Period',
+    rejectReason: 'Rejection reason',
+    extendTitle: 'Extend placement',
+    extend: 'Extend',
+    extendCreated: 'Extension campaign created',
+    adminTitle: 'Banner management',
+    adminSubtitle: 'Ad slots, company moderation queue, and platform banners',
+    adminCreate: 'Platform banner',
+    adminCreateHint: 'No payment required — the banner goes live immediately after saving',
+    adminCreated: 'Banner created',
+    livePreview: 'Live preview',
+    uploadDragHint: 'Drag PNG, JPG or WEBP here, or click to browse',
+    rejectModalTitle: 'Rejection reason',
+    imageRequirementsTitle: 'Image requirements',
+    imageFormatsHint: 'Formats: PNG, JPG, JPEG, WEBP. Maximum file size — 10 MB.',
+    imageToleranceHint:
+      'Exact size (±5%) or the same aspect ratio at equal or higher resolution — including high-res sources (e.g. 9465×1171 JPEG for a 728×90 slot).',
+    imageSizeInvalid: 'Size {{actual}} is not valid. Allowed: {{expected}}',
+    publishPlatform: 'Publish',
+    queueEmpty: 'No pending reviews',
+    status: {
+      draft: 'Draft',
+      pending_payment: 'Pending payment',
+      pending_review: 'Pending review',
+      active: 'Active',
+      completed: 'Completed',
+      rejected: 'Rejected',
+      cancelled: 'Cancelled',
+    },
+    tab: { map: 'Slot map', queue: 'Queue', create: 'Create', pricing: 'Pricing' },
   },
   portfolio: {
     title: 'Portfolio',
     internships: 'Internships',
     freelance: 'Freelance',
     achievements: 'Achievements',
+    empty: 'No portfolio activity on the platform yet',
+    none: 'None',
+    place: 'place',
   },
   roles: { student: 'Student', recruiter: 'Recruiter', moderator: 'Moderator', admin: 'Admin' },
-  employment: { anyType: 'Any type', remote: 'Remote', hybrid: 'Hybrid', onsite: 'On-site' },
+  employment: {
+    anyType: 'Any type',
+    remote: 'Remote',
+    hybrid: 'Hybrid',
+    onsite: 'On-site',
+    fullTime: 'Full-time',
+    partTime: 'Part-time',
+  },
   common: {
     find: 'Find',
     save: 'Save',
@@ -1721,6 +2305,9 @@ const en: TranslationDict = {
     or: ' or ',
     loginLink: 'sign in',
     signInToApply: 'Sign in or sign up to apply for vacancies and get recommendations.',
+    heroEyebrow: 'Steppy Marketplace',
+    heroDiscover: 'Discover opportunities',
+    heroSponsored: 'Learn more',
     blogSectionTitle: 'Tips & articles',
     blogSectionMore: 'All articles →',
     statVacancies: 'Vacancies in catalog',
@@ -1765,7 +2352,7 @@ const en: TranslationDict = {
     methodNotAllowed: 'Method not allowed',
     internalError: 'Internal server error',
     failedToCreateUser: 'Failed to create user',
-    invalidRole: 'Role must be student, recruiter or admin',
+    invalidRole: 'Role must be student or recruiter',
     role: 'Role',
     roleStudent: 'Student',
     roleRecruiter: 'Recruiter',
@@ -1952,6 +2539,8 @@ const en: TranslationDict = {
     coverLetterPlaceholder: 'Tell us why you are a good fit...',
     applicationSent: 'Application sent',
     applicationError: 'Failed to send',
+    applyStudentOnly: 'Only students can apply. Sign in with a student account.',
+    applyWrongRoleHint: 'You are signed in as recruiter or admin. Use a student account to apply.',
     applyGuestTitle: 'Sign in to apply',
     applyGuestBody:
       'To submit an application, let employers see your profile, and track your status, sign in as a student or register. Anyone can view this vacancy.',
@@ -1989,18 +2578,29 @@ const en: TranslationDict = {
     generateCoverLetter: 'Generate with AI',
   },
   candidates: {
-    title: 'Candidates for vacancy',
+    title: 'Candidate matching',
     forVacancy: 'for vacancy',
     noCandidates: 'No candidates found',
-    changeRequirements: 'Try changing the vacancy requirements',
+    changeRequirements: 'Try adjusting vacancy requirements',
     city: 'City',
     experience: 'Experience',
     years: 'years',
     profileTitle: 'Candidate profile',
     invitationSent: 'Invitation sent',
     invitationError: 'Failed to send invitation',
+    invitationAlready: 'Invitation already sent',
     profileNotFound: 'Candidate not found',
-    profilePartialOnly: 'Only contact details loaded. Full profile (skills, education, experience) will appear when the backend returns the student profile by ID.',
+    profilePartialOnly: 'Only contact details available for now.',
+    studentProfileBtn: 'View profile',
+    vacancyMatchSubtitle: 'Ranked by match with vacancy requirements',
+    matchLabel: 'match',
+    foundPrefix: 'Found:',
+    skillsMore: '+{n}',
+    backToJobs: 'Back to jobs',
+    backToList: 'Back to list',
+    sendInvitation: 'Send invitation',
+    profileDetails: 'About candidate',
+    skillsHint: 'Technologies from the student profile',
   },
   applications: {
     title: 'Applications',
@@ -2095,6 +2695,19 @@ const en: TranslationDict = {
     editVacancy: 'Edit vacancy',
     vacancyCreated: 'Vacancy created',
     vacancyUpdated: 'Vacancy updated',
+    vacancyPublished: 'Vacancy is live in the job catalog',
+    companyNameRequired: 'Enter company name (step 1)',
+    draftSaved: 'Draft saved. Use “Submit for review” in My jobs.',
+    draftHint: 'Draft — submit for review to appear in the public catalog.',
+    pendingReviewHint: 'Pending moderation — visible to students after approval.',
+    submitForReview: 'Submit for review',
+    myJobsHint: 'All your vacancies, including drafts and pending review.',
+    statusDraft: 'Draft',
+    statusPendingReview: 'Pending review',
+    statusActive: 'Active',
+    statusRejected: 'Rejected',
+    statusNeedsRevision: 'Needs revision',
+    statusArchived: 'Archived',
     hiring: 'Hiring',
     tasks: 'Tasks',
     events: 'Events',
@@ -2136,6 +2749,9 @@ const en: TranslationDict = {
     publicationsUsage: 'Publications: {used} of {quota}',
     currentPlanActive: 'Current plan',
     subscriptionRequired: 'Available on Business plan and above',
+    verificationRequired:
+      'Standard and Premium require company verification. Submit documents in your profile and wait for admin approval.',
+    planLimitReached: 'Free vacancy limit reached. Use Basic with an available slot or upgrade your plan.',
     tabCurrent: 'Current plan',
     tabHistory: 'Payment history',
     tabPaymentMethods: 'Payment methods',
@@ -2147,6 +2763,37 @@ const en: TranslationDict = {
     checkoutDemo: 'Demo mode: no charge, plan activates immediately.',
     cardNumber: 'Card number',
     checkoutPay: 'Pay',
+    testModeBanner: 'Test payment mode — no real charges.',
+    confirmTitle: 'Confirm subscription',
+    confirmSubtitle: 'Review plan and amount before paying.',
+    confirmPeriod: 'Valid for 30 days from payment.',
+    confirmProceed: 'Continue to payment',
+    payTitle: 'Payment',
+    payMethodKaspi: 'Kaspi Pay',
+    payMethodCard: 'Bank card',
+    payMethodStripe: 'Stripe (test)',
+    payMethodKaspiHint: 'Scan QR in Kaspi app (demo).',
+    payProcessing: 'Processing payment…',
+    payDeclined: 'Payment declined. Try another card.',
+    testCardHint: '4242… success; 4000… decline (test).',
+    successTitle: 'Payment successful',
+    successSubtitle: 'Your subscription is active.',
+    successGoDashboard: 'Go to dashboard',
+    successGoBilling: 'Billing',
+    subscribeButton: 'Subscribe',
+    subscriptionStatusActive: 'Active',
+    subscriptionStatusExpiring: 'Expires in {days} days',
+    subscriptionStatusExpired: 'Expired',
+    txDate: 'Date',
+    txPlan: 'Plan',
+    txAmount: 'Amount',
+    txMethod: 'Method',
+    txStatus: 'Status',
+    txStatusCompleted: 'Completed',
+    txStatusPending: 'Pending',
+    txStatusFailed: 'Failed',
+    downloadReceipt: 'Download receipt',
+    paymentMethodsHint: 'Choose payment method when subscribing.',
     planNames: {
       free: 'Free',
       starter: 'Starter',
@@ -2192,9 +2839,14 @@ const en: TranslationDict = {
     notifications: 'Notifications',
     myFreelance: 'My tasks',
     billing: 'Billing',
+    promotion: 'Promotion',
     companyProfile: 'Company',
     moderationQueue: 'Moderation queue',
     disputes: 'Disputes',
+    complaints: 'Complaints',
+    verifications: 'Verifications',
+    staffTasks: 'Staff tasks',
+    settings: 'Settings',
     users: 'Users',
     finances: 'Finances',
     audit: 'Audit',
@@ -2249,6 +2901,13 @@ const en: TranslationDict = {
     inApp: 'In-app',
     email: 'Email',
     push: 'Push',
+    settingsSubtitle: 'Choose how you receive alerts for each event type.',
+    pushHint: 'Browser push notifications (demo: requires VAPID and a service worker).',
+    pushEnable: 'Enable push',
+    pushEnabled: 'Push enabled',
+    pushDenied: 'Notification permission denied',
+    pushUnsupported: 'Push is not supported in this browser',
+    backToList: 'Back to notifications',
     types: {
       application_status: 'Application status',
       new_message: 'New message',
@@ -2279,6 +2938,19 @@ const en: TranslationDict = {
     favorStudent: 'In favor of student',
     submitResolution: 'Save resolution',
     disputeResolved: 'Dispute resolved',
+    pendingFreelance: 'Freelance pending review',
+    openComplaints: 'Open complaints',
+    freelanceQueue: 'Freelance queue',
+    complaintsTitle: 'User complaints',
+    noComplaints: 'No open complaints',
+    complaintUpheld: 'Violation confirmed',
+    complaintDismiss: 'Dismiss complaint',
+    complaintEscalate: 'Escalate to admin',
+    verificationsTitle: 'Company verification',
+    escalateToAdmin: 'Escalate to admin',
+    disputeEscalated: 'Dispute escalated',
+    escalateDefault: 'Requires admin decision',
+    noDisputes: 'No open disputes',
   },
   admin: {
     title: 'Admin dashboard',
@@ -2294,18 +2966,64 @@ const en: TranslationDict = {
     block: 'Block',
     unblock: 'Unblock',
     financesTitle: 'Finances',
+    financesSubtitle: 'Recruiter payments, freelance escrow, and student withdrawal requests.',
     escrowHeld: 'Escrow held',
-    pendingWithdrawals: 'Pending withdrawals',
-    noWithdrawals: 'No pending requests',
+    pendingWithdrawals: 'Withdrawal requests',
+    noWithdrawals: 'No requests in this filter',
     approve: 'Approve',
     reject: 'Reject',
     withdrawalProcessed: 'Request processed',
+    tabPayments: 'Payments',
+    tabWithdrawals: 'Withdrawals',
+    filterPending: 'Pending',
+    filterAll: 'All',
+    transactionsTitle: 'Payment sessions',
+    transactionsEmpty: 'No payments yet',
+    revenueBreakdown: 'Monthly revenue by source',
+    revenuePublications: 'Vacancy listings',
+    revenueSubscriptions: 'Subscriptions',
+    revenueFreelance: 'Freelance fee',
+    revenueHackathons: 'Hackathons',
+    statMonthlyRevenue: 'Revenue (payments)',
+    statPendingWithdrawals: 'Pending withdrawals',
+    statPendingPayments: 'Payments in progress',
+    statCompletedMonth: 'Completed payments this month',
+    colDate: 'Date',
+    colRecruiter: 'Recruiter',
+    colPurpose: 'Purpose',
+    colStatus: 'Status',
+    colAmount: 'Amount',
+    colMethod: 'Payment method',
+    purposeSubscription: 'Subscription',
+    purposeOther: 'Other',
+    withdrawalStatusPending: 'Pending',
+    withdrawalStatusCompleted: 'Completed',
+    withdrawalStatusRejected: 'Rejected',
     auditTitle: 'Audit log',
     auditEmpty: 'No entries',
     loadMore: 'Load more',
     tariffsTitle: 'Pricing plans',
     tariffsHint: 'Platform subscription plans reference.',
     verificationsTitle: 'Company verification',
+    verificationReviewed: 'Decision saved',
+    noVerifications: 'No pending requests',
+    recruiterId: 'Recruiter ID',
+    revenueChart: 'Revenue breakdown',
+    settingsTitle: 'System settings',
+    settingsPlatform: 'Platform parameters',
+    settingsName: 'Platform name',
+    settingsEmail: 'Support email',
+    settingsCommission: 'Freelance commission (%)',
+    settingsAutoPublish: 'Auto-publish vacancies without moderation',
+    settingsSaved: 'Settings saved',
+    staffTasksTitle: 'Tasks from moderators',
+    staffTasksHint: 'Escalated cases requiring admin decision.',
+    noStaffTasks: 'No open tasks',
+    taskResolution: 'Admin resolution',
+    taskResolved: 'Task resolved',
+    resolveTask: 'Resolve',
+    resetPassword: 'Reset password',
+    grantSubscription: 'Grant subscription',
   },
   wizard: {
     postJob: 'Post vacancy',
@@ -2438,15 +3156,121 @@ const kk: TranslationDict = {
     participants: 'қатысушы',
     all: 'Барлық хакатондар',
     my: 'Менің қатысуларым',
+    format: 'Формат',
+    formatTeam: 'Командалық',
+    formatSolo: 'Жеке',
+    rules: 'Қатысу ережелері',
+    regOpens: 'Тіркелу ашылады',
+    regDeadline: 'Тіркелу мерзімі',
+    starts: 'Басталуы',
+    ends: 'Тапсыру мерзімі',
+    resultsAt: 'Нәтиже жариялау',
+    teamMin: 'Мин. команда',
+    maxReg: 'Макс. қатысушы',
+    regMode: 'Тіркелу режимі',
+    regAuto: 'Автоматты',
+    regManual: 'Қолмен',
+    prizeType: 'Жүлде түрі',
+    prizeCash: 'Ақшалай',
+    prizeNonMonetary: 'Затты емес',
+    prizeNone: 'Жүлде жоқ',
+    taskReveal: 'Тапсырма',
+    taskAtStart: 'Басталуда',
+    taskInDesc: 'Сипаттамада',
+    taskBody: 'Тапсырма мәтіні',
+    blindJudging: 'Соқыр бағалау',
+    publish: 'Жариялау',
+    jury: 'Қазылар',
+    juryName: 'Аты',
+    juryTitle: 'Лауазымы',
+    timeline: 'Кесте',
+    submissions: 'Жұмыстар',
+    results: 'Нәтижелер',
+    pending: 'Күтуде',
+    submittedForModeration: 'Хакатон модерацияға жіберілді. Мақұлданғаннан кейін каталогта көрінеді.',
+    visibleAfterModeration: 'Модератор мақұлдауын күтуде — студенттерге /hackathons бетінде көрінбейді.',
+    statusDraft: 'Жоба',
+    statusPendingReview: 'Модерацияда',
+    statusRegistrationOpen: 'Тіркелу ашық',
+    statusRejected: 'Қабылданбады',
+  },
+  banners: {
+    promotionTitle: 'Жарнама',
+    promotionSubtitle: 'Платформаның трафикті беттерінде баннер орналастыру',
+    createCampaign: 'Науқан жасау',
+    placementsMap: 'Жарнама орындары',
+    priceWeek: 'Апта',
+    priceMonth: 'Ай',
+    slotFree: 'Бос',
+    slotBusy: 'Бос емес',
+    applySlot: 'Өтінім',
+    historyTitle: 'Науқан тарихы',
+    historyEmpty: 'Науқандар жоқ',
+    impressions: 'Көрсетілім',
+    clicks: 'Басулар',
+    viewCampaign: 'Толығырақ',
+    placement: 'Орын',
+    uploadImage: 'Баннер суреті',
+    linkUrl: 'Сілтеме',
+    startsAt: 'Басталу',
+    endsAt: 'Аяқталу',
+    total: 'Барлығы',
+    rulesTitle: 'Орналастыру ережелері',
+    payAndSubmit: 'Төлеу және модерацияға',
+    submitted: 'Модерацияға жіберілді',
+    fillAll: 'Барлық өрістерді толтырыңыз',
+    uploadError: 'Сурет жүктелмеді',
+    requiredSize: 'Керек өлшем',
+    campaignStatus: 'Науқан мәртебесі',
+    period: 'Кезең',
+    rejectReason: 'Бас тарту себебі',
+    extendTitle: 'Мерзімін ұзарту',
+    extend: 'Ұзарту',
+    extendCreated: 'Ұзарту науқаны жасалды',
+    adminTitle: 'Баннерлерді басқару',
+    adminSubtitle: 'Орындар, компаниялардың өтінімдері және платформа баннерлері',
+    adminCreate: 'Платформа баннері',
+    adminCreateHint: 'Төлемсіз — сақталғаннан кейін баннер бірден жарияланады',
+    adminCreated: 'Баннер жасалды',
+    livePreview: 'Алдын ала қарау',
+    uploadDragHint: 'PNG, JPG немесе WEBP суретін осында апарыңыз немесе таңдаңыз',
+    rejectModalTitle: 'Бас тарту себебі',
+    imageRequirementsTitle: 'Суретке қойылатын талаптар',
+    imageFormatsHint: 'Форматтар: PNG, JPG, JPEG, WEBP. Файлдың максималды өлшемі — 10 МБ.',
+    imageToleranceHint:
+      'Дәл өлшем (±5%) немесе ұсынылған өлшемнен кем емес ажыратымдық қатынасы — жоғары ажыратымдылықты JPEG қоса.',
+    imageSizeInvalid: '{{actual}} өлшемі сәйкес емес. Қабылданады: {{expected}}',
+    publishPlatform: 'Жариялау',
+    queueEmpty: 'Кезек бос',
+    status: {
+      draft: 'Жоба',
+      pending_payment: 'Төлем күтілуде',
+      pending_review: 'Модерацияда',
+      active: 'Белсенді',
+      completed: 'Аяқталды',
+      rejected: 'Қабылданбады',
+      cancelled: 'Болдырмау',
+    },
+    tab: { map: 'Орындар', queue: 'Кезек', create: 'Жасау', pricing: 'Бағалар' },
   },
   portfolio: {
     title: 'Портфолио',
     internships: 'Тағылымдамалар',
     freelance: 'Фриланс',
     achievements: 'Жетістіктер',
+    empty: 'Платформада портфолио жазбалары жоқ',
+    none: 'Жазба жоқ',
+    place: 'орын',
   },
   roles: { student: 'Студент', recruiter: 'Рекрутер', moderator: 'Модератор', admin: 'Админ' },
-  employment: { anyType: 'Кез келген түр', remote: 'Қашықтан', hybrid: 'Гибрид', onsite: 'Кеңседе' },
+  employment: {
+    anyType: 'Кез келген түр',
+    remote: 'Қашықтан жұмыс',
+    hybrid: 'Гибрид',
+    onsite: 'Кеңседе',
+    fullTime: 'Толық жұмыс',
+    partTime: 'Жартылай жұмыс',
+  },
   common: {
     find: 'Іздеу',
     save: 'Сақтау',
@@ -2513,6 +3337,9 @@ const kk: TranslationDict = {
     or: ' немесе ',
     loginLink: 'кіру',
     signInToApply: 'Бос орындарға өтінім беру және ұсыныстар алу үшін кіріңіз немесе тіркеліңіз.',
+    heroEyebrow: 'Steppy Marketplace',
+    heroDiscover: 'Бос орындарды көру',
+    heroSponsored: 'Толығырақ',
     blogSectionTitle: 'Кеңестер мен мақалалар',
     blogSectionMore: 'Барлық материалдар →',
     statVacancies: 'Кatalogтағы бос орындар',
@@ -2557,7 +3384,7 @@ const kk: TranslationDict = {
     methodNotAllowed: 'Әдіс рұқсат етілмеген',
     internalError: 'Серверінің ішкі қатесі',
     failedToCreateUser: 'Пайдаланушыны құра алмады',
-    invalidRole: 'Рөл студент, рекрутер немесе администратор болуы керек',
+    invalidRole: 'Рөл студент немесе рекрутер болуы керек',
     role: 'Рөл',
     roleStudent: 'Студент',
     roleRecruiter: 'Рекрутер',
@@ -2744,6 +3571,8 @@ const kk: TranslationDict = {
     coverLetterPlaceholder: 'Неге сіз сәйкес келетініңізді жазыңыз...',
     applicationSent: 'Өтінім жіберілді',
     applicationError: 'Жіберу сәтсіз',
+    applyStudentOnly: 'Тек студенттер өтінім жібере алады. Студент аккаунтымен кіріңіз.',
+    applyWrongRoleHint: 'Сіз рекрутер немесе админ ретінде кірдіңіз. Өтінім үшін студент керек.',
     applyGuestTitle: 'Өтінім беру үшін кіру қажет',
     applyGuestBody:
       'Өтінім жіберу, жұмыс берушіге профиліңізді көрсету және статусты бақылау үшін студент ретінде кіріңіз немесе тіркеліңіз. Бос орынды барлығы көре алады.',
@@ -2781,7 +3610,7 @@ const kk: TranslationDict = {
     generateCoverLetter: 'AI арқылы генерациялау',
   },
   candidates: {
-    title: 'Жарнама бойынша кандидаттар',
+    title: 'Кандидаттарды іріктеу',
     forVacancy: 'жарнама бойынша',
     noCandidates: 'Кандидаттар табылмады',
     changeRequirements: 'Жарнама талаптарын өзгертіп көріңіз',
@@ -2791,8 +3620,19 @@ const kk: TranslationDict = {
     profileTitle: 'Кандидат профилі',
     invitationSent: 'Шақыру жіберілді',
     invitationError: 'Шақыру жіберу сәтсіз',
+    invitationAlready: 'Шақыру бұрын жіберілген',
     profileNotFound: 'Кандидат табылмады',
-    profilePartialOnly: 'Тек байланыс деректері жүктелді. Толық профиль (дағдылар, білім, тәжірибе) бэкенд студент профилін ID бойынша бергенде көрінеді.',
+    profilePartialOnly: 'Тек байланыс деректері жүктелді.',
+    studentProfileBtn: 'Профильді ашу',
+    vacancyMatchSubtitle: 'Жарнама талаптарына сәйкестік бойынша',
+    matchLabel: 'сәйкестік',
+    foundPrefix: 'Табылды:',
+    skillsMore: '+{n}',
+    backToJobs: 'Жарнамаларға',
+    backToList: 'Тізімге қайту',
+    sendInvitation: 'Шақыру жіберу',
+    profileDetails: 'Кандидат туралы',
+    skillsHint: 'Студент профилінен дағдылар',
   },
   applications: {
     title: 'Өтінімдер',
@@ -2887,6 +3727,19 @@ const kk: TranslationDict = {
     editVacancy: 'Жарнаманы өңдеу',
     vacancyCreated: 'Жарнама жасалды',
     vacancyUpdated: 'Жарнама жаңартылды',
+    vacancyPublished: 'Жарнама каталогта көрінеді',
+    companyNameRequired: 'Компания атауын енгізіңіз (1-қадам)',
+    draftSaved: 'Жоба сақталды. «Модерацияға жіберу» батырмасын басыңыз.',
+    draftHint: 'Жоба — каталогта көрінуі үшін модерацияға жіберіңіз.',
+    pendingReviewHint: 'Модерацияда — мақұлданған соң студенттерге көрінеді.',
+    submitForReview: 'Модерацияға жіберу',
+    myJobsHint: 'Барлық жарнамалар, соның ішінде жобалар.',
+    statusDraft: 'Жоба',
+    statusPendingReview: 'Модерацияда',
+    statusActive: 'Белсенді',
+    statusRejected: 'Қабылданбады',
+    statusNeedsRevision: 'Түзету',
+    statusArchived: 'Мұрағат',
     hiring: 'Жалдау',
     tasks: 'Тапсырмалар',
     events: 'Іс-шаралар',
@@ -2928,6 +3781,9 @@ const kk: TranslationDict = {
     publicationsUsage: 'Жариялаулар: {used} / {quota}',
     currentPlanActive: 'Ағымдағы тариф',
     subscriptionRequired: 'Business тарифінде және жоғарыда қолжетімді',
+    verificationRequired:
+      'Standard және Premium үшін компания верификациясы қажет. Профильде құжат жүктеп, админ мақұлдауын күтіңіз.',
+    planLimitReached: 'Тегін жарнама лимиті толды. Basic таңдаңыз немесе жазылымды жаңартыңыз.',
     tabCurrent: 'Ағымдағы тариф',
     tabHistory: 'Төлем тарихы',
     tabPaymentMethods: 'Төлем әдістері',
@@ -2939,6 +3795,37 @@ const kk: TranslationDict = {
     checkoutDemo: 'Демо: ақша алынбайды, тариф бірден қосылады.',
     cardNumber: 'Карта нөмірі',
     checkoutPay: 'Төлеу',
+    testModeBanner: 'Тест төлем режимі — нақты ақша алынбайды.',
+    confirmTitle: 'Жазылымды растау',
+    confirmSubtitle: 'Төлемге дейін тариф пен соманы тексеріңіз.',
+    confirmPeriod: 'Мерзімі: төлемнен кейін 30 күн.',
+    confirmProceed: 'Төлемге өту',
+    payTitle: 'Төлем',
+    payMethodKaspi: 'Kaspi Pay',
+    payMethodCard: 'Банк картасы',
+    payMethodStripe: 'Stripe (тест)',
+    payMethodKaspiHint: 'Kaspi қосымшасында QR сканерлеңіз (демо).',
+    payProcessing: 'Төлем өңделуде…',
+    payDeclined: 'Төлем қабылданбады.',
+    testCardHint: '4242… сәтті; 4000… бас тарту (тест).',
+    successTitle: 'Төлем сәтті өтті',
+    successSubtitle: 'Жазылым белсенді.',
+    successGoDashboard: 'Жеке кабинет',
+    successGoBilling: 'Биллинг',
+    subscribeButton: 'Қосу',
+    subscriptionStatusActive: 'Белсенді',
+    subscriptionStatusExpiring: '{days} күннен кейін аяқталады',
+    subscriptionStatusExpired: 'Мерзімі өткен',
+    txDate: 'Күні',
+    txPlan: 'Тариф',
+    txAmount: 'Сома',
+    txMethod: 'Әдіс',
+    txStatus: 'Күйі',
+    txStatusCompleted: 'Сәтті',
+    txStatusPending: 'Өңделуде',
+    txStatusFailed: 'Қабылданбады',
+    downloadReceipt: 'Чек жүктеу',
+    paymentMethodsHint: 'Төлем әдісі жазылым кезінде таңдалады.',
     planNames: {
       free: 'Free',
       starter: 'Starter',
@@ -2976,8 +3863,9 @@ const kk: TranslationDict = {
   sidebar: {
     dashboard: 'Шолу', wallet: 'Әмиян', aiAssistant: 'AI', messages: 'Хабарламалар',
     applications: 'Өтінімдер', invitations: 'Шақырулар', profile: 'Профиль', notifications: 'Хабарландырулар',
-    myFreelance: 'Тапсырмалар', billing: 'Тарифтер', companyProfile: 'Компания', moderationQueue: 'Кезек',
-    disputes: 'Даулар', users: 'Пайдаланушылар', finances: 'Қаржы', audit: 'Аудит', search: 'Іздеу',
+    myFreelance: 'Тапсырмалар', billing: 'Тарифтер', promotion: 'Жарнама', companyProfile: 'Компания', moderationQueue: 'Кезек',
+    disputes: 'Даулар', complaints: 'Шағымдар', verifications: 'Верификация', staffTasks: 'Тапсырмалар',
+    settings: 'Баптаулар', users: 'Пайдаланушылар', finances: 'Қаржы', audit: 'Аудит', search: 'Іздеу',
   },
   wallet: {
     title: 'Steppy әмияны', balance: 'Баланс', withdraw: 'Шығару', amount: 'Сома (₸)',
@@ -2996,7 +3884,11 @@ const kk: TranslationDict = {
   },
   notifications: {
     title: 'Хабарландырулар', empty: 'Жоқ', settings: 'Баптаулар', markRead: 'Оқу', saved: 'Сақталды',
-    settingsTitle: 'Баптаулар', channels: 'Арналар', type: 'Түрі', inApp: 'Қосымша', email: 'Email', push: 'Push',
+    settingsTitle: 'Хабарландыру баптаулары', channels: 'Арналар', type: 'Түрі', inApp: 'Қосымша', email: 'Email', push: 'Push',
+    settingsSubtitle: 'Әр оқиға түрі бойынша хабарландыру арналарын таңдаңыз.',
+    pushHint: 'Браузер push (демо: VAPID қажет).',
+    pushEnable: 'Push қосу', pushEnabled: 'Push қосылған', pushDenied: 'Хабарландыруға рұқсат жоқ',
+    pushUnsupported: 'Браузер push қолдамайды', backToList: 'Хабарландырулар тізіміне',
     types: {
       application_status: 'Өтінім', new_message: 'Хабарлама', vacancy_approved: 'Мақұл',
       vacancy_rejected: 'Қабылданбады', withdrawal_pending: 'Шығару', freelance_update: 'Фриланс',
@@ -3004,7 +3896,12 @@ const kk: TranslationDict = {
   },
   moderator: {
     title: 'Модератор', pendingVacancies: 'Жарнамалар', pendingHackathons: 'Хакатондар',
-    reviewQueue: 'Кезек', vacancyQueue: 'Жарнамалар', hackathonQueue: 'Хакатондар', queueEmpty: 'Бос',
+    pendingFreelance: 'Фриланс', openComplaints: 'Шағымдар',
+    reviewQueue: 'Кезек', vacancyQueue: 'Жарнамалар', hackathonQueue: 'Хакатондар', freelanceQueue: 'Фриланс',
+    queueEmpty: 'Бос', complaintsTitle: 'Шағымдар', noComplaints: 'Жоқ',
+    complaintUpheld: 'Растау', complaintDismiss: 'Қабылдамау', complaintEscalate: 'Админге',
+    verificationsTitle: 'Верификация', escalateToAdmin: 'Эскалация', disputeEscalated: 'Жіберілді',
+    escalateDefault: 'Админ шешімі', noDisputes: 'Жоқ',
     approve: 'Мақұлдау', reject: 'Қабылдамау', revision: 'Түзету', comment: 'Комментарий', reviewed: 'Сақталды',
     disputesTitle: 'Даулар', disputesHint: 'ID енгізіңіз', resolveDispute: 'Шешу', disputeId: 'ID',
     resolution: 'Шешім', favorStudent: 'Студентке', submitResolution: 'Сақтау', disputeResolved: 'Жабылды',
@@ -3013,9 +3910,26 @@ const kk: TranslationDict = {
     title: 'Админ', activeStudents: 'Студенттер', activeRecruiters: 'Рекрутерлер', activeVacancies: 'Жарнамалар',
     activeFreelance: 'Фриланс', monthlyRevenue: 'Табыс', usersTitle: 'Пайдаланушылар', searchUsers: 'Іздеу',
     userUpdated: 'Жаңартылды', blocked: 'бұғат', block: 'Бұғат', unblock: 'Ашу', financesTitle: 'Қаржы',
+    financesSubtitle: 'Рекрутер төлемдері, эскроу және студент шығарулары.',
     escrowHeld: 'Эскроу', pendingWithdrawals: 'Шығару', noWithdrawals: 'Жоқ', approve: 'Мақұл', reject: 'Қабылдама',
-    withdrawalProcessed: 'Өңделді', auditTitle: 'Аудит', auditEmpty: 'Жоқ', loadMore: 'Тағы',
+    withdrawalProcessed: 'Өңделді', tabPayments: 'Төлемдер', tabWithdrawals: 'Шығару', filterPending: 'Күтуде',
+    filterAll: 'Барлығы', transactionsTitle: 'Төлем сессиялары', transactionsEmpty: 'Төлем жоқ',
+    revenueBreakdown: 'Айлық табыс', revenuePublications: 'Жарнамалар', revenueSubscriptions: 'Жазылым',
+    revenueFreelance: 'Фриланс', revenueHackathons: 'Хакатон', statMonthlyRevenue: 'Табыс',
+    statPendingWithdrawals: 'Шығару күтуде', statPendingPayments: 'Төлем өңделуде',
+    statCompletedMonth: 'Айдағы сәтті төлем', colDate: 'Күні', colRecruiter: 'Рекрутер', colPurpose: 'Мақсат',
+    colStatus: 'Күйі', colAmount: 'Сома', colMethod: 'Әдіс', purposeSubscription: 'Жазылым',
+    purposeOther: 'Басқа', withdrawalStatusPending: 'Күтуде', withdrawalStatusCompleted: 'Орындалды',
+    withdrawalStatusRejected: 'Қабылданбады', auditTitle: 'Аудит', auditEmpty: 'Жоқ', loadMore: 'Тағы',
     tariffsTitle: 'Тарифтер', tariffsHint: 'Платформа тарифтерінің анықтамасы.', verificationsTitle: 'Компания верификациясы',
+    staffTasksTitle: 'Тапсырмалар', settingsTitle: 'Баптаулар', resetPassword: 'Құпиясөз',
+    grantSubscription: 'Жазылым', taskResolved: 'Орындалды', settingsSaved: 'Сақталды',
+    noStaffTasks: 'Жоқ',
+    staffTasksHint: 'Модератор эскалациялары.',
+    taskResolution: 'Шешім', resolveTask: 'Шешу',
+    settingsPlatform: 'Платформа', settingsName: 'Атау', settingsEmail: 'Email',
+    settingsCommission: 'Комиссия (%)', settingsAutoPublish: 'Автожариялау',
+    revenueChart: 'Табыс', verificationReviewed: 'Сақталды', noVerifications: 'Жоқ', recruiterId: 'ID',
   },
   wizard: {
     postJob: 'Жарнама', step1: 'Негізгі', step2: 'Сипаттама', step3: 'Локация', step4: 'Деңгей', step5: 'Қарау',

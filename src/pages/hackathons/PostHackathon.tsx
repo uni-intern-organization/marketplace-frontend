@@ -35,7 +35,7 @@ export function PostHackathon() {
         registration_deadline: new Date(Date.now() + 10 * 86400000).toISOString(),
       })
       await hackathonsApi.publish(data.id)
-      toast.success(t('hackathons.published'))
+      toast.success(t('hackathons.submittedForModeration'))
       navigate('/recruiter/hackathons')
     } catch {
       toast.error(t('profile.saveError'))

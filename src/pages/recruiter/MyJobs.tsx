@@ -12,6 +12,7 @@ import { PageLoading } from '../../components/ui/Loading'
 import { EmptyState } from '../../components/ui/EmptyState'
 import { useLocale } from '../../contexts/LocaleContext'
 import { formatDate, parseSkills } from '../../utils/helpers'
+import { ConfirmDialog } from '../../components/ui/ConfirmDialog'
 
 export function MyJobs() {
   const { t } = useLocale()
@@ -19,6 +20,7 @@ export function MyJobs() {
   const [jobs, setJobs] = useState<Vacancy[]>([])
   const [loading, setLoading] = useState(true)
   const [promotingId, setPromotingId] = useState<string | null>(null)
+  const [deleteId, setDeleteId] = useState<string | null>(null)
 
   const load = () => {
     vacanciesApi.getMine().then(({ data }) => setJobs(data)).catch(() => setJobs([])).finally(() => setLoading(false))
@@ -28,11 +30,12 @@ export function MyJobs() {
     load()
   }, [])
 
-  const handleDelete = async (id: string) => {
-    if (!confirm(t('recruiter.deleteConfirm'))) return
+  const handleDelete = async () => {
+    if (!deleteId) return
     try {
-      await vacanciesApi.delete(id)
+      await vacanciesApi.delete(deleteId)
       toast.success(t('recruiter.jobDeleted'))
+      setDeleteId(null)
       load()
     } catch (e) {
       toast.error(e instanceof Error ? e.message : t('common.noResults'))
@@ -111,7 +114,7 @@ export function MyJobs() {
                   <Link to={`/recruiter/jobs/${job.id}/edit`}>
                     <Button variant="ghost" size="sm">{t('common.edit')}</Button>
                   </Link>
-                  <Button variant="danger" size="sm" onClick={() => handleDelete(job.id)}>
+                  <Button variant="danger" size="sm" onClick={() => setDeleteId(job.id)}>
                     {t('common.delete')}
                   </Button>
                 </div>
@@ -120,6 +123,15 @@ export function MyJobs() {
           ))
         )}
       </div>
+      <ConfirmDialog
+        open={Boolean(deleteId)}
+        title={t('common.delete')}
+        description={t('recruiter.deleteConfirm')}
+        confirmLabel={t('common.delete')}
+        destructive
+        onConfirm={handleDelete}
+        onCancel={() => setDeleteId(null)}
+      />
     </div>
   )
 }

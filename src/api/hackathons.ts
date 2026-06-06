@@ -6,7 +6,7 @@ export const hackathonsApi = {
     return publicApi.get<Hackathon[]>('/api/hackathons')
   },
   get(id: string) {
-    return publicApi.get<Hackathon>(`/api/hackathons?id=${id}`)
+    return api.get<Hackathon>(`/api/hackathons?id=${id}`)
   },
   listMine() {
     return api.get<Hackathon[]>('/api/hackathons?mine=true')
@@ -18,7 +18,7 @@ export const hackathonsApi = {
     return api.post<{ status: string; listing_fee_kzt: number }>(`/api/hackathons/publish?id=${id}`, {})
   },
   register(id: string, invite_code?: string) {
-    return api.post(`/api/hackathons/register?id=${id}`, { invite_code })
+    return api.post<{ status: string }>(`/api/hackathons/register?id=${id}`, { invite_code })
   },
   createTeam(id: string, name: string) {
     return api.post<{ team_id: string; invite_code: string }>(`/api/hackathons/teams?id=${id}`, { name })

@@ -4,7 +4,6 @@ import { useAuth } from '../../contexts/AuthContext'
 import { profileApi, filesApi } from '../../api'
 import type { RecruiterProfileResponse } from '../../types'
 import type { RecruiterVerification } from '../../api/profile'
-import { RoleLayout } from '../../components/layout/RoleLayout'
 import { Card, CardHeader, CardTitle } from '../../components/ui/Card'
 import { Button } from '../../components/ui/Button'
 import { Input } from '../../components/ui/Input'
@@ -159,7 +158,6 @@ export function CompanyProfile() {
   const hasLogoInProfile = Boolean(p?.logo_url?.trim())
 
   return (
-    <RoleLayout role="recruiter">
     <div>
       <h1 className="text-2xl font-bold text-slate-800">Профиль компании</h1>
       <Card className="mt-6 max-w-2xl">
@@ -259,6 +257,5 @@ export function CompanyProfile() {
         </div>
       </Card>
     </div>
-    </RoleLayout>
   )
 }

@@ -1,5 +1,8 @@
-import { api } from './client'
+import { api, publicApi } from './client'
 import type { BillingAnalytics, BillingMe, BillingPlansResponse } from '../types/billing'
+
+export type PaidPlanId = 'starter' | 'business' | 'corporate'
+export type PaymentMethodId = 'kaspi' | 'card' | 'stripe'
 
 export const billingApi = {
   getPlans() {
@@ -37,5 +40,41 @@ export const billingApi = {
 
   getAnalytics() {
     return api.get<BillingAnalytics>('/api/billing/analytics')
+  },
+
+  async checkout(plan: PaidPlanId, method: PaymentMethodId) {
+    const { data: plansData } = await api.get<BillingPlansResponse>('/api/billing/plans')
+    const planRow = plansData.plans.find((p) => p.id === plan)
+    if (!planRow) throw new Error('plan not found')
+    return api.post<{ session_id: string; external_id: string; status: string }>('/api/billing/checkout', {
+      purpose: 'subscription',
+      amount_kzt: planRow.price_kzt,
+      metadata: { plan, payment_method: method },
+    })
+  },
+
+  async confirmPayment(sessionId: string, simulateFailure?: boolean) {
+    if (simulateFailure) {
+      return {
+        data: {
+          status: 'failed' as const,
+          session_id: sessionId,
+          plan: '',
+          plan_expires_at: '',
+          amount_kzt: 0,
+        },
+      }
+    }
+    await publicApi.post('/api/payments/webhook', { session_id: sessionId })
+    const { data: me } = await api.get<BillingMe>('/api/billing/me')
+    return {
+      data: {
+        status: 'completed' as const,
+        session_id: sessionId,
+        plan: me.plan,
+        plan_expires_at: me.plan_expires_at ?? new Date().toISOString(),
+        amount_kzt: 0,
+      },
+    }
   },
 }

@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom'
 import { billingApi, vacanciesApi, applicationsApi } from '../../api'
 import { useAuth } from '../../contexts/AuthContext'
 import { useLocale } from '../../contexts/LocaleContext'
-import { RoleLayout } from '../../components/layout/RoleLayout'
 import { Card, CardHeader, CardTitle } from '../../components/ui/Card'
 import { Button } from '../../components/ui/Button'
 import type { BillingMe } from '../../types/billing'
@@ -20,7 +19,7 @@ export function RecruiterDashboard() {
   useEffect(() => {
     billingApi.getMe().then(({ data }) => setBilling(data)).catch(() => {})
     vacanciesApi.getMine().then(({ data }) => setJobs(data.filter((j) => j.status === 'active').slice(0, 5))).catch(() => {})
-    applicationsApi.list().then(({ data }) => setNewApps(data.filter((a) => a.status === 'pending').length)).catch(() => {})
+    applicationsApi.list().then(({ data }) => setNewApps(data.filter((a) => a.status === 'new').length)).catch(() => {})
   }, [])
 
   const attention = [
@@ -29,14 +28,13 @@ export function RecruiterDashboard() {
   ].filter(Boolean) as Array<{ text: string; to: string; cta: string }>
 
   return (
-    <RoleLayout role="recruiter">
       <div className="space-y-8">
-        <div>
+        <div className="workspace-hero">
           <h1 className="text-2xl font-bold text-[var(--color-heading)]">{name || t('dashboard.recruiterTitle')}</h1>
           <p className="text-[var(--color-text-muted)]">{t('dashboard.recruiterSubtitle')}</p>
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="workspace-metrics grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <MetricCard title={String(jobs.length)} subtitle="Активные объявления" to="/recruiter/jobs" />
           <MetricCard title={String(newApps)} subtitle="Новые отклики" to="/recruiter/applications" highlight={newApps > 0} />
           <MetricCard title={billing?.publications_used != null ? `${billing.publications_used}/${billing.publications_quota ?? '—'}` : '—'} subtitle={t('billing.currentPlan')} to="/recruiter/billing" />
@@ -78,13 +76,12 @@ export function RecruiterDashboard() {
           </section>
         )}
       </div>
-    </RoleLayout>
   )
 }
 
 function MetricCard({ title, subtitle, to, highlight }: { title: string; subtitle: string; to: string; highlight?: boolean }) {
   return (
-    <Card className={highlight ? 'border-[var(--color-accent)]' : ''}>
+    <Card className={`workspace-metric ${highlight ? 'border-[var(--color-accent)]' : ''}`}>
       <CardHeader><CardTitle className={highlight ? 'text-[var(--color-accent)]' : ''}>{title}</CardTitle></CardHeader>
       <p className="text-sm text-[var(--color-text-muted)]">{subtitle}</p>
       <Link to={to} className="mt-3 inline-block text-sm text-[var(--color-primary)]">→</Link>

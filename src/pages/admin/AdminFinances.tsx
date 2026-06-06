@@ -20,9 +20,9 @@ export function AdminFinances() {
     setLoading(true)
     Promise.all([adminApi.listWithdrawals('pending'), adminApi.listTransactions()])
       .then(([w, tx]) => {
-        setWithdrawals(w.data.withdrawals)
-        setTransactions(tx.data.transactions)
-        setEscrowHeld(tx.data.escrow_held_kzt)
+        setWithdrawals(w.data.withdrawals ?? [])
+        setTransactions(tx.data.transactions ?? [])
+        setEscrowHeld(tx.data.escrow_held_kzt ?? 0)
       })
       .catch(() => toast.error(t('common.noResults')))
       .finally(() => setLoading(false))
@@ -58,13 +58,20 @@ export function AdminFinances() {
 
         <Card>
           <CardHeader><CardTitle>{t('admin.transactionsTitle')}</CardTitle></CardHeader>
-          {transactions.length === 0 ? (
+          {(transactions ?? []).length === 0 ? (
             <p className="text-slate-500">{t('admin.transactionsEmpty')}</p>
           ) : (
             <ul className="divide-y text-sm">
               {transactions.map((tx) => (
-                <li key={tx.id} className="flex justify-between py-2">
-                  <span>{tx.type} — {tx.description ?? '—'}</span>
+                <li key={tx.id} className="flex flex-wrap justify-between gap-2 py-2">
+                  <span>
+                    {tx.purpose ?? tx.type ?? '—'} — {tx.description ?? '—'}
+                    {tx.manually_activated && (
+                      <span className="ml-2 rounded bg-amber-100 px-2 py-0.5 text-xs text-amber-800">
+                        Активировано вручную
+                      </span>
+                    )}
+                  </span>
                   <span className="font-medium">{tx.amount_kzt.toLocaleString()} ₸</span>
                 </li>
               ))}
@@ -74,7 +81,7 @@ export function AdminFinances() {
 
         <Card>
           <CardHeader><CardTitle>{t('admin.pendingWithdrawals')}</CardTitle></CardHeader>
-          {withdrawals.length === 0 ? (
+          {(withdrawals ?? []).length === 0 ? (
             <p className="text-slate-500">{t('admin.noWithdrawals')}</p>
           ) : (
             <ul className="divide-y">

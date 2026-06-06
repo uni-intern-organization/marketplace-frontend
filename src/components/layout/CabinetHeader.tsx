@@ -11,7 +11,7 @@ export function CabinetHeader({ onToggleSidebar, showSearch = true }: CabinetHea
   const { t } = useLocale()
   return (
     <header
-      className="sticky top-0 z-30 flex h-16 items-center gap-4 border-b border-[var(--color-border)] bg-white px-4"
+      className="workspace-header sticky top-0 z-30 flex h-16 items-center gap-4 border-b border-[var(--color-border)] bg-white px-4"
       style={{ height: 'var(--header-height)' }}
     >
       <button

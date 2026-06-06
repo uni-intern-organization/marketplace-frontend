@@ -11,6 +11,7 @@ import { Chip } from '../../components/ui/Chip'
 import { JobCard } from '../../components/cards/JobCard'
 import { formatDateTime } from '../../utils/helpers'
 import type { VacancyWithScore } from '../../types'
+import { BannerSlot } from '../../components/banners/BannerSlot'
 
 function greeting(t: (k: string) => string) {
   const h = new Date().getHours()
@@ -36,7 +37,7 @@ export function StudentDashboard() {
   useEffect(() => {
     Promise.all([
       profileApi.getProfileCompletion().then(({ data }) => setCompletion(data.percent)).catch(() => {}),
-      applicationsApi.list().then(({ data }) => setAppsCount(data.filter((a) => a.status === 'pending' || a.status === 'viewed').length)).catch(() => {}),
+      applicationsApi.list().then(({ data }) => setAppsCount(data.filter((a) => ['new', 'viewed', 'under_review', 'interview_invited', 'interview_scheduled', 'awaiting_decision', 'offer_sent'].includes(a.status)).length)).catch(() => {}),
       freelanceApi.listMine().then(({ data }) => setFreelanceCount(data.filter((t) => t.status === 'assigned' || t.status === 'in_progress').length)).catch(() => {}),
       walletApi.getMe().then(({ data }) => setWalletBalance(data.balance_kzt ?? 0)).catch(() => {}),
       hackathonsApi.list().then(({ data }) => setNextHackathon(data[0]?.title ?? null)).catch(() => {}),
@@ -50,7 +51,7 @@ export function StudentDashboard() {
   return (
     <RoleLayout role="student">
       <div className="space-y-8">
-        <div className="flex flex-wrap items-start justify-between gap-4 rounded-[var(--radius-md)] bg-white p-6 shadow-sm">
+        <div className="workspace-hero flex flex-wrap items-start justify-between gap-4 rounded-[var(--radius-md)] bg-white p-6 shadow-sm">
           <div>
             <h1 className="text-2xl font-bold text-[var(--color-heading)]">{greeting(t)}{name ? `, ${name}!` : '!'}</h1>
             {completion >= 100 ? (
@@ -72,12 +73,14 @@ export function StudentDashboard() {
           )}
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="workspace-metrics grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <Widget title={String(appsCount)} subtitle={t('dashboard.myApplications')} to="/student/applications" link={t('dashboard.goTo')} />
           <Widget title={String(freelanceCount)} subtitle={t('freelance.myTasks')} to="/student/my-freelance" link={t('dashboard.goTo')} />
           <Widget title={nextHackathon ?? '—'} subtitle={t('nav.hackathons')} to="/hackathons" link={t('dashboard.goTo')} />
           <Widget title={`₸ ${walletBalance.toLocaleString('ru-RU')}`} subtitle={t('sidebar.wallet')} to="/student/wallet" link={t('dashboard.goTo')} />
         </div>
+
+        <BannerSlot placement="student_dashboard" className="aspect-[336/280] w-full max-w-[336px]" objectFit="cover" />
 
         <section>
           <h2 className="mb-4 flex items-center gap-2 text-lg font-bold text-[var(--color-heading)]">✨ {t('recommendations.title')}</h2>
@@ -120,7 +123,7 @@ export function StudentDashboard() {
 
 function Widget({ title, subtitle, to, link }: { title: string; subtitle: string; to: string; link: string }) {
   return (
-    <Card className="flex flex-col">
+    <Card className="workspace-metric flex flex-col">
       <CardHeader><CardTitle className="text-2xl">{title}</CardTitle></CardHeader>
       <p className="text-sm text-[var(--color-text-muted)]">{subtitle}</p>
       <Link to={to} className="mt-auto pt-4 text-sm text-[var(--color-primary)]">{link} →</Link>

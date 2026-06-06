@@ -2,6 +2,7 @@ import { useEffect, useState, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import toast from 'react-hot-toast'
 import { freelanceApi, filesApi } from '../../api'
+import type { FreelanceSubmission } from '../../api/freelance'
 import type { FreelanceTask } from '../../types'
 import { useLocale } from '../../contexts/LocaleContext'
 import { RoleLayout } from '../../components/layout/RoleLayout'
@@ -21,12 +22,24 @@ export function MyFreelance() {
   const [submitting, setSubmitting] = useState(false)
   const fileRef = useRef<HTMLInputElement>(null)
   const [uploadedKey, setUploadedKey] = useState('')
+  const [submissions, setSubmissions] = useState<Record<string, FreelanceSubmission | null>>({})
 
   const load = () => {
     setLoading(true)
     freelanceApi
       .listMine()
-      .then(({ data }) => setTasks(data))
+      .then(async ({ data }) => {
+        setTasks(data)
+        const entries = await Promise.all(
+          data
+            .filter((task) => ['in_progress', 'submitted', 'completed'].includes(task.status))
+            .map(async (task) => {
+              const submission = await freelanceApi.getSubmission(task.id).then((res) => res.data.submission).catch(() => null)
+              return [task.id, submission] as const
+            }),
+        )
+        setSubmissions(Object.fromEntries(entries))
+      })
       .catch(() => toast.error(t('common.noResults')))
       .finally(() => setLoading(false))
   }
@@ -111,6 +124,11 @@ export function MyFreelance() {
                     <Badge>{task.status}</Badge>
                   </div>
                   <p className="mt-2 text-sm text-slate-500">{t('freelance.escrow')}: {task.escrow_status}</p>
+                  {submissions[task.id]?.revision_note && (
+                    <div className="mt-3 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">
+                      <strong>Причина возврата:</strong> {submissions[task.id]?.revision_note}
+                    </div>
+                  )}
                   {['in_progress', 'submitted'].includes(task.status) && (
                     <div className="mt-3 flex flex-wrap gap-2">
                       <Button variant="outline" size="sm" onClick={() => setSubmitTaskId(task.id)}>

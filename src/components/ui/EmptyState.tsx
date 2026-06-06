@@ -1,4 +1,4 @@
-import { Empty } from 'antd'
+import { ArrowRight, SearchX } from 'lucide-react'
 
 interface EmptyStateProps {
   title: string
@@ -8,17 +8,13 @@ interface EmptyStateProps {
 
 export function EmptyState({ title, description, action }: EmptyStateProps) {
   return (
-    <div className="rounded-lg border border-dashed border-gray-200 bg-gray-50/50 py-8">
-      <Empty
-        description={
-          <div>
-            <p className="text-base font-medium text-gray-700">{title}</p>
-            {description && <p className="mt-1 text-sm text-gray-500">{description}</p>}
-          </div>
-        }
-      >
-        {action}
-      </Empty>
+    <div className="editorial-empty-state">
+      <div className="editorial-empty-icon"><SearchX size={24} /></div>
+      <div>
+        <p className="editorial-empty-title">{title}</p>
+        {description && <p className="editorial-empty-description">{description}</p>}
+      </div>
+      {action && <div className="editorial-empty-action">{action}<ArrowRight size={16} /></div>}
     </div>
   )
 }

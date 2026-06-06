@@ -46,6 +46,16 @@ export function Navbar() {
   const { locale, setLocale, t, locales, localeLabels } = useLocale()
   const navigate = useNavigate()
   const location = useLocation()
+  const isWorkspace =
+    location.pathname.startsWith('/student') ||
+    location.pathname.startsWith('/recruiter') ||
+    location.pathname === '/messages' ||
+    location.pathname.startsWith('/settings/')
+  const isPublicEditorial =
+    location.pathname !== '/' &&
+    !isWorkspace &&
+    !location.pathname.startsWith('/admin') &&
+    !location.pathname.startsWith('/moderator')
   const [mobileOpen, setMobileOpen] = useState(false)
   const [recruiterLogoUrl, setRecruiterLogoUrl] = useState<string | null>(null)
   const [unreadCount, setUnreadCount] = useState(0)
@@ -153,13 +163,6 @@ export function Navbar() {
         to: '/student/recommendations',
       })
     }
-    if (isAuthenticated && role === 'recruiter') {
-      items.push({
-        key: '/recruiter/jobs/new',
-        label: t('nav.postJob'),
-        to: '/recruiter/jobs/new',
-      })
-    }
     return items
   }, [isAuthenticated, role, t])
 
@@ -221,8 +224,15 @@ export function Navbar() {
     </Space>
   )
 
+  const headerClass = [
+    location.pathname === '/' ? 'home-navbar' : '',
+    isPublicEditorial || isWorkspace ? 'public-navbar' : '',
+  ]
+    .filter(Boolean)
+    .join(' ')
+
   const desktopNav = (
-    <nav className="hidden min-w-0 flex-1 items-center justify-center gap-1 overflow-x-auto md:flex" aria-label="Main">
+    <nav className="navbar-links hidden min-w-0 flex-1 items-center justify-center gap-1 md:flex" aria-label="Main">
       {navItems.map((item) => (
         <Link
           key={item.key}
@@ -236,15 +246,15 @@ export function Navbar() {
   )
 
   return (
-    <header className="sticky top-0 z-[100] border-b border-[var(--color-border)] bg-white">
+    <header className={`sticky top-0 z-[100] border-b border-[var(--color-border)] bg-white ${headerClass}`}>
       <div className="mx-auto flex min-h-16 max-w-7xl items-center gap-4 px-4 sm:px-6 lg:px-8">
         <Link
           to="/"
           onClick={() => setMobileOpen(false)}
           title="Steppy Marketplace"
-          className="shrink-0 text-2xl font-bold text-[var(--color-primary)]"
+          className="site-logo shrink-0 text-2xl font-bold text-[var(--color-primary)]"
         >
-          Steppy
+          <span>S</span> Steppy
         </Link>
 
         {desktopNav}
@@ -269,6 +279,7 @@ export function Navbar() {
       </div>
 
       <Drawer
+        rootClassName="editorial-drawer"
         title="Steppy"
         placement="right"
         onClose={() => setMobileOpen(false)}

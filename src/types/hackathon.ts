@@ -14,6 +14,7 @@ export interface Hackathon {
   listing_fee_paid: boolean
   status: string
   registration_count?: number
+  registered?: boolean
 }
 
 export interface CreateHackathonRequest {
@@ -31,7 +32,16 @@ export interface CreateHackathonRequest {
 
 export interface PortfolioResponse {
   student_id: string
-  internships: Array<{ application_id: string; status: string; vacancy_id: string | null }>
+  internships: Array<{
+    application_id: string
+    status: string
+    vacancy_id: string | null
+    company_name?: string
+    vacancy_title?: string
+    started_at?: string | null
+    completed_at?: string
+  }>
   freelance: Array<{ task_id: string; category: string; budget_kzt: number; status: string; avg_rating: number }>
   achievements: Array<{ hackathon_id: string; theme: string; place: number; prize_amount_kzt: number; internship_offer: boolean }>
+  reviews: Array<{ id: string; application_id: string; rating: number; comment: string; company_name: string; created_at: string }>
 }

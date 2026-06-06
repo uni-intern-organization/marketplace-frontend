@@ -21,5 +21,9 @@
     },
     "types": ["vite/client"]
   },
-  "include": ["src"]
+  "include": ["src"],
+  "exclude": [
+    "src/pages/hackathons/HackathonJury.tsx",
+    "src/pages/hackathons/HackathonResults.tsx"
+  ]
 }

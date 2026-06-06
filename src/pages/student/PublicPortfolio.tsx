@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import { useParams } from 'react-router-dom'
-import { portfolioApi, profileApi } from '../../api'
+import { filesApi, portfolioApi, profileApi } from '../../api'
 import type { PortfolioResponse } from '../../types/hackathon'
+import type { StudentProfileResponse } from '../../types'
 import { useLocale } from '../../contexts/LocaleContext'
 import { Card, CardHeader, CardTitle } from '../../components/ui/Card'
 import { PageLoading } from '../../components/ui/Loading'
@@ -15,7 +16,8 @@ export function PublicPortfolio() {
   const { id, username } = useParams<{ id?: string; username?: string }>()
   const studentId = id ?? username
   const { t } = useLocale()
-  const [profile, setProfile] = useState<{ full_name?: string; bio?: string; skills?: string; education?: string; location?: string; university?: string } | null>(null)
+  const [profile, setProfile] = useState<StudentProfileResponse | null>(null)
+  const [avatarUrl, setAvatarUrl] = useState('')
   const [portfolio, setPortfolio] = useState<PortfolioResponse | null>(null)
   const [loading, setLoading] = useState(true)
   const [tab, setTab] = useState<Tab>('about')
@@ -27,8 +29,12 @@ export function PublicPortfolio() {
       portfolioApi.get(studentId).catch(() => ({ data: null })),
     ])
       .then(([userRes, portRes]) => {
-        setProfile((userRes.data.profile as typeof profile) ?? null)
+        const nextProfile = userRes.data.profile ?? null
+        setProfile(nextProfile)
         setPortfolio(portRes.data)
+        if (nextProfile?.avatar_url) {
+          filesApi.getFileUrl(nextProfile.avatar_url).then(({ data }) => setAvatarUrl(data.url)).catch(() => setAvatarUrl(''))
+        }
       })
       .finally(() => setLoading(false))
   }, [studentId])
@@ -48,10 +54,13 @@ export function PublicPortfolio() {
     <div className="mx-auto max-w-4xl space-y-6 px-4 py-8">
       <div className="rounded-[var(--radius-md)] bg-gradient-to-r from-[var(--color-primary-light)] to-white p-8">
         <div className="flex flex-col items-center gap-4 sm:flex-row sm:items-start">
-          <Avatar name={profile?.full_name} size="xl" />
+          <Avatar src={avatarUrl} name={profile?.full_name} size="xl" />
           <div className="text-center sm:text-left">
             <h1 className="text-3xl font-bold text-[var(--color-heading)]">{profile?.full_name ?? t('portfolio.title')}</h1>
-            <p className="text-[var(--color-text-muted)]">{profile?.education} · {profile?.location}</p>
+            <p className="text-[var(--color-text-muted)]">
+              {profile?.specialty || profile?.education} · {profile?.university || profile?.location}
+              {profile?.course_year ? ` · ${profile.course_year} курс` : ''}
+            </p>
             <Badge variant="success" className="mt-2">Открыт к стажировке</Badge>
           </div>
         </div>
@@ -64,7 +73,23 @@ export function PublicPortfolio() {
       {tab === 'about' && profile?.bio && <p className="text-[var(--color-text)]">{profile.bio}</p>}
       {tab === 'experience' && portfolio?.internships && (
         <Card><CardHeader><CardTitle>{t('portfolio.internships')}</CardTitle></CardHeader>
-          <ul className="space-y-2 text-sm">{portfolio.internships.map((item) => <li key={item.application_id}>{item.status}</li>)}</ul>
+          <ul className="space-y-4 text-sm">{portfolio.internships.map((item) => (
+            <li key={item.application_id}>
+              <strong>{item.vacancy_title || 'Стажировка'}</strong>
+              <p className="text-slate-600">{item.company_name || 'Компания'} · {item.status}</p>
+              {item.started_at && <p className="text-xs text-slate-500">Начало: {new Date(item.started_at).toLocaleDateString()}</p>}
+            </li>
+          ))}</ul>
+          {!!portfolio.reviews?.length && (
+            <div className="mt-6 border-t pt-4">
+              <h3 className="font-semibold">Проверенные отзывы компаний</h3>
+              <ul className="mt-2 space-y-3 text-sm">
+                {portfolio.reviews.map((review) => (
+                  <li key={review.id}><strong>{review.company_name} · {review.rating}/5</strong><p>{review.comment}</p></li>
+                ))}
+              </ul>
+            </div>
+          )}
         </Card>
       )}
       {tab === 'freelance' && portfolio?.freelance && (

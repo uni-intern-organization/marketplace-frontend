@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { Search } from 'lucide-react'
+import { Search, X } from 'lucide-react'
 import { publicApi } from '../../api/client'
 import { useLocale } from '../../contexts/LocaleContext'
 
@@ -97,13 +97,23 @@ export function GlobalSearch({ className = '' }: GlobalSearchProps) {
             setOpen(true)
           }}
           onFocus={() => setOpen(true)}
+          onKeyDown={(e) => {
+            if (e.key === 'Escape') setOpen(false)
+            if (e.key === 'Enter' && query.trim()) {
+              e.preventDefault()
+              setOpen(false)
+              navigate(`/jobs?q=${encodeURIComponent(query.trim())}`)
+            }
+          }}
           placeholder={t('home.searchPlaceholder')}
-          className="h-10 w-full min-w-[200px] max-w-md rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-white pl-10 pr-4 text-sm focus:border-[var(--color-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary-light)]"
+          className="workspace-search-input h-10 w-full min-w-[200px] max-w-md rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-white pl-10 pr-10 text-sm focus:border-[var(--color-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary-light)]"
           aria-label={t('search.placeholder')}
+          aria-expanded={open}
         />
+        {query && <button type="button" className="workspace-search-clear" onClick={() => { setQuery(''); setResults(null); setOpen(false) }} aria-label="Очистить поиск"><X size={15} /></button>}
       </div>
       {open && query.trim() && (
-        <div className="absolute left-0 right-0 top-full z-50 mt-2 max-h-[420px] w-full min-w-[320px] overflow-y-auto rounded-[var(--radius-md)] border border-[var(--color-border)] bg-white shadow-lg">
+        <div className="workspace-search-results absolute left-0 right-0 top-full z-50 mt-2 max-h-[420px] w-full min-w-[320px] overflow-y-auto rounded-[var(--radius-md)] border border-[var(--color-border)] bg-white shadow-lg">
           {loading && <p className="p-4 text-sm text-[var(--color-text-muted)]">{t('common.loading')}</p>}
           {!loading && sections.every((s) => s.items.length === 0) && (
             <p className="p-4 text-sm text-[var(--color-text-muted)]">{t('common.noResults')}</p>

@@ -36,7 +36,20 @@ export function Recommendations() {
               description={t('recommendations.noRecommendationsDesc')}
             />
           ) : (
-            jobs.map(job => <JobCard key={job.id} job={job} showMatch />)
+            jobs.map(job => (
+              <div key={job.id} className="space-y-2">
+                <JobCard job={job} showMatch />
+                <div className="rounded-lg border border-indigo-100 bg-indigo-50 px-4 py-3 text-sm">
+                  <p className="font-medium text-indigo-900">{job.match_explanation}</p>
+                  {!!job.matched_skills?.length && (
+                    <p className="mt-1 text-emerald-700">Совпали: {job.matched_skills.join(', ')}</p>
+                  )}
+                  {!!job.missing_skills?.length && (
+                    <p className="mt-1 text-amber-700">Стоит подтянуть: {job.missing_skills.join(', ')}</p>
+                  )}
+                </div>
+              </div>
+            ))
           )}
         </div>
       </div>

@@ -13,6 +13,7 @@ import { Chip } from '../../components/ui/Chip'
 import { Avatar } from '../../components/ui/Avatar'
 import { parseSkills } from '../../utils/helpers'
 import { GuestTeaser } from '../../components/GuestTeaser'
+import { VacancyReviewsSection } from '../../components/vacancy/VacancyReviewsSection'
 
 type JobTab = 'description' | 'company' | 'similar'
 
@@ -91,9 +92,10 @@ export function JobDetail() {
   const studentProfile = profile && 'full_name' in profile ? profile as import('../../types').StudentProfileResponse : null
 
   return (
-    <div className="grid gap-8 lg:grid-cols-[1fr_340px]">
-      <div>
+    <div className="editorial-detail grid gap-8 lg:grid-cols-[1fr_340px]">
+      <div className="editorial-detail-main">
         <div className="mb-4 flex flex-wrap gap-2">
+          {job.company_verified && <Badge variant="success">Верифицирован</Badge>}
           {job.listing_tier === 'premium' && <Badge variant="warning">Premium</Badge>}
           {skills.map((s) => <Badge key={s}>{s}</Badge>)}
         </div>
@@ -131,6 +133,10 @@ export function JobDetail() {
           <Button variant="outline" className="mt-2 w-full" onClick={toggleFavorite}>{isFavorite ? t('jobs.unfavorite') : t('jobs.favorite')}</Button>
         </div>
       </aside>
+
+      <div className="lg:col-span-2">
+        <VacancyReviewsSection vacancyId={job.id} />
+      </div>
 
       <Modal isOpen={applyOpen} onClose={() => setApplyOpen(false)} title={t('jobs.applyModalTitle')}>
         <div className="space-y-4">

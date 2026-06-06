@@ -1,116 +1,178 @@
-import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
-import { useLocale } from '../contexts/LocaleContext'
-import { vacanciesApi, freelanceApi, hackathonsApi } from '../api'
-import type { FreelanceTask } from '../types/freelance'
-import type { Hackathon } from '../types/hackathon'
+import { FormEvent, useEffect, useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
+import { ArrowRight, BriefcaseBusiness, Building2, CalendarDays, MapPin, Search } from 'lucide-react'
+import { vacanciesApi } from '../api'
 import type { Vacancy } from '../types'
-import { JobCard } from '../components/cards/JobCard'
 import { HeroSection } from '../components/home/HeroSection'
 import { ProductCards } from '../components/home/ProductCards'
 import { StatsSection } from '../components/home/StatsSection'
 import { TestimonialsCarousel } from '../components/home/TestimonialsCarousel'
-import { PageLoading } from '../components/ui/Loading'
-import { Chip } from '../components/ui/Chip'
+
+const fallbackOpportunities = [
+  { id: '1', title: 'Product Design Intern', company_name: 'Kaspi Lab', city: 'Алматы', employment_type: 'Стажировка', deadline: '14 июня', image: 'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=900&q=85' },
+  { id: '2', title: 'Junior Frontend Developer', company_name: 'Aviata', city: 'Астана', employment_type: 'Гибрид', deadline: '18 июня', image: 'https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=900&q=85' },
+  { id: '3', title: 'Marketing Trainee', company_name: 'Freedom', city: 'Алматы', employment_type: 'Стажировка', deadline: '21 июня', image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=85' },
+  { id: '4', title: 'Data Analytics Intern', company_name: 'Kolesa Group', city: 'Удалённо', employment_type: 'Part-time', deadline: '25 июня', image: 'https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=900&q=85' },
+]
+
+const cityPanels = [
+  { title: 'Алматы', caption: 'Креатив, технологии и финтех', count: '1 240 возможностей', image: 'https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1800&q=85' },
+  { title: 'Астана', caption: 'GovTech, аналитика и большие команды', count: '860 возможностей', image: 'https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=1800&q=85' },
+  { title: 'Удалённо', caption: 'Работай с командами без границ', count: '2 100 возможностей', image: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1800&q=85' },
+]
+
+const articles = [
+  { tag: 'Карьера', date: '04.06.2026', title: 'Как получить первую стажировку без опыта', image: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1200&q=85' },
+  { tag: 'Навыки', date: '29.05.2026', title: 'Портфолио, которое хочется открыть', image: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=85' },
+  { tag: 'Истории', date: '21.05.2026', title: 'Из хакатона в продуктовую команду', image: 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=900&q=85' },
+]
 
 export function HomePage() {
-  const { t } = useLocale()
+  const navigate = useNavigate()
   const [jobs, setJobs] = useState<Vacancy[]>([])
-  const [freelance, setFreelance] = useState<FreelanceTask[]>([])
-  const [hackathons, setHackathons] = useState<Hackathon[]>([])
-  const [loading, setLoading] = useState(true)
-  const [howTab, setHowTab] = useState<'student' | 'recruiter' | 'organizer'>('student')
+  const [query, setQuery] = useState('')
+  const [city, setCity] = useState('')
+  const [format, setFormat] = useState('')
 
   useEffect(() => {
-    Promise.all([
-      vacanciesApi.list({ limit: 6 }).then(({ data }) => setJobs(data.slice(0, 6))).catch(() => setJobs([])),
-      freelanceApi.list().then(({ data }) => setFreelance(data.slice(0, 6))).catch(() => setFreelance([])),
-      hackathonsApi.list().then(({ data }) => setHackathons(data.slice(0, 3))).catch(() => setHackathons([])),
-    ]).finally(() => setLoading(false))
+    vacanciesApi.list({ limit: 4 }).then(({ data }) => setJobs(data.slice(0, 4))).catch(() => setJobs([]))
   }, [])
 
-  const howSteps = {
-    student: [t('home.howStudent1'), t('home.howStudent2'), t('home.howStudent3'), t('home.howStudent4')],
-    recruiter: [t('home.howRecruiter1'), t('home.howRecruiter2'), t('home.howRecruiter3'), t('home.howRecruiter4')],
-    organizer: [t('home.howRecruiter2'), t('home.howRecruiter3'), t('home.howRecruiter4'), t('home.howStudent4')],
+  const search = (event: FormEvent) => {
+    event.preventDefault()
+    const params = new URLSearchParams()
+    if (query) params.set('q', query)
+    if (city) params.set('location', city)
+    if (format) params.set('employment_type', format)
+    navigate(`/jobs${params.size ? `?${params}` : ''}`)
   }
 
-  if (loading) return <PageLoading />
+  const opportunities = jobs.length
+    ? jobs.slice(0, 4).map((job, index) => ({
+        id: job.id,
+        title: job.title,
+        company_name: job.company_name || 'Компания Steppy',
+        city: job.location || 'Казахстан',
+        employment_type: job.employment_type || 'Стажировка',
+        deadline: 'Отклик открыт',
+        image: fallbackOpportunities[index]?.image || fallbackOpportunities[0].image,
+      }))
+    : fallbackOpportunities
 
   return (
-    <div className="space-y-16 pb-16">
+    <div className="home-editorial">
       <HeroSection />
 
-      <p className="text-center text-sm text-[var(--color-text-muted)]">Steppy Marketplace</p>
+      <section className="home-section home-intro" id="discover">
+        <p className="home-kicker">Возможности начинаются здесь</p>
+        <div className="home-intro-grid">
+          <h2>Твоя карьера не обязана ждать диплома.</h2>
+          <p>Steppy соединяет амбициозных студентов с командами, которым важны энергия, свежий взгляд и желание делать настоящее дело.</p>
+        </div>
+      </section>
 
       <ProductCards />
 
-      <section>
-        <div className="mb-4 flex items-center justify-between">
-          <h2 className="text-xl font-bold text-[var(--color-heading)]">{t('home.vacancies')}</h2>
-          <Link to="/jobs" className="text-sm text-[var(--color-primary)]">{t('home.recommendationsLink')}</Link>
+      <section className="home-section home-search-wrap">
+        <div className="home-section-heading">
+          <div>
+            <p className="home-kicker">Найди своё</p>
+            <h2>Тысячи способов начать</h2>
+          </div>
+          <p>Фильтруй возможности по тому, что действительно важно тебе.</p>
         </div>
-        <div className="flex gap-4 overflow-x-auto pb-2">
-          {jobs.map((j) => (
-            <div key={j.id} className="min-w-[280px] shrink-0">
-              <JobCard job={j} />
-            </div>
-          ))}
-        </div>
+        <form className="home-search" onSubmit={search}>
+          <label>
+            <span>Ключевое слово</span>
+            <div><Search size={18} /><input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Дизайн, аналитика, frontend..." /></div>
+          </label>
+          <label>
+            <span>Город</span>
+            <select value={city} onChange={(e) => setCity(e.target.value)}>
+              <option value="">Любой город</option><option>Алматы</option><option>Астана</option><option>Удалённо</option>
+            </select>
+          </label>
+          <label>
+            <span>Формат</span>
+            <select value={format} onChange={(e) => setFormat(e.target.value)}>
+              <option value="">Любой формат</option><option>Стажировка</option><option>Part-time</option><option>Фриланс</option>
+            </select>
+          </label>
+          <button type="submit">Найти <ArrowRight size={17} /></button>
+        </form>
       </section>
 
-      <section>
-        <div className="mb-4 flex items-center justify-between">
-          <h2 className="text-xl font-bold text-[var(--color-heading)]">{t('home.statFreelance')}</h2>
-          <Link to="/freelance" className="text-sm text-[var(--color-primary)]">{t('home.recommendationsLink')}</Link>
+      <section className="home-section">
+        <div className="home-section-heading">
+          <div><p className="home-kicker">Выбор редакции</p><h2>Актуальные возможности</h2></div>
+          <Link to="/jobs" className="home-text-link">Смотреть все <ArrowRight size={17} /></Link>
         </div>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {freelance.map((task) => (
-            <Link key={task.id} to={`/freelance/${task.id}`} className="rounded-[var(--radius-md)] border border-[var(--color-border)] bg-white p-4 hover:shadow-md">
-              <p className="font-semibold text-[var(--color-heading)]">{task.title}</p>
-              <p className="mt-2 text-lg font-bold text-[var(--color-primary)]">₸ {task.budget_kzt?.toLocaleString('ru-RU')}</p>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      <section>
-        <h2 className="mb-4 text-xl font-bold text-[var(--color-heading)]">{t('nav.hackathons')}</h2>
-        <div className="grid gap-4 md:grid-cols-3">
-          {hackathons.map((h) => (
-            <Link key={h.id} to={`/hackathons/${h.id}`} className="overflow-hidden rounded-[var(--radius-md)] border border-[var(--color-border)] bg-white">
-              <div className="h-24 bg-gradient-to-r from-[var(--color-primary)] to-indigo-400" />
-              <div className="p-4">
-                <h3 className="font-semibold">{h.title}</h3>
-                <p className="mt-1 text-sm text-[var(--color-text-muted)]">{h.theme}</p>
-                <p className="mt-2 font-bold text-[var(--color-accent)]">₸ {h.prize_pool_kzt?.toLocaleString('ru-RU')}</p>
+        <div className="opportunity-grid">
+          {opportunities.map((job) => (
+            <Link to={jobs.length ? `/jobs/${job.id}` : '/jobs'} className="opportunity-card" key={job.id}>
+              <div className="opportunity-image" style={{ backgroundImage: `url(${job.image})` }}>
+                <span>{job.employment_type}</span>
+              </div>
+              <div className="opportunity-body">
+                <p className="opportunity-company"><Building2 size={15} /> {job.company_name}</p>
+                <h3>{job.title}</h3>
+                <div className="opportunity-meta">
+                  <span><MapPin size={14} />{job.city}</span>
+                  <span><CalendarDays size={14} />{job.deadline}</span>
+                </div>
               </div>
             </Link>
           ))}
         </div>
       </section>
 
-      <section>
-        <h2 className="mb-6 text-xl font-bold text-[var(--color-heading)]">{t('home.howItWorks')}</h2>
-        <div className="mb-6 flex flex-wrap gap-2">
-          {(['student', 'recruiter', 'organizer'] as const).map((tab) => (
-            <Chip key={tab} active={howTab === tab} onClick={() => setHowTab(tab)}>
-              {tab === 'student' ? t('roles.student') : tab === 'recruiter' ? t('roles.recruiter') : t('hackathons.create')}
-            </Chip>
-          ))}
+      <section className="mission-banner">
+        <div className="mission-overlay" />
+        <div className="mission-content">
+          <p className="home-kicker light">Почему Steppy</p>
+          <h2>Первый опыт меняет всё.</h2>
+          <p>Мы создаём пространство, где молодым специалистам доверяют важные задачи, а компании находят людей, способных двигать их вперёд.</p>
+          <Link to="/register" className="home-outline-button">Стать частью Steppy <ArrowRight size={18} /></Link>
         </div>
-        <div className="grid gap-4 md:grid-cols-4">
-          {howSteps[howTab].map((step, i) => (
-            <div key={i} className="rounded-[var(--radius-md)] bg-white p-4 text-center shadow-sm">
-              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[var(--color-primary-light)] text-sm font-bold text-[var(--color-primary)]">{i + 1}</span>
-              <p className="mt-3 text-sm text-[var(--color-text)]">{step}</p>
-            </div>
+        <StatsSection />
+      </section>
+
+      <section className="home-section">
+        <div className="home-section-heading">
+          <div><p className="home-kicker">Где начинать</p><h2>Популярные направления</h2></div>
+        </div>
+        <div className="city-panels">
+          {cityPanels.map((panel) => (
+            <Link to="/jobs" className="city-panel" key={panel.title} style={{ backgroundImage: `url(${panel.image})` }}>
+              <div><span>{panel.count}</span><h3>{panel.title}</h3><p>{panel.caption}</p></div>
+              <ArrowRight size={24} />
+            </Link>
           ))}
         </div>
       </section>
 
-      <StatsSection />
       <TestimonialsCarousel />
+
+      <section className="home-section home-journal">
+        <div className="home-section-heading">
+          <div><p className="home-kicker">Журнал Steppy</p><h2>Идеи для следующего шага</h2></div>
+          <Link to="/blog" className="home-text-link">Все материалы <ArrowRight size={17} /></Link>
+        </div>
+        <div className="journal-grid">
+          {articles.map((article, index) => (
+            <Link to="/blog" key={article.title} className={`journal-card ${index === 0 ? 'journal-card-large' : ''}`}>
+              <img src={article.image} alt="" />
+              <div><p>{article.tag} · {article.date}</p><h3>{article.title}</h3><span>Читать статью <ArrowRight size={15} /></span></div>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section className="home-final-cta">
+        <BriefcaseBusiness size={28} />
+        <h2>Готов к возможности, которая изменит маршрут?</h2>
+        <div><Link to="/register">Создать профиль</Link><Link to="/recruiter/jobs/new">Разместить вакансию</Link></div>
+      </section>
     </div>
   )
 }

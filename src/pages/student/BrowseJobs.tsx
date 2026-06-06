@@ -12,6 +12,7 @@ import { EmptyState } from '../../components/ui/EmptyState'
 import { Chip } from '../../components/ui/Chip'
 import { Button } from '../../components/ui/Button'
 import { EMPLOYMENT_TYPES, CITIES_KZ, PAGE_SIZE } from '../../utils/constants'
+import { CatalogPageHeader } from '../../components/banners/CatalogPageHeader'
 
 const SKILL_OPTIONS = ['JavaScript', 'TypeScript', 'React', 'Go', 'Python', 'Java', 'SQL', 'Docker']
 
@@ -37,6 +38,8 @@ export function BrowseJobs() {
     () => (skillsParam ? skillsParam.split(',').filter(Boolean) : []),
     [skillsParam],
   )
+  const activeFilterCount = [searchQuery, locationFilter, employmentType, salaryMin, skillsParam].filter(Boolean).length
+  const canLoadMore = jobs.length >= page * PAGE_SIZE
 
   const [localQuery, setLocalQuery] = useState(searchQuery)
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null)
@@ -127,24 +130,38 @@ export function BrowseJobs() {
     </div>
   )
 
-  const main = (
-    <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <h1 className="text-2xl font-bold text-[var(--color-heading)]">{t('nav.vacancies')}</h1>
-        <div className="flex items-center gap-2">
-          <Button variant="outline" size="sm" className="md:hidden" onClick={() => setMobileFilters(true)}>
-            {t('common.filters') || 'Фильтры'}
-          </Button>
-          <Chip active={view === 'grid'} onClick={() => setView('grid')}>Grid</Chip>
-          <Chip active={view === 'list'} onClick={() => setView('list')}>List</Chip>
-        </div>
+  const titleRow = (
+    <div className="flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <p className="catalog-kicker">Карьера · Казахстан</p>
+        <h1 className={inStudentCabinet ? 'text-2xl font-bold text-[var(--color-heading)]' : undefined}>{t('nav.vacancies')}</h1>
       </div>
+      <div className="flex items-center gap-2">
+        <Button variant="outline" size="sm" className="md:hidden" onClick={() => setMobileFilters(true)}>
+          {t('common.filters') || 'Фильтры'}
+          {activeFilterCount ? ` · ${activeFilterCount}` : ''}
+        </Button>
+        <Chip active={view === 'grid'} onClick={() => setView('grid')}>
+          Карточки
+        </Chip>
+        <Chip active={view === 'list'} onClick={() => setView('list')}>
+          Список
+        </Chip>
+      </div>
+    </div>
+  )
+
+  const main = (
+    <div className="catalog-main space-y-6">
+      {inStudentCabinet && titleRow}
       <p className="text-sm text-[var(--color-text-muted)]">{t('jobs.found') || 'Найдено'} {jobs.length}</p>
       {loading ? <PageLoading /> : jobs.length === 0 ? (
         <EmptyState title={t('home.noVacancies')} description={t('home.enterCriteria')} />
       ) : view === 'grid' ? (
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-          {jobs.map((j) => <VacancyCard key={j.id} job={j} />)}
+          {jobs.map((j) => (
+            <VacancyCard key={j.id} job={j} />
+          ))}
         </div>
       ) : (
         <div className="space-y-2">
@@ -156,7 +173,7 @@ export function BrowseJobs() {
       {!infinite && page > 1 && (
         <Button variant="outline" onClick={() => setPage((p) => p - 1)}>←</Button>
       )}
-      <Button variant="outline" onClick={() => setPage((p) => p + 1)}>
+      <Button variant="outline" disabled={infinite && !canLoadMore} onClick={() => setPage((p) => p + 1)}>
         {infinite ? (t('common.loadMore') || 'Загрузить ещё') : (t('common.next') || 'Далее')}
       </Button>
       <button type="button" className="text-sm text-[var(--color-primary)]" onClick={() => { setInfinite((v) => !v); setPage(1) }}>
@@ -175,13 +192,20 @@ export function BrowseJobs() {
   )
 
   const layout = (
-    <div className="flex gap-6">
-      <aside className="hidden w-[280px] shrink-0 rounded-[var(--radius-md)] bg-white p-4 shadow-sm lg:block">
-        <h2 className="mb-4 font-semibold">{t('common.filters') || 'Фильтры'}</h2>
-        {filterPanel}
-      </aside>
-      <div className="min-w-0 flex-1">{main}</div>
-    </div>
+    <>
+      {!inStudentCabinet && (
+        <CatalogPageHeader placement="jobs_inline" sidebarWidth={280}>
+          {titleRow}
+        </CatalogPageHeader>
+      )}
+      <div className="catalog-layout flex gap-6">
+        <aside className="catalog-filters hidden w-[280px] shrink-0 rounded-[var(--radius-md)] bg-white p-4 shadow-sm lg:block">
+          <h2 className="mb-4 font-semibold">{t('common.filters') || 'Фильтры'}</h2>
+          {filterPanel}
+        </aside>
+        <div className="min-w-0 flex-1">{main}</div>
+      </div>
+    </>
   )
 
   if (inStudentCabinet) return <RoleLayout role="student">{layout}</RoleLayout>

@@ -16,15 +16,20 @@ function getAdminSidebarItems(role: Role, t: (key: string) => string): SidebarIt
     return [
       { key: '/moderator', label: t('sidebar.dashboard') },
       { key: '/moderator/queue', label: t('sidebar.moderationQueue') },
+      { key: '/moderator/complaints', label: t('moderator.complaintsTitle') },
       { key: '/moderator/disputes', label: t('sidebar.disputes') },
+      { key: '/moderator/verifications', label: t('moderator.verificationsTitle') },
     ]
   }
   return [
     { key: '/admin', label: t('sidebar.dashboard') },
+    { key: '/admin/analytics', label: 'Аналитика' },
     { key: '/admin/users', label: t('sidebar.users') },
     { key: '/admin/finances', label: t('sidebar.finances') },
+    { key: '/admin/banners', label: 'Баннеры' },
     { key: '/admin/tariffs', label: t('admin.tariffsTitle') },
     { key: '/admin/verifications', label: t('admin.verificationsTitle') },
+    { key: '/admin/staff-tasks', label: t('admin.staffTasksTitle') },
     { key: '/admin/audit', label: t('sidebar.audit') },
   ]
 }

@@ -1,13 +1,12 @@
-import { Flex, Spin } from 'antd'
-
 export function LoadingSpinner({ className = '' }: { className?: string }) {
-  return <Spin className={className} />
+  return <span className={`editorial-spinner ${className}`} role="status" aria-label="Загрузка" />
 }
 
 export function PageLoading() {
   return (
-    <Flex align="center" justify="center" style={{ minHeight: '40vh' }}>
-      <Spin size="large" />
-    </Flex>
+    <div className="editorial-page-loading" role="status" aria-label="Загрузка">
+      <LoadingSpinner />
+      <span>Загрузка</span>
+    </div>
   )
 }

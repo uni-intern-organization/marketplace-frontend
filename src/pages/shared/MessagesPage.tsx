@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
+import { ArrowLeft, Send } from 'lucide-react'
 import toast from 'react-hot-toast'
 import { messagingApi } from '../../api'
 import type { Conversation, Message } from '../../types'
@@ -8,10 +9,11 @@ import { useLocale } from '../../contexts/LocaleContext'
 import { Card } from '../../components/ui/Card'
 import { Button } from '../../components/ui/Button'
 import { PageLoading } from '../../components/ui/Loading'
+import { RoleLayout } from '../../components/layout/RoleLayout'
 
 export function MessagesPage() {
   const { t } = useLocale()
-  const { userId } = useAuth()
+  const { userId, role } = useAuth()
   const [searchParams] = useSearchParams()
   const startUserId = searchParams.get('user')
   const startContext = searchParams.get('context')
@@ -88,15 +90,13 @@ export function MessagesPage() {
     }
   }
 
-  if (loading) return <PageLoading />
-
   const selected = conversations.find((c) => c.id === selectedId)
 
-  return (
+  const content = (
     <div className="space-y-4">
       <h1 className="text-2xl font-bold text-slate-800">{t('messages.title')}</h1>
-      <div className="grid gap-4 md:grid-cols-3">
-        <Card className="md:col-span-1 max-h-[70vh] overflow-y-auto p-0">
+      <div className="messages-layout grid gap-4 md:grid-cols-3">
+        <Card className={`messages-list md:col-span-1 max-h-[70vh] overflow-y-auto p-0 ${selectedId ? 'mobile-hidden' : ''}`}>
           <ul>
             {conversations.length === 0 ? (
               <li className="p-4 text-sm text-slate-500">{t('messages.noConversations')}</li>
@@ -118,9 +118,13 @@ export function MessagesPage() {
             )}
           </ul>
         </Card>
-        <Card className="md:col-span-2 flex max-h-[70vh] flex-col">
+        <Card className={`messages-thread md:col-span-2 flex max-h-[70vh] flex-col ${!selectedId ? 'mobile-hidden' : ''}`}>
           {selected ? (
             <>
+              <div className="messages-thread-header">
+                <button type="button" onClick={() => setSelectedId(null)} aria-label="Назад к диалогам"><ArrowLeft size={17} /></button>
+                <div><strong>{selected.context_title || t('messages.conversation')}</strong><span>{selected.context_type}</span></div>
+              </div>
               <div className="flex-1 overflow-y-auto p-4 space-y-3">
                 {messages.map((m) => (
                   <div
@@ -140,9 +144,14 @@ export function MessagesPage() {
                   onChange={(e) => setDraft(e.target.value)}
                   className="flex-1 rounded-lg border border-slate-300 px-3 py-2 text-sm"
                   placeholder={t('messages.placeholder')}
-                  onKeyDown={(e) => e.key === 'Enter' && !e.shiftKey && send()}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' && !e.shiftKey) {
+                      e.preventDefault()
+                      send()
+                    }
+                  }}
                 />
-                <Button onClick={send} loading={sending}>{t('messages.send')}</Button>
+                <Button onClick={send} loading={sending} disabled={!draft.trim()} aria-label={t('messages.send')}><Send size={16} /><span className="hidden sm:inline">{t('messages.send')}</span></Button>
               </div>
             </>
           ) : (
@@ -152,4 +161,10 @@ export function MessagesPage() {
       </div>
     </div>
   )
+
+  if (role === 'student' || role === 'recruiter') {
+    return <RoleLayout role={role}>{loading ? <PageLoading /> : content}</RoleLayout>
+  }
+
+  return loading ? <PageLoading /> : content
 }

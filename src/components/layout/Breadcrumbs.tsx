@@ -14,6 +14,8 @@ const LABELS: Record<string, string> = {
   messages: 'sidebar.messages',
   wallet: 'sidebar.wallet',
   onboarding: 'onboarding.title',
+  settings: 'sidebar.notifications',
+  notifications: 'sidebar.notifications',
 }
 
 export function Breadcrumbs() {

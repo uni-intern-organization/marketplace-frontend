@@ -15,7 +15,7 @@ const paddingMap = {
 export function Card({ padding = 'md', className = '', children, ...props }: CardProps) {
   return (
     <AntCard
-      className={className}
+      className={`editorial-card ${className}`}
       styles={{ body: { padding: paddingMap[padding] } }}
       {...props}
     >

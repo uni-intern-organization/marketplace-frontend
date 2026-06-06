@@ -11,6 +11,12 @@ export interface StudentProfileResponse {
   github_url?: string
   linkedin_url?: string
   telegram_url?: string
+  behance_url?: string
+  university?: string
+  course_year?: number
+  specialty?: string
+  gpa?: number | null
+  avatar_url?: string | null
 }
 
 export interface ProfileVisibilitySettings {
@@ -56,6 +62,11 @@ export interface UpdateStudentProfileRequest {
   github_url?: string
   linkedin_url?: string
   telegram_url?: string
+  behance_url?: string
+  university?: string
+  course_year?: number
+  specialty?: string
+  gpa?: number
 }
 
 export interface UpdateRecruiterProfileRequest {

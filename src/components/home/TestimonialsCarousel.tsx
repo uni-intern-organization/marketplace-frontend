@@ -1,34 +1,29 @@
-import { useEffect, useState } from 'react'
-import { ChevronLeft, ChevronRight } from 'lucide-react'
-import { useLocale } from '../../contexts/LocaleContext'
+import { useState } from 'react'
+import { ArrowLeft, ArrowRight, Quote } from 'lucide-react'
+
+const items = [
+  { name: 'Аяулым Садыкова', role: 'Product designer · Kaspi Lab', text: 'На Steppy я нашла не просто стажировку. Мне дали настоящую продуктовую задачу, ментора и команду, в которой мой голос услышали с первого дня.', image: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=1000&q=85' },
+  { name: 'Данияр Исмаилов', role: 'Frontend developer · Aviata', text: 'Хакатон стал моим коротким путём в индустрию. Через две недели после финала я уже обсуждал оффер с командой, которой показал свой проект.', image: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=1000&q=85' },
+  { name: 'Алина Чен', role: 'Talent partner · Kolesa Group', text: 'Здесь кандидаты показывают себя через реальные проекты. Мы видим не только резюме, но и мышление, инициативу и потенциал человека.', image: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=1000&q=85' },
+]
 
 export function TestimonialsCarousel() {
-  const { t } = useLocale()
-  const items = [
-    { name: t('home.testimonial1Name'), text: t('home.testimonial1Text'), role: t('home.testimonial1Role') || 'Студент' },
-    { name: t('home.testimonial2Name'), text: t('home.testimonial2Text'), role: t('home.testimonial2Role') || 'HR' },
-    { name: t('home.testimonial3Name'), text: t('home.testimonial3Text'), role: t('home.testimonial3Role') || 'Студент' },
-  ]
-  const [idx, setIdx] = useState(0)
-
-  useEffect(() => {
-    const id = window.setInterval(() => setIdx((i) => (i + 1) % items.length), 5000)
-    return () => window.clearInterval(id)
-  }, [items.length])
-
-  const item = items[idx]
+  const [index, setIndex] = useState(0)
+  const item = items[index]
   return (
-    <div className="relative rounded-[var(--radius-md)] bg-white p-8 shadow-sm">
-      <p className="text-lg text-[var(--color-text)]">"{item.text}"</p>
-      <p className="mt-4 font-semibold text-[var(--color-heading)]">{item.name}</p>
-      <p className="text-sm text-[var(--color-text-muted)]">{item.role}</p>
-      <div className="mt-6 flex items-center justify-center gap-2">
-        {items.map((_, i) => (
-          <button key={i} type="button" aria-label={`Slide ${i + 1}`} className={`h-2 w-2 rounded-full ${i === idx ? 'bg-[var(--color-primary)]' : 'bg-[var(--color-border)]'}`} onClick={() => setIdx(i)} />
-        ))}
+    <section className="testimonial-section">
+      <div className="testimonial-photo" style={{ backgroundImage: `url(${item.image})` }} />
+      <div className="testimonial-copy">
+        <Quote size={38} strokeWidth={1.5} />
+        <p className="home-kicker">Истории сообщества</p>
+        <blockquote>{item.text}</blockquote>
+        <div className="testimonial-person"><strong>{item.name}</strong><span>{item.role}</span></div>
+        <div className="testimonial-controls">
+          <button onClick={() => setIndex((index - 1 + items.length) % items.length)} aria-label="Предыдущий отзыв"><ArrowLeft size={18} /></button>
+          <span>{String(index + 1).padStart(2, '0')} / {String(items.length).padStart(2, '0')}</span>
+          <button onClick={() => setIndex((index + 1) % items.length)} aria-label="Следующий отзыв"><ArrowRight size={18} /></button>
+        </div>
       </div>
-      <button type="button" className="absolute left-2 top-1/2 -translate-y-1/2 p-2" onClick={() => setIdx((i) => (i - 1 + items.length) % items.length)} aria-label="Previous"><ChevronLeft /></button>
-      <button type="button" className="absolute right-2 top-1/2 -translate-y-1/2 p-2" onClick={() => setIdx((i) => (i + 1) % items.length)} aria-label="Next"><ChevronRight /></button>
-    </div>
+    </section>
   )
 }

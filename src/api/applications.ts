@@ -1,5 +1,5 @@
 import { api } from './client'
-import type { Application, CreateApplicationRequest } from '../types'
+import type { Application, CreateApplicationRequest, UpdateApplicationRequest } from '../types'
 
 export const applicationsApi = {
   list() {
@@ -10,7 +10,18 @@ export const applicationsApi = {
     return api.post<Application>('/api/applications', data)
   },
 
-  updateStatus(id: string, status: 'viewed' | 'accepted' | 'rejected') {
-    return api.patch<{ status: string }>(`/api/applications?id=${encodeURIComponent(id)}`, { status })
+  updateStatus(id: string, data: UpdateApplicationRequest | UpdateApplicationRequest['status']) {
+    return api.patch<{ status: string }>(
+      `/api/applications?id=${encodeURIComponent(id)}`,
+      typeof data === 'string' ? { status: data } : data,
+    )
+  },
+
+  createReview(applicationId: string, rating: number, comment: string) {
+    return api.post<{ status: string }>('/api/application-reviews', {
+      application_id: applicationId,
+      rating,
+      comment,
+    })
   },
 }

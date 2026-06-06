@@ -33,10 +33,10 @@ export function BlogListPage() {
   }, [posts, query])
 
   return (
-    <div className="mx-auto max-w-3xl space-y-8">
+    <div className="editorial-blog-list mx-auto max-w-5xl space-y-8">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-slate-800 sm:text-3xl">{t('blog.title')}</h1>
+          <p className="catalog-kicker">Люди · Карьера · Навыки</p><h1 className="text-2xl font-bold text-slate-800 sm:text-3xl">{t('blog.title')}</h1>
           <p className="mt-2 text-slate-600">{t('blog.subtitle')}</p>
         </div>
         {canWrite && (
@@ -60,7 +60,7 @@ export function BlogListPage() {
         />
       </div>
 
-      <ul className="space-y-4">
+      <ul className="editorial-blog-grid space-y-4">
         {filtered.map((post) => (
           <li key={post.id}>
             <Link to={`/blog/${post.slug}`} className="block">
